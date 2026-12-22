@@ -1,0 +1,7 @@
+{
+    "name": "LittleWitch.Game.Editor",
+    "references": ["LittleWitch.Game"],
+    "includePlatforms": ["Editor"],
+    "overrideReferences": true,
+    "autoReferenced": false
+}

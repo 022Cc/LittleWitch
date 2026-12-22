@@ -1,0 +1,74 @@
+using System;
+using LittleWitch.Framework;
+using LittleWitch.Game;
+using NUnit.Framework;
+
+namespace LittleWitch.Tests
+{
+    public class SceneClockTests
+    {
+        [Test]
+        public void EachSubscriptionOwnsOneCallbackAndChannelsAreLocal()
+        {
+            var events = new EventChannel<int>();
+            int sum = 0;
+            Action<int> add = n => sum += n;
+            var first = events.Subscribe(add);
+            var second = events.Subscribe(add);
+            events.Publish(1);
+            first.Dispose();
+            first.Dispose();
+            events.Publish(2);
+            new EventChannel<int>().Publish(10);
+            second.Dispose();
+            events.Publish(100);
+            Assert.AreEqual(4, sum);
+        }
+
+        [Test]
+        public void SceneClockHandlesPauseReentryAndShutdown()
+        {
+            var scenes = new EventChannel<string>();
+            using var host = new ModuleHost();
+            var clock = new SceneClock(scenes);
+            host.Register(clock);
+            host.Initialize();
+            scenes.Publish("ForestF01F13");
+            host.Tick(0.25f, 0.5f);
+            host.Tick(0, 1);
+            Assert.AreEqual(0.25, clock.GameSeconds);
+            Assert.AreEqual(1.5, clock.UnscaledSeconds);
+            scenes.Publish("ForestF01F13");
+            Assert.AreEqual(2, clock.Visits);
+            Assert.AreEqual(0, clock.GameSeconds);
+            Assert.AreEqual(0, clock.UnscaledSeconds);
+            host.Dispose();
+            scenes.Publish("MushroomQueen");
+            Assert.AreEqual("ForestF01F13", clock.SceneName);
+            Assert.AreEqual(2, clock.Visits);
+        }
+
+        [Test]
+        public void RuntimeAssembliesHaveOneWayReferences()
+        {
+            var framework = typeof(ModuleHost).Assembly;
+            var game = typeof(SceneClock).Assembly;
+            Assert.AreSame(game, typeof(SpellPractice.SpellPracticePlayer).Assembly);
+            Assert.AreSame(game, typeof(SpellPractice.LittleWitchVisual).Assembly);
+            Assert.AreSame(game, typeof(SpellPractice.MushroomQueenBattle).Assembly);
+            Assert.AreSame(game, typeof(SpellPractice.ForestRoute).Assembly);
+            Assert.AreSame(game, typeof(SpellPractice.SpellPracticeArena).Assembly);
+            Assert.AreEqual("LittleWitch.Framework", framework.GetName().Name);
+            Assert.AreEqual("LittleWitch.Game", game.GetName().Name);
+            foreach (var reference in framework.GetReferencedAssemblies())
+            {
+                Assert.AreNotEqual(game.GetName().Name, reference.Name);
+                Assert.IsFalse(reference.Name.StartsWith("Unity") || reference.Name.StartsWith("Assembly-CSharp"));
+            }
+            var references = Array.ConvertAll(game.GetReferencedAssemblies(), a => a.Name);
+            CollectionAssert.Contains(references, framework.GetName().Name);
+            foreach (var reference in references)
+                Assert.IsFalse(reference.StartsWith("Assembly-CSharp") || reference.StartsWith("UnityEditor"), reference);
+        }
+    }
+}

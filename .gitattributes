@@ -1,0 +1,17 @@
+# Preserve serialized Unity assets and their GUIDs across platforms.
+*.unity -text diff
+*.meta -text diff
+*.asset -text
+*.anim -text diff
+*.prefab -text diff
+*.controller -text diff
+*.mat -text diff
+*.png binary
+*.gif binary
+*.jpg binary
+*.jpeg binary
+*.mp4 binary
+*.wav binary
+*.ogg binary
+*.psd binary
+*.fbx binary

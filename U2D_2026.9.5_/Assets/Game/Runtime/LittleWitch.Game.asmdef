@@ -1,0 +1,7 @@
+{
+    "name": "LittleWitch.Game",
+    "rootNamespace": "LittleWitch.Game",
+    "references": ["LittleWitch.Framework", "Unity.InputSystem"],
+    "autoReferenced": false,
+    "overrideReferences": true
+}

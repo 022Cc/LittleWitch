@@ -1,0 +1,8 @@
+{
+    "name": "LittleWitch.Framework",
+    "rootNamespace": "LittleWitch.Framework",
+    "references": [],
+    "autoReferenced": false,
+    "overrideReferences": true,
+    "noEngineReferences": true
+}

@@ -1,0 +1,9 @@
+sprite,start_seconds,duration_seconds
+idle_00.png,0.000000,0.190000
+idle_01.png,0.190000,0.170000
+idle_02.png,0.360000,0.200000
+idle_03.png,0.560000,0.300000
+idle_04.png,0.860000,0.180000
+idle_05.png,1.040000,0.180000
+idle_06.png,1.220000,0.280000
+idle_07.png,1.500000,0.220000

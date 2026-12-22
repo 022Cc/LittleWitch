@@ -1,0 +1,7 @@
+﻿sprite,start_seconds,duration_seconds,phase
+hit_00.png,0.000,0.030,后缩松手
+hit_01.png,0.030,0.050,闭眼咬牙
+hit_02.png,0.080,0.030,菌帽跟随
+hit_03.png,0.110,0.030,回正
+hit_04.png,0.140,0.030,指尖接触裙边
+hit_05.png,0.170,0.030,接回提裙待机

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cf6c2beb4744b968db5d47b24a814d3, type: 3}
+  m_Name: Companions
+  m_EditorClassIdentifier:
+  values:
+    CancelDistance: 3.5
+    ShotRange: 8
+    BulletSpeed: 16
+    Radius: 0.08
+    ShotInterval: 0.08
+    ShotCooldown: 1.5
+    AimDelay: 0.19
+    AssistAngle: 30
+    ChargeDelay: 0.2
+    Period: 1.2
+    PerfectAt: 0.6
+    Tolerance: 0.12
+    Reach: 2.5
+    StrikeHeight: 1.5
+    HeavyCooldown: 4
+    FailedRockCooldown: 0.5
+    NormalDamage: 3
+    PerfectDamage: 4.5
+    NormalPush: 1.5
+    PerfectPush: 2.25
+    NormalBreak: 1
+    PerfectBreak: 2
+  Heavy: {fileID: 2800000, guid: 1dd7c45d623047f08bd67db6e1d3f7f1, type: 3}
+  Gauntlet: {fileID: 2800000, guid: de2aa14f88b046b092b54f9f1c04fb12, type: 3}
+  Swallow: {fileID: 2800000, guid: 125b32fc0bc64cfaae82f729bbde68bc, type: 3}
+  Feedback: {fileID: 2800000, guid: 4e5226d630cf4b0489c1ba07eea4a255, type: 3}

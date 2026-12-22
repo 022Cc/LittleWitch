@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2285f0c451484ebbb32e0410e1359ae8, type: 3}
+  m_Name: MushroomQueen
+  m_EditorClassIdentifier:
+  values:
+    MaxHealth: 172
+    FrenzyThreshold: 0.5
+    DizzyMultiplier: 2
+    Invulnerability: 1.05
+    SpinRadius: 1.12
+    DiveRadius: 1.52
+    WaveRange: 5.6
+    ElegantWalkSpeed: 0.75
+    ElegantInterval: 1.4
+    ElegantSpinSpeed: 5
+    ElegantSpinLoops: 4
+    ElegantDizzyLoops: 2
+    FranticWalkSpeed: 1.25
+    FranticInterval: 0.8
+    FranticSpinSpeed: 5
+    FranticSpinLoops: 4
+    FranticDizzyLoops: 2

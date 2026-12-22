@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31262e8931584acda59a63d353837dc8, type: 3}
+  m_Name: Player
+  m_EditorClassIdentifier:
+  values:
+    MaxHealth: 5
+    MaxMana: 3
+    RunSpeed: 4.8
+    StartTime: 0.06
+    StopTime: 0.04
+    ReverseTime: 0.06
+    JumpHeight: 1.35
+    ShortHeight: 0.6
+    ApexTime: 0.35
+    CoyoteTime: 0.08
+    JumpBuffer: 0.1
+    WallSlideSpeed: 0.8
+    WallJumpPushSpeed: 5.5
+    WallJumpHeight: 1.15
+    WallBrakeTime: 0.12
+    DodgeSpeed: 13.5
+    DodgeCruiseSteps: 6
+    DodgeBrakeSteps: 5
+    DodgeProtection: 0.19
+    DodgeCooldown: 0.48
+    SlamSpeed: 13
+    SlamRecovery: 0.12
