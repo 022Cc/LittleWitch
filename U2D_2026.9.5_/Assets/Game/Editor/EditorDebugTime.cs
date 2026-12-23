@@ -1,4 +1,4 @@
-using SpellPractice;
+using LittleWitch.Game.Entity.Player;
 using UnityEditor;
 using UnityEngine;
 
@@ -7,14 +7,14 @@ namespace LittleWitch.Game.Editor
     // 游戏自己保存暂停前的倍率。退出面板时若正在停顿，等游戏恢复后再归还倍率。
     internal static class EditorDebugTime
     {
-        static SpellPracticePlayer owner;
+        static PlayerController owner;
         static float original, applied;
 
-        internal static bool Blocked(SpellPracticePlayer player) =>
+        internal static bool Blocked(PlayerController player) =>
             EditorApplication.isPaused || Time.timeScale <= 0 || player.GameplayBlocked ||
             player.ReadingMap || player.Combo.Stopped;
 
-        internal static void Set(SpellPracticePlayer player, float scale)
+        internal static void Set(PlayerController player, float scale)
         {
             if (Blocked(player) || !(scale >= .1f && scale <= 2f)) return;
             // 关窗后立即重新启用时，原先排队的归还不能覆盖这次调节。

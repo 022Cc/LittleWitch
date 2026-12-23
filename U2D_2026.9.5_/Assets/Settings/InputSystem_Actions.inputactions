@@ -7,6 +7,7 @@
             "actions": [
                 {"name": "Left", "type": "PassThrough", "id": "6e62a0e7-4f2a-46c5-b3cf-35bc6af85508", "expectedControlType": "Button", "initialStateCheck": true},
                 {"name": "Right", "type": "PassThrough", "id": "4160079a-6cb6-4909-8b10-48709e05bcb8", "expectedControlType": "Button", "initialStateCheck": true},
+                {"name": "Up", "type": "Button", "id": "5df14db2-b268-4f2d-a78c-e93679a66694", "expectedControlType": "Button", "initialStateCheck": true},
                 {"name": "Down", "type": "Button", "id": "396a16fc-05c7-445e-83f5-00eaaaaf5edf", "expectedControlType": "Button", "initialStateCheck": true},
                 {"name": "Jump", "type": "Button", "id": "7134d6a6-8230-43e4-9d7c-3f438d764cc0", "expectedControlType": "Button", "initialStateCheck": false},
                 {"name": "Attack", "type": "Button", "id": "3d4dec89-ed85-467c-a966-7e43a8b92f71", "expectedControlType": "Button", "initialStateCheck": true},
@@ -27,6 +28,10 @@
                 {"id": "ac185943-04fe-40ec-8f41-75dcfacd9821", "path": "<Keyboard>/rightArrow", "groups": "Keyboard&Mouse", "action": "Right"},
                 {"id": "2d3877ec-93c8-46e7-814c-b7d576058897", "path": "<Gamepad>/dpad/right", "groups": "Gamepad", "action": "Right"},
                 {"id": "088bdb38-dd26-4464-ab6a-e94f432852b5", "path": "<Gamepad>/leftStick/right", "groups": "Gamepad", "action": "Right"},
+                {"id": "77d25652-c7bf-44a2-810f-a563162c104d", "path": "<Keyboard>/w", "groups": "Keyboard&Mouse", "action": "Up"},
+                {"id": "f3b9cd59-4a95-451b-84f1-ad127a58c344", "path": "<Keyboard>/upArrow", "groups": "Keyboard&Mouse", "action": "Up"},
+                {"id": "352ba069-1d78-4f94-886c-0ffc142b0628", "path": "<Gamepad>/dpad/up", "groups": "Gamepad", "action": "Up"},
+                {"id": "ccb0bec9-7582-47ea-8010-06640a883a89", "path": "<Gamepad>/leftStick/up", "groups": "Gamepad", "action": "Up"},
                 {"id": "8dc3c2f9-0bcc-4f5e-ad74-d3fd66195f78", "path": "<Keyboard>/s", "groups": "Keyboard&Mouse", "action": "Down"},
                 {"id": "d4b75f88-10a2-44e2-842b-09f9c342c798", "path": "<Keyboard>/downArrow", "groups": "Keyboard&Mouse", "action": "Down"},
                 {"id": "baf12e35-1805-4dc3-873d-27e9b95f788c", "path": "<Gamepad>/dpad/down", "groups": "Gamepad", "action": "Down"},

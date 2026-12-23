@@ -2,14 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using LittleWitch.Framework;
-using LittleWitch.Game;
-using LittleWitch.Game.Main;
-using LittleWitch.Game.Config;
-using LittleWitch.Game.Save;
-using LittleWitch.Game.UI;
-using LittleWitch.Game.Model;
 using NUnit.Framework;
-using Page = LittleWitch.Game.Main.MainFlow.Page;
+using LittleWitch.Game.Core;
+using LittleWitch.Game.Data.Config;
+using LittleWitch.Game.Data.Model;
+using LittleWitch.Game.Data.Save;
+using LittleWitch.Game.Data.Settings;
+using LittleWitch.Game.Manager.Resource;
+using LittleWitch.Game.UI.Main;
+using Page = LittleWitch.Game.Core.CoreGameFlow.Page;
 
 namespace LittleWitch.Tests
 {
@@ -23,6 +24,87 @@ namespace LittleWitch.Tests
         }
 
         [Test]
+        public void CorrectedMapPathIsReadAgainAndFailureDoesNotSave()
+        {
+            using var procedure = new Procedure();
+            const string missing = "Assets/Scenes/Missing.unity";
+            string configured = missing;
+            int reads = 0, saves = 0;
+            bool Save(CoreSession session, out string error) { saves++; error = null; return true; }
+            using var loader = new SceneLoader(path => new Operation
+            {
+                Done = true,
+                Error = path == ConfigScene.DefaultPath ? null : "检查地图路径失败：" + path
+            });
+            var flow = new CoreGameFlow(procedure, loader, new CoreSession(), _ => { }, () => true,
+                () => { reads++; return configured; }, save: Save);
+            Assert.IsTrue(flow.StartGame());
+            procedure.Tick(0, 1);
+            procedure.Tick(0, 1);
+            Assert.AreEqual(Page.Menu, flow.Current);
+            StringAssert.Contains(missing, flow.Error);
+            configured = "";
+            Assert.IsTrue(flow.StartGame());
+            procedure.Tick(0, 1);
+            procedure.Tick(0, 1);
+            StringAssert.Contains("路径为空", flow.Error);
+            configured = ConfigScene.DefaultPath;
+            Assert.IsTrue(flow.StartGame());
+            procedure.Tick(0, 1);
+            Assert.AreEqual(Page.Playing, flow.Current);
+            Assert.IsNull(flow.Error);
+            Assert.AreEqual(3, reads);
+            Assert.AreEqual(0, saves);
+        }
+
+        [Test]
+        public void WorldFailureNamesWorldAndDoesNotBindArea()
+        {
+            IEnumerator<float> Load(ResourceSceneLoad request)
+            {
+                request.Stage = "加载场景";
+                yield return .35f;
+                throw new InvalidOperationException("World 未加载");
+            }
+            using var request = new ResourceSceneLoad(ConfigScene.DefaultPath,
+                _ => Assert.Fail("不应提前绑定区域"), Load, ConfigScene.DefaultWorld);
+            request.Poll();
+            Assert.IsFalse(request.Done);
+            request.Poll();
+            Assert.IsTrue(request.Done);
+            StringAssert.Contains(ConfigScene.DefaultWorld, request.Error);
+            StringAssert.DoesNotContain(ConfigScene.DefaultPath, request.Error);
+            request.Unregister();
+        }
+
+        [Test]
+        public void ResourceRequestWaitsForBindingAndReportsItsFailureOnce()
+        {
+            int checks = 0;
+            IEnumerator<float> Load(ResourceSceneLoad request)
+            {
+                yield return .95f;
+                request.Stage = "绑定地图";
+                checks++;
+                throw new InvalidOperationException("缺少入口");
+            }
+            using var request = new ResourceSceneLoad(ConfigScene.DefaultPath, _ => { }, Load);
+            using var loader = new SceneLoader(_ => request);
+            Assert.IsTrue(loader.TryLoad(ConfigScene.DefaultPath));
+            request.Poll();
+            loader.Poll();
+            Assert.IsTrue(loader.Loading);
+            Assert.AreEqual(.95f, loader.Progress);
+            request.Poll();
+            loader.Poll();
+            Assert.IsFalse(loader.Loading);
+            StringAssert.Contains("绑定地图失败", loader.Error);
+            StringAssert.Contains(ConfigScene.DefaultPath, loader.Error);
+            request.Poll();
+            Assert.AreEqual(1, checks);
+        }
+
+        [Test]
         public void UnscaledLoadingAndMapPriorityThenResetOnlyAfterUnload()
         {
             using var procedure = new Procedure();
@@ -31,7 +113,7 @@ namespace LittleWitch.Tests
             using var loader = new SceneLoader(path => { calls++; return operation; });
             var session = new CoreSession();
             bool gone = false;
-            var flow = new MainFlow(procedure, loader, session, _ => { }, () => gone);
+            var flow = new CoreGameFlow(procedure, loader, session, _ => { }, () => gone);
             Assert.AreEqual(Page.Menu, flow.Current);
             Assert.IsTrue(flow.StartGame());
             Assert.IsFalse(flow.StartGame());
@@ -94,7 +176,7 @@ namespace LittleWitch.Tests
                     return ++attempts == 1 ? null : new Operation { Done = true };
                 });
                 const string path = "Assets/Scenes/ForestF01F08.unity";
-                var flow = new MainFlow(procedure, loader, session, _ => { }, () => true, path,
+                var flow = new CoreGameFlow(procedure, loader, session, _ => { }, () => true, () => path,
                     () => (slot.Inspect(out var issue), issue), slot.Prepare);
                 Assert.IsTrue(flow.HasSave);
                 Assert.IsTrue(flow.StartGame());
@@ -138,7 +220,7 @@ namespace LittleWitch.Tests
                 error = "读取失败";
                 return false;
             }
-            var flow = new MainFlow(procedure, loader, new CoreSession(), _ => { }, () => true,
+            var flow = new CoreGameFlow(procedure, loader, new CoreSession(), _ => { }, () => true,
                 inspect: () => (available, warning), prepare: Reject);
             Assert.IsFalse(flow.StartGame(true));
             warning = "存档损坏";
@@ -165,7 +247,7 @@ namespace LittleWitch.Tests
                 error = ++saves == 1 ? "保存失败" : null;
                 return error == null;
             }
-            var flow = new MainFlow(procedure, loader, session, _ => { },
+            var flow = new CoreGameFlow(procedure, loader, session, _ => { },
                 () => ++unloads == 1 ? throw new InvalidOperationException("busy") : true, save: TrySave);
             flow.StartGame();
             procedure.Tick(0, 1);
@@ -192,13 +274,13 @@ namespace LittleWitch.Tests
         {
             var values = new Dictionary<string, int>();
             int Read(string key, int fallback) => values.TryGetValue(key, out var value) ? value : fallback;
-            var prefs = new UISettings(Read);
+            var prefs = new SettingsStore(Read);
             Assert.IsTrue(prefs.Hints && prefs.Controls);
-            for (int i = 0; i < 30; i++) prefs.Adjust(UISettings.Item.Master, -1);
-            prefs.Adjust(UISettings.Item.Music, -1);
-            prefs.Adjust(UISettings.Item.Effects, 1);
-            prefs.Adjust(UISettings.Item.Hints, 1);
-            prefs.Adjust(UISettings.Item.Controls, -1);
+            for (int i = 0; i < 30; i++) prefs.Adjust(SettingsStore.Item.Master, -1);
+            prefs.Adjust(SettingsStore.Item.Music, -1);
+            prefs.Adjust(SettingsStore.Item.Effects, 1);
+            prefs.Adjust(SettingsStore.Item.Hints, 1);
+            prefs.Adjust(SettingsStore.Item.Controls, -1);
             void Write(string key, int value) => values[key] = value;
             Assert.Throws<IOException>(() => prefs.Save(Write, () => throw new IOException()));
             Assert.IsTrue(prefs.Dirty);
@@ -206,15 +288,15 @@ namespace LittleWitch.Tests
             prefs.Save(Write, () => flushes++);
             prefs.Save(Write, () => flushes++);
             Assert.AreEqual(1, flushes);
-            var loaded = new UISettings(Read);
-            Assert.AreEqual(0, loaded[UISettings.Item.Master]);
-            Assert.AreEqual(95, loaded[UISettings.Item.Music]);
-            Assert.AreEqual(100, loaded[UISettings.Item.Effects]);
+            var loaded = new SettingsStore(Read);
+            Assert.AreEqual(0, loaded[SettingsStore.Item.Master]);
+            Assert.AreEqual(95, loaded[SettingsStore.Item.Music]);
+            Assert.AreEqual(100, loaded[SettingsStore.Item.Effects]);
             Assert.IsFalse(loaded.Hints);
             Assert.IsFalse(loaded.Controls);
-            Assert.AreEqual(100, new UISettings(Read, true)[UISettings.Item.Master]);
-            Assert.IsTrue(new UISettings((_, _) => 999).Controls);
-            Assert.AreEqual(0, new UISettings((_, _) => -1)[UISettings.Item.Music]);
+            Assert.AreEqual(100, new SettingsStore(Read, true)[SettingsStore.Item.Master]);
+            Assert.IsTrue(new SettingsStore((_, _) => 999).Controls);
+            Assert.AreEqual(0, new SettingsStore((_, _) => -1)[SettingsStore.Item.Music]);
         }
 
         [TestCase(1280, 720)]
@@ -225,7 +307,7 @@ namespace LittleWitch.Tests
         {
             using var procedure = new Procedure();
             using var loader = new SceneLoader(_ => new Operation { Done = true });
-            var flow = new MainFlow(procedure, loader, new CoreSession(), _ => { }, () => true,
+            var flow = new CoreGameFlow(procedure, loader, new CoreSession(), _ => { }, () => true,
                 inspect: () => (true, null));
             int side = 0;
             int Hit(float x, float y, bool settings = false)
@@ -242,7 +324,7 @@ namespace LittleWitch.Tests
             Assert.AreEqual(-1, side);
             Assert.AreEqual(1, Hit(840, 277, true));
             Assert.AreEqual(1, side);
-            Assert.AreEqual((int)UISettings.Item.Count, Hit(640, 530, true));
+            Assert.AreEqual((int)SettingsStore.Item.Count, Hit(640, 530, true));
             flow.StartGame();
             Assert.AreEqual(-1, Hit(385, 501));
             Assert.AreEqual(0, Hit(640, 370));
@@ -263,7 +345,7 @@ namespace LittleWitch.Tests
             using var loader = new SceneLoader(_ => null);
             int unloads = 0;
             bool Unexpected(CoreSession _, out string error) => throw new InvalidOperationException();
-            var flow = new MainFlow(procedure, loader, new CoreSession(), _ => { },
+            var flow = new CoreGameFlow(procedure, loader, new CoreSession(), _ => { },
                 () => ++unloads == 1, save: Unexpected);
             flow.RecoverArea();
             Assert.AreEqual(Page.Returning, flow.Current);
@@ -291,7 +373,7 @@ namespace LittleWitch.Tests
             var operation = new Operation { Done = true, Error = "activation failed" };
             using var loader = new SceneLoader(path => unavailable ? null : operation);
             bool failed = true;
-            var flow = new MainFlow(procedure, loader, new CoreSession(), _ => { },
+            var flow = new CoreGameFlow(procedure, loader, new CoreSession(), _ => { },
                 () => failed ? throw new InvalidOperationException("busy") : true);
             flow.StartGame();
             procedure.Tick(0, 1);

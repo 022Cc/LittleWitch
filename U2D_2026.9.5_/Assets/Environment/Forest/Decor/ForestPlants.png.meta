@@ -1,0 +1,414 @@
+fileFormatVersion: 2
+guid: 5e312be14057eeb4cbd1daf19b510937
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 192
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RootLong
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 697
+        width: 454
+        height: 311
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -227, y: 155.5}
+        - {x: 227, y: 155.5}
+        - {x: 227, y: -155.5}
+        - {x: -227, y: -155.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 546a9cb24e45ff742ad21e5aed6741f5
+      internalID: -529035527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RootFork
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 709
+        width: 448
+        height: 267
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -224, y: 133.5}
+        - {x: 224, y: 133.5}
+        - {x: 224, y: -133.5}
+        - {x: -224, y: -133.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a86beeacbe41314bbc1beeaab15b148
+      internalID: 495701914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RootBase
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 706
+        width: 458
+        height: 301
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -229, y: 150.5}
+        - {x: 229, y: 150.5}
+        - {x: 229, y: -150.5}
+        - {x: -229, y: -150.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a70a43021c5a5645b3779c0846e2259
+      internalID: 215187309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Moss
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 387
+        width: 433
+        height: 225
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -216.5, y: 112.5}
+        - {x: 216.5, y: 112.5}
+        - {x: 216.5, y: -112.5}
+        - {x: -216.5, y: -112.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b6eb4029f01ab44f9c53c1ec7052731
+      internalID: 271517421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Vine
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 367
+        width: 267
+        height: 298
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -133.5, y: 149}
+        - {x: 133.5, y: 149}
+        - {x: 133.5, y: -149}
+        - {x: -133.5, y: -149}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fb07449ed0e2b0458a604d48fcbb667
+      internalID: -68281739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ivy
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 365
+        width: 445
+        height: 293
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -222.5, y: 146.5}
+        - {x: 222.5, y: 146.5}
+        - {x: 222.5, y: -146.5}
+        - {x: -222.5, y: -146.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1a697b8239ae4c4f84dd49140f74e9d
+      internalID: -668495833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flowers
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 67
+        width: 409
+        height: 238
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -204.5, y: 119}
+        - {x: 204.5, y: 119}
+        - {x: 204.5, y: -119}
+        - {x: -204.5, y: -119}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d253a45c3504f424db3d1fc4b8193e8c
+      internalID: -306442584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fern
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 50
+        width: 450
+        height: 254
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -225, y: 127}
+        - {x: 225, y: 127}
+        - {x: 225, y: -127}
+        - {x: -225, y: -127}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ae12a4dead4d2148b942169f800b603
+      internalID: 481282800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bud
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 96
+        width: 136
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -68, y: 41.5}
+        - {x: 68, y: 41.5}
+        - {x: 68, y: -41.5}
+        - {x: -68, y: -41.5}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d1b24df45e2d3d4b8092b205c9338a5
+      internalID: 1470281817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Leaves
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 97
+        width: 229
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -114.5, y: 87}
+        - {x: 114.5, y: 87}
+        - {x: 114.5, y: -87}
+        - {x: -50.5, y: -87}
+        - {x: -50.5, y: -1}
+        - {x: -114.5, y: -1}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14c1d0293fd9e1e41b95be8f4bd76842
+      internalID: 17581983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprout
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 96
+        width: 146
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: -73, y: 50}
+        - {x: 73, y: 50}
+        - {x: 73, y: -50}
+        - {x: -73, y: -50}
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b12a43de7a4a3ca49b9853fa3568f3ec
+      internalID: 874882046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a27c07e480d019a48a1aaa7e2b632edc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Bud: 1470281817
+      Fern: 481282800
+      Flowers: -306442584
+      Ivy: -668495833
+      Leaves: 17581983
+      Moss: 271517421
+      RootBase: 215187309
+      RootFork: 495701914
+      RootLong: -529035527
+      Sprout: 874882046
+      Vine: -68281739
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

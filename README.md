@@ -5,5 +5,11 @@
 ## 在 Unity 里试玩
 
 1. 用 Unity Hub 打开仓库中的 [U2D_2026.9.5_](U2D_2026.9.5_/) 文件夹。工程使用 Unity **6000.0.2f1**。
-2. 等待 Unity 还原包和导入资源，在 Project 窗口打开 [Main.unity](U2D_2026.9.5_/Assets/Scenes/Main.unity)，按 Play 进入主菜单。
-3. 快速测试可以直接播放[连通地图](U2D_2026.9.5_/Assets/Scenes/ForestF01ToR20.unity)、[蘑菇女王](U2D_2026.9.5_/Assets/Scenes/MushroomQueen.unity)或[练习场](U2D_2026.9.5_/Assets/Scenes/SpellPractice.unity)。直接开图不写入主线存档。
+2. 首次打开时请联网，等待 Unity 通过 OpenUPM 还原 YooAsset 3.0.7 并导入资源。
+3. 在 Project 窗口打开 [Main.unity](U2D_2026.9.5_/Assets/Scenes/Main.unity)，按 Play 进入主菜单，选择「新游戏」或「继续游戏」。编辑器使用 YooAsset 模拟模式，无需预先构建资源包。
+
+## 关卡与代码
+
+[World](U2D_2026.9.5_/Assets/Scenes/World.unity) 管理玩家、镜头和区域切换。可直接在编辑器试玩[森林](U2D_2026.9.5_/Assets/Scenes/Forest.unity)、[枯水城](U2D_2026.9.5_/Assets/Scenes/City.unity)、[岩石圈](U2D_2026.9.5_/Assets/Scenes/Rock.unity)和[沙漠](U2D_2026.9.5_/Assets/Scenes/Desert.unity)。单独测试战斗可打开[蘑菇 Boss](U2D_2026.9.5_/Assets/Scenes/MushroomQueen.unity)或[练习场](U2D_2026.9.5_/Assets/Scenes/SpellPractice.unity)。
+
+[通用框架](U2D_2026.9.5_/Assets/Framework/) · [游戏逻辑](U2D_2026.9.5_/Assets/Game/Runtime/) · [编辑器工具](U2D_2026.9.5_/Assets/Game/Editor/) · [测试](U2D_2026.9.5_/Assets/Game/Tests/Editor/)

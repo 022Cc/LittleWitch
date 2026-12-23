@@ -1,5 +1,5 @@
-using LittleWitch.Game.Config;
-using LittleWitch.Game.Player;
+using LittleWitch.Game.Data.Config;
+using LittleWitch.Game.Entity.Player;
 using NUnit.Framework;
 
 namespace LittleWitch.Tests
@@ -10,7 +10,7 @@ namespace LittleWitch.Tests
         public void DefaultsPreserveQueenAndForest()
         {
             var staff = ConfigCombat.Values.Validate(ConfigCombat.Values.Defaults);
-            var queen = ConfigMushroomQueen.Values.Validate(ConfigMushroomQueen.Values.Defaults);
+            var queen = ConfigMushroomBoss.Values.Validate(ConfigMushroomBoss.Values.Defaults);
             var enemy = ConfigEnemy.Values.Validate(ConfigEnemy.Values.Defaults);
             Assert.AreEqual(2, staff.FirstDamage);
             Assert.AreEqual(3, staff.SecondDamage);
@@ -44,7 +44,7 @@ namespace LittleWitch.Tests
             staff.FirstStop = 0;
             staff.SecondStop = .1f;
             staff.FinisherStop = .2f;
-            var combo = new StaffCombo(_ => 10, () => false, null, staff);
+            var combo = new PlayerCombo(_ => 10, () => false, null, staff);
             combo.Read(true, false);
             Assert.AreEqual(.25f, combo.GroundSpeed);
             combo.Advance(.1f);
@@ -75,12 +75,12 @@ namespace LittleWitch.Tests
             Assert.AreEqual(0f, safe.FirstSwingSpeed);
             Assert.IsTrue(float.IsNaN(staff.FirstStop));
 
-            var queen = ConfigMushroomQueen.Values.Defaults;
+            var queen = ConfigMushroomBoss.Values.Defaults;
             queen.FranticSpinSpeed = float.PositiveInfinity;
             queen.ElegantSpinLoops = int.MaxValue;
             queen.FrenzyThreshold = 2;
             queen.Invulnerability = -1;
-            var valid = ConfigMushroomQueen.Values.Validate(queen);
+            var valid = ConfigMushroomBoss.Values.Validate(queen);
             Assert.AreEqual(5f, valid.FranticSpinSpeed);
             Assert.AreEqual(6, valid.ElegantSpinLoops);
             Assert.AreEqual(.9f, valid.FrenzyThreshold);

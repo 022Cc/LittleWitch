@@ -1,8 +1,8 @@
-using LittleWitch.Game.Config;
 using NUnit.Framework;
-using SpellPractice;
+using LittleWitch.Game.Data.Config;
+using LittleWitch.Game.Entity.Player;
 using UnityEngine;
-using static SpellPractice.SpellPracticePlayer;
+using static LittleWitch.Game.Entity.Player.PlayerController;
 
 namespace LittleWitch.Tests
 {

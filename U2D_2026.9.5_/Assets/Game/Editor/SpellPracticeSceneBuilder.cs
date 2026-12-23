@@ -1,9 +1,11 @@
+using LittleWitch.Game.Entity.Player;
+using LittleWitch.Game.World.Region.Practice;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace SpellPractice
+namespace LittleWitch.Game.Editor
 {
     public static class SpellPracticeSceneBuilder
     {
@@ -25,30 +27,30 @@ namespace SpellPractice
             Material dummy = MakeMaterial("Target", new Color(0.90f, 0.61f, 0.33f));
             Material defense = MakeMaterial("Shield", new Color(0.38f, 0.82f, 0.99f));
             Material melee = MakeMaterial("Strike", new Color(1f, 0.88f, 0.49f));
-            Material hazard = MakeMaterial("Pulse", SpellPracticeArena.HazardColor);
+            Material hazard = MakeMaterial("Pulse", PracticeArena.HazardColor);
             Material wallSurface = MakeMaterial("Climb Wall", new Color(0.16f, 0.30f, 0.47f));
             Material crackedStone = MakeMaterial("Cracked Floor", new Color(0.71f, 0.48f, 0.27f));
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            var arena = new GameObject("Spell Practice").AddComponent<SpellPracticeArena>();
+            var arena = new GameObject("Spell Practice").AddComponent<PracticeArena>();
             var camera = new GameObject("Main Camera").AddComponent<Camera>();
             camera.tag = "MainCamera";
             camera.gameObject.AddComponent<AudioListener>();
             camera.transform.position = new Vector3(-11.45f, 1.4f, -12f);
             camera.orthographic = true;
-            camera.orthographicSize = 4.3f;
+            camera.orthographicSize = 5f;
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(0.07f, 0.095f, 0.14f);
 
-            float crackedLeft = SpellPracticeArena.CrackedFloorX - SpellPracticeArena.CrackedFloorWidth * 0.5f;
-            float crackedRight = SpellPracticeArena.CrackedFloorX + SpellPracticeArena.CrackedFloorWidth * 0.5f;
+            float crackedLeft = PracticeArena.CrackedFloorX - PracticeArena.CrackedFloorWidth * 0.5f;
+            float crackedRight = PracticeArena.CrackedFloorX + PracticeArena.CrackedFloorWidth * 0.5f;
             BuildTrainingFloor(-28f, crackedLeft, floor);
-            BuildTrainingFloor(crackedRight, SpellPracticeArena.WaterLeft, floor);
+            BuildTrainingFloor(crackedRight, PracticeArena.WaterLeft, floor);
             BoxCollider2D crackedFloor = BuildCrackedFloor(crackedStone, floor, wallSurface);
             Cube("Platform - left ledge", new Vector3(-26f, 0.52f, 0), new Vector3(2.5f, 1.04f, 1f), floor, true);
             BoxCollider2D leftJumpWall = BuildJumpWall(-1, wallSurface, defense);
             BoxCollider2D rightJumpWall = BuildJumpWall(1, wallSurface, defense);
-            Cube("Wall jump start mark", new Vector3(SpellPracticeArena.JumpShaftX, -0.055f, -0.53f),
+            Cube("Wall jump start mark", new Vector3(PracticeArena.JumpShaftX, -0.055f, -0.53f),
                 new Vector3(1.2f, 0.065f, 0.08f), defense);
             var shaftArrow = new GameObject("Arrow toward the wall jump area").transform;
             shaftArrow.SetPositionAndRotation(new Vector3(-13.65f, 0.28f, -0.56f), Quaternion.Euler(0f, 0f, 90f));
@@ -57,9 +59,9 @@ namespace SpellPractice
             Cube("Platform - far step", new Vector3(14.5f, 0.49f, 0), new Vector3(2.4f, 0.98f, 1f), floor, true);
             Cube("Practice lane marking", new Vector3(-1.48f, -0.07f, -0.53f), new Vector3(5.95f, 0.08f, 0.025f), hazard);
 
-            float waterWidth = SpellPracticeArena.WaterRight - SpellPracticeArena.WaterLeft;
-            float waterX = SpellPracticeArena.WaterLeft + waterWidth * 0.5f;
-            float waterY = SpellPracticeArena.WaterSurface;
+            float waterWidth = PracticeArena.WaterRight - PracticeArena.WaterLeft;
+            float waterX = PracticeArena.WaterLeft + waterWidth * 0.5f;
+            float waterY = PracticeArena.WaterSurface;
             Cube("Water", new Vector3(waterX, waterY - 1.3f, 0.48f), new Vector3(waterWidth, 2.6f, 1f), water);
             Cube("Waterline", new Vector3(waterX, waterY - 0.025f, -0.07f), new Vector3(waterWidth, 0.05f, 0.12f), waterline);
 
@@ -68,7 +70,7 @@ namespace SpellPractice
             var iceGroup = new GameObject("Ice segments").transform;
             for (int i = 0; i < tiles.Length; i++)
             {
-                float x = SpellPracticeArena.WaterLeft + tileWidth * (i + 0.5f);
+                float x = PracticeArena.WaterLeft + tileWidth * (i + 0.5f);
                 tiles[i] = Cube($"Ice {i + 1:00}", new Vector3(x, waterY, 0), new Vector3(tileWidth, 0.12f, 1f), ice, true);
                 tiles[i].transform.SetParent(iceGroup);
                 tiles[i].SetActive(false);
@@ -97,8 +99,8 @@ namespace SpellPractice
 
         private static BoxCollider2D BuildCrackedFloor(Material stone, Material floor, Material recess)
         {
-            float x = SpellPracticeArena.CrackedFloorX;
-            float width = SpellPracticeArena.CrackedFloorWidth;
+            float x = PracticeArena.CrackedFloorX;
+            float width = PracticeArena.CrackedFloorWidth;
             Cube("Slam pit - lower landing", new Vector3(x, -1.12f, 0f), new Vector3(width, 0.28f, 1f), floor, true);
             Cube("Slam pit - backdrop", new Vector3(x, -0.49f, 0.6f), new Vector3(width, 0.98f, 0.1f), recess);
 
@@ -119,20 +121,20 @@ namespace SpellPractice
             return collider;
         }
 
-        internal static SpellPracticePlayer CreatePlayer(float x)
+        internal static PlayerController CreatePlayer(float x)
         {
             var actor = new GameObject("Little Witch");
-            actor.transform.position = new Vector3(x, SpellPracticePlayer.FootOffset, 0f);
+            actor.transform.position = new Vector3(x, PlayerController.FootOffset, 0f);
             var box = actor.AddComponent<BoxCollider2D>();
-            box.size = new Vector2(SpellPracticePlayer.BodyWidth, SpellPracticePlayer.BodyHeight);
-            box.offset = Vector2.up * (SpellPracticePlayer.BodyHeight * 0.5f - SpellPracticePlayer.FootOffset);
+            box.size = new Vector2(PlayerController.BodyWidth, PlayerController.BodyHeight);
+            box.offset = Vector2.up * (PlayerController.BodyHeight * 0.5f - PlayerController.FootOffset);
             AttachVisual(actor.transform);
             var body = actor.AddComponent<Rigidbody2D>();
             body.gravityScale = 0f;
             body.constraints = RigidbodyConstraints2D.FreezeRotation;
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
-            return actor.AddComponent<SpellPracticePlayer>();
+            return actor.AddComponent<PlayerController>();
         }
 
         public static void AttachVisual(Transform player)
@@ -140,7 +142,7 @@ namespace SpellPractice
             const string path = "Assets/Characters/LittleWitch/Prefabs/LittleWitch.prefab";
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             var visual = (GameObject)PrefabUtility.InstantiatePrefab(prefab, player);
-            visual.transform.localPosition = new Vector3(0f, -SpellPracticePlayer.FootOffset, -0.8f);
+            visual.transform.localPosition = new Vector3(0f, -PlayerController.FootOffset, -0.8f);
         }
 
         private static void Stroke(Transform parent, string name, Vector2 from, Vector2 to, float z, float thickness, Material material)
@@ -155,9 +157,9 @@ namespace SpellPractice
         private static BoxCollider2D BuildJumpWall(int side, Material surface, Material marking)
         {
             const float bottom = 1.22f;
-            float width = SpellPracticeArena.JumpWallWidth;
-            float top = SpellPracticeArena.JumpWallTop;
-            float x = SpellPracticeArena.JumpShaftX + side * (SpellPracticeArena.JumpWallHalfGap + width * 0.5f);
+            float width = PracticeArena.JumpWallWidth;
+            float top = PracticeArena.JumpWallTop;
+            float x = PracticeArena.JumpShaftX + side * (PracticeArena.JumpWallHalfGap + width * 0.5f);
             string name = side < 0 ? "Wall jump - left wall and landing" : "Wall jump - right wall and landing";
             GameObject wall = Cube(name, new Vector3(x, (bottom + top) * 0.5f, 0f),
                 new Vector3(width, top - bottom, 1f), surface, true);

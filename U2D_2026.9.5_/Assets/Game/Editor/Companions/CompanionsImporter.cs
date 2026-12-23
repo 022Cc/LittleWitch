@@ -19,7 +19,9 @@ namespace LittleWitch.Game.Editor
             texture.filterMode = FilterMode.Bilinear;
             texture.wrapMode = TextureWrapMode.Clamp;
             // 桌面 BC7 共用色彩与透明度端点，透明扩色区会出现灰块。BC3 独立编码透明度。
-            texture.textureCompression = TextureImporterCompression.Compressed;
+            // 默认平台已有的高质量压缩由图集配置决定，重导入时保留。桌面格式在下方单独指定。
+            if (texture.textureCompression != TextureImporterCompression.CompressedHQ)
+                texture.textureCompression = TextureImporterCompression.Compressed;
             var desktop = texture.GetPlatformTextureSettings("Standalone");
             desktop.name = "Standalone";
             desktop.overridden = true;

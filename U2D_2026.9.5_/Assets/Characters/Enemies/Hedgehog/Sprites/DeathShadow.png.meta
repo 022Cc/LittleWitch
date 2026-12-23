@@ -1,0 +1,479 @@
+fileFormatVersion: 2
+guid: 45d485ebf2be95d4d3df5be479745e27
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: DeathShadow_0
+  - first:
+      213: 21300002
+    second: DeathShadow_1
+  - first:
+      213: 21300004
+    second: DeathShadow_2
+  - first:
+      213: 21300006
+    second: DeathShadow_3
+  - first:
+      213: 21300008
+    second: DeathShadow_4
+  - first:
+      213: 21300010
+    second: DeathShadow_5
+  - first:
+      213: 21300012
+    second: DeathShadow_6
+  - first:
+      213: 21300014
+    second: DeathShadow_7
+  - first:
+      213: 21300016
+    second: DeathShadow_8
+  - first:
+      213: 21300018
+    second: DeathShadow_9
+  - first:
+      213: 21300020
+    second: DeathShadow_10
+  - first:
+      213: 21300022
+    second: DeathShadow_11
+  - first:
+      213: 21300024
+    second: DeathShadow_12
+  - first:
+      213: 21300026
+    second: DeathShadow_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 268
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DeathShadow_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 900
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83743ce78297bbab8d4849956879d5f8
+      internalID: 21300000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeathShadow_1
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 900
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1aeb55fabf2663b532c94c904f25a72
+      internalID: 21300002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeathShadow_2
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 900
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15d6298e44036a865901c79f14a7efc4
+      internalID: 21300004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeathShadow_3
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 900
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e360731326dc03143696a9f6a3655f4
+      internalID: 21300006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeathShadow_4
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 900
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a4f93b1781e9ecebd1385eefe34b730
+      internalID: 21300008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeathShadow_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 450
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33a56ab4599a93d265666b493eeaef03
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeathShadow_6
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 450
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef8085179182dd6e0b15bade3f61bb5a
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeathShadow_7
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 450
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69b5da5cbbbdfdd6da38d5c7fdfc90c0
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeathShadow_8
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 450
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 741f62d7044743ec5c752db7f38a3f05
+      internalID: 21300016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeathShadow_9
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 450
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a767a59743b6d82a2c7e0059070a665
+      internalID: 21300018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeathShadow_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49edfaf5f7c465ffd2a4564ff2d578fa
+      internalID: 21300020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeathShadow_11
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 0
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc9058b3534777efb54e6b00f1c4eba2
+      internalID: 21300022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeathShadow_12
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 0
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16d8b943dfd087339018a3cfca49e05d
+      internalID: 21300024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DeathShadow_13
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 0
+        width: 680
+        height: 450
+      alignment: 9
+      pivot: {x: 0.5, y: 0.07777777777777778}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e71434f1edd19ec0b70439692d9e7f0
+      internalID: 21300026
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      DeathShadow_0: 21300000
+      DeathShadow_1: 21300002
+      DeathShadow_2: 21300004
+      DeathShadow_3: 21300006
+      DeathShadow_4: 21300008
+      DeathShadow_5: 21300010
+      DeathShadow_6: 21300012
+      DeathShadow_7: 21300014
+      DeathShadow_8: 21300016
+      DeathShadow_9: 21300018
+      DeathShadow_10: 21300020
+      DeathShadow_11: 21300022
+      DeathShadow_12: 21300024
+      DeathShadow_13: 21300026
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

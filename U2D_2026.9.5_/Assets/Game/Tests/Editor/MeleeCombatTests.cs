@@ -1,6 +1,6 @@
 using System;
-using LittleWitch.Game.Combat;
 using NUnit.Framework;
+using LittleWitch.Game.Combat;
 using UnityEngine;
 
 namespace LittleWitch.Tests
@@ -40,7 +40,7 @@ namespace LittleWitch.Tests
         [Test]
         public void OneSwingHitsAllOverlapsAndDeduplicatesSharedIdentity()
         {
-            var combat = new MeleeCombat();
+            var combat = new CombatMelee();
             var a = new Target(1);
             var b = new Target(2);
             var duplicate = new Target(1);
@@ -58,7 +58,7 @@ namespace LittleWitch.Tests
         [Test]
         public void MissThenMovingTargetEntersSameSwing()
         {
-            var combat = new MeleeCombat();
+            var combat = new CombatMelee();
             var target = new Target(1);
             combat.Bind(new[] { target });
             Assert.IsFalse(combat.Resolve(Strike(x: -3)).Hit);
@@ -71,7 +71,7 @@ namespace LittleWitch.Tests
         [Test]
         public void NullInactiveAndRejectedTargetsDoNotSpendHitOrRewardMana()
         {
-            var combat = new MeleeCombat();
+            var combat = new CombatMelee();
             var target = new Target(1) { Enabled = false, Result = default };
             combat.Bind(new IMeleeTarget[] { null, target });
             Assert.IsFalse(combat.Resolve(Strike()).Hit);
@@ -87,7 +87,7 @@ namespace LittleWitch.Tests
         [Test]
         public void FeedbackAggregatesWithoutOverwritingFinisher()
         {
-            var combat = new MeleeCombat();
+            var combat = new CombatMelee();
             combat.Bind(new[] {
                 new Target(1) { Result = new MeleeResult(2, finisher: true) },
                 new Target(2) { Result = new MeleeResult(1, mana: .5f) }
@@ -102,7 +102,7 @@ namespace LittleWitch.Tests
         [Test]
         public void RebindingRestoresForestAndReleasesPreviousGroup()
         {
-            var combat = new MeleeCombat();
+            var combat = new CombatMelee();
             var forest = new Target(1);
             var boss = new Target(1);
             Assert.IsFalse(combat.Resolve(Strike()).Hit);
@@ -121,7 +121,7 @@ namespace LittleWitch.Tests
         [Test]
         public void RebindingInsideReceiverStopsOldBatchAndDropsItsFeedback()
         {
-            var combat = new MeleeCombat();
+            var combat = new CombatMelee();
             var next = new Target(1);
             var skipped = new Target(2);
             var first = new Target(1) { OnHit = () => combat.Bind(new[] { next }) };

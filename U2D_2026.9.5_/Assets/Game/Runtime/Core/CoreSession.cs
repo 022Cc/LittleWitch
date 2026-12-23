@@ -1,11 +1,11 @@
-using LittleWitch.Game.Model;
-using LittleWitch.Game.Config;
-using LittleWitch.Game.Player;
+using LittleWitch.Game.Data.Config;
+using LittleWitch.Game.Data.Model;
+using LittleWitch.Game.Entity.Player;
 
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("LittleWitch.Tests")]
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("LittleWitch.Game.Editor")]
 
-namespace LittleWitch.Game
+namespace LittleWitch.Game.Core
 {
     // 一次 Play 的主线进度。场景只借用模型，不把场景对象带到下一次加载。
     internal sealed class CoreSession

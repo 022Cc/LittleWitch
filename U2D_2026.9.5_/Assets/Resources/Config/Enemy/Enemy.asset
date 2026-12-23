@@ -15,6 +15,7 @@ MonoBehaviour:
   values:
     Health: 1
     GuardHealth: 1
+    HedgehogHealth: 4
     Armor: 0
     GuardArmor: 0
     Protection: 0.04

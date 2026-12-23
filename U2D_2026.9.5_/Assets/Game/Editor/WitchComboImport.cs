@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace SpellPractice
+namespace LittleWitch.Game.Editor
 {
     public sealed class WitchComboImport : AssetPostprocessor
     {

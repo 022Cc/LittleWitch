@@ -1,6 +1,6 @@
-using LittleWitch.Game.Combat;
-using LittleWitch.Game.Config;
 using NUnit.Framework;
+using LittleWitch.Game.Combat;
+using LittleWitch.Game.Data.Config;
 using UnityEngine;
 
 namespace LittleWitch.Tests
@@ -73,7 +73,7 @@ namespace LittleWitch.Tests
         [Test]
         public void RebindingSameArrayDuringHitDropsOldFeedback()
         {
-            var combat = new MeleeCombat();
+            var combat = new CombatMelee();
             var target = new MeleeCombatTests.Target(1);
             var group = new IMeleeTarget[] { target, new MeleeCombatTests.Target(2) };
             var swing = new MeleeAttack(1, false, 10, 1, target.Box);

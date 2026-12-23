@@ -2,7 +2,7 @@ using System;
 
 namespace LittleWitch.Game.Combat
 {
-    // 每个目标独立持有。普通敌人与女王共用实际扣血规则，演出和停顿由调用方决定。
+    // 每个目标独立持有。普通敌人与蘑菇 Boss 共用实际扣血规则，演出和停顿由调用方决定。
     internal sealed class CombatReceiver
     {
         public int Health { get; private set; }

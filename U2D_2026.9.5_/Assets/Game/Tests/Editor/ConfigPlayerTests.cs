@@ -1,11 +1,10 @@
 using System;
-using LittleWitch.Game;
-using LittleWitch.Game.Config;
-using LittleWitch.Game.Model;
-using LittleWitch.Game.Player;
 using NUnit.Framework;
-using SpellPractice;
-using static SpellPractice.SpellPracticePlayer;
+using LittleWitch.Game.Core;
+using LittleWitch.Game.Data.Config;
+using LittleWitch.Game.Data.Model;
+using LittleWitch.Game.Entity.Player;
+using static LittleWitch.Game.Entity.Player.PlayerController;
 
 namespace LittleWitch.Tests
 {

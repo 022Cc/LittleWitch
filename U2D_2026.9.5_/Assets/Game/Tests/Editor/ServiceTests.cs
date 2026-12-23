@@ -1,7 +1,7 @@
+using LittleWitch.Game.Core;
 using System;
 using System.Collections.Generic;
 using LittleWitch.Framework;
-using LittleWitch.Game;
 using NUnit.Framework;
 
 namespace LittleWitch.Tests
@@ -168,7 +168,7 @@ namespace LittleWitch.Tests
         public void SessionReleasesRemainingOwnersEvenIfCleanupFails()
         {
             var host = new ModuleHost();
-            var services = new GameServices(null);
+            var services = new CoreServices(null);
             host.Register(services);
             host.Initialize();
             var timer = services.Timers.After(1, () => { });

@@ -1,7 +1,11 @@
 using System.Collections.Generic;
 using System.Reflection;
 using LittleWitch.Game.Combat;
-using SpellPractice;
+using LittleWitch.Game.Entity.Boss.MushroomBoss;
+using LittleWitch.Game.Entity.Enemy;
+using LittleWitch.Game.Entity.Player;
+using LittleWitch.Game.World;
+using LittleWitch.Game.World.Region.Practice;
 using UnityEditor;
 using UnityEngine;
 
@@ -10,11 +14,12 @@ namespace LittleWitch.Game.Editor
     internal static class EditorDebugGizmos
     {
         static readonly List<Collider2D> nearby = new();
-        static SpellPracticePlayer owner;
-        static MushroomQueenBattle boss;
+        static PlayerController owner;
+        static WorldController world;
+        static MushroomBossBattle boss;
         static IMeleeTarget[] targets;
-        static QueenAttacks attacks;
-        static QueenChoreography motion;
+        static MushroomBossAttacks attacks;
+        static MushroomBossChoreography motion;
         static bool battleBound;
 
         internal static bool Visible => owner;
@@ -23,12 +28,13 @@ namespace LittleWitch.Game.Editor
         static T Read<T>(object source, string field) where T : class =>
             source.GetType().GetField(field, BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(source) as T;
 
-        internal static void Show(SpellPracticePlayer player, ForestRoute route, MushroomQueenBattle queen)
+        internal static void Show(PlayerController player, WorldController route, MushroomBossBattle queen)
         {
             owner = player;
+            world = route;
             boss = queen;
-            if (route) targets = Read<ForestEnemies>(route, "mobs")?.Targets;
-            else if (!queen) targets = new IMeleeTarget[] { Object.FindFirstObjectByType<SpellPracticeArena>() };
+            if (route) targets = Read<EnemyGroup>(route, "mobs")?.Targets;
+            else if (!queen) targets = new IMeleeTarget[] { Object.FindFirstObjectByType<PracticeArena>() };
             BindBattle();
             SceneView.RepaintAll();
         }
@@ -36,6 +42,7 @@ namespace LittleWitch.Game.Editor
         internal static void Hide()
         {
             owner = null;
+            world = null;
             boss = null;
             targets = null;
             attacks = null;
@@ -45,18 +52,18 @@ namespace LittleWitch.Game.Editor
             SceneView.RepaintAll();
         }
 
-        // 森林女王首次入场才执行 Start，之后重开沿用同一套对象。
+        // 蘑菇 Boss 首次入场才执行 Start，之后重开沿用同一套对象。
         internal static void BindBattle()
         {
             if (!owner || !boss || !boss.didStart || battleBound) return;
             battleBound = true;
-            attacks = Read<QueenAttacks>(boss, "attacks");
-            motion = Read<QueenChoreography>(boss, "sequence");
-            if (attacks == null || motion == null) Debug.LogWarning("未取得女王的攻击判定，暂时只显示碰撞和挥杖。");
+            attacks = Read<MushroomBossAttacks>(boss, "attacks");
+            motion = Read<MushroomBossChoreography>(boss, "sequence");
+            if (attacks == null || motion == null) Debug.LogWarning("未取得蘑菇 Boss 的攻击判定，暂时只显示碰撞和挥杖。");
         }
 
         [DrawGizmo(GizmoType.Selected | GizmoType.NonSelected)]
-        static void Draw(SpellPracticePlayer player, GizmoType type)
+        static void Draw(PlayerController player, GizmoType type)
         {
             if (!Application.isPlaying || !owner || player != owner || player.ReadingMap) return;
             var previous = Gizmos.color;
@@ -64,7 +71,7 @@ namespace LittleWitch.Game.Editor
             {
                 Physics2D.OverlapBox(player.Position, new Vector2(32, 20), 0, new ContactFilter2D(), nearby);
                 foreach (var collider in nearby)
-                    if (collider && collider.gameObject.scene == player.gameObject.scene)
+                    if (collider && (world ? world.Owns(collider.gameObject.scene) : collider.gameObject.scene == player.gameObject.scene))
                         Box(collider.bounds, Color.green);
 
                 if (boss && boss.isActiveAndEnabled)

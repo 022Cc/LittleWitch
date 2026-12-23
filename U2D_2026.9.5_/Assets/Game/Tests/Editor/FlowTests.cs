@@ -1,7 +1,7 @@
+using LittleWitch.Game.Core;
 using System;
 using System.Collections.Generic;
 using LittleWitch.Framework;
-using LittleWitch.Game;
 using NUnit.Framework;
 
 namespace LittleWitch.Tests
@@ -178,7 +178,7 @@ namespace LittleWitch.Tests
             using var host = new ModuleHost();
             var trace = new List<string>();
             var errors = new List<Exception>();
-            var services = new GameServices(null, errors.Add);
+            var services = new CoreServices(null, errors.Add);
             host.Register(services);
             host.Initialize();
             services.Procedure.Add("play", new Step { OnTick = () => trace.Add("flow") });
@@ -200,7 +200,7 @@ namespace LittleWitch.Tests
         {
             using var host = new ModuleHost();
             var errors = new List<Exception>();
-            var services = new GameServices(null, errors.Add);
+            var services = new CoreServices(null, errors.Add);
             host.Register(services);
             host.Initialize();
             var pending = services.SceneTimers.After(10, () => { });
@@ -217,7 +217,7 @@ namespace LittleWitch.Tests
         public void SceneChangeDuringTickReleasesOnlySceneTimersAndExitReleasesBoth()
         {
             using var host = new ModuleHost();
-            var services = new GameServices(null);
+            var services = new CoreServices(null);
             host.Register(services);
             host.Initialize();
             var trace = new List<string>();
@@ -248,7 +248,7 @@ namespace LittleWitch.Tests
             for (int i = 1; i <= 2; i++)
             {
                 using var host = new ModuleHost();
-                var services = new GameServices(null);
+                var services = new CoreServices(null);
                 host.Register(services);
                 host.Initialize();
                 host.Tick(0, 0);

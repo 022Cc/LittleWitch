@@ -1,4 +1,4 @@
-using LittleWitch.Game.Config;
+using LittleWitch.Game.Data.Config;
 using UnityEditor;
 using UnityEngine;
 

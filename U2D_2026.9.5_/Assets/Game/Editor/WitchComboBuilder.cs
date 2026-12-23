@@ -1,8 +1,9 @@
 using System.IO;
+using LittleWitch.Game.Entity.Player;
 using UnityEditor;
 using UnityEngine;
 
-namespace SpellPractice
+namespace LittleWitch.Game.Editor
 {
     public static class WitchComboBuilder
     {
@@ -22,13 +23,13 @@ namespace SpellPractice
             return sprite;
         }
 
-        [MenuItem("Tools/Mushroom Queen/Refresh witch combo")]
+        [MenuItem("Tools/Mushroom Boss/Refresh witch combo")]
         public static void Bake()
         {
             var rows = File.ReadAllLines(Root + "Timing.csv");
             if (rows.Length != 38) throw new InvalidDataException("Expected 37 combo rows");
-            var art = AssetDatabase.LoadAssetAtPath<WitchCombo>(Path);
-            if (!art) art = ScriptableObject.CreateInstance<WitchCombo>();
+            var art = AssetDatabase.LoadAssetAtPath<PlayerComboAnimation>(Path);
+            if (!art) art = ScriptableObject.CreateInstance<PlayerComboAnimation>();
             var body = new Sprite[37];
             var arc = new Sprite[37];
             var starts = new int[38];
@@ -43,6 +44,14 @@ namespace SpellPractice
             }
             art.body = body;
             art.arc = arc;
+            const string cast = "Assets/Characters/LittleWitch/Sprites/Cast/cast_point_";
+            art.lowerStaff = AssetDatabase.LoadAssetAtPath<Sprite>(cast + "18.png");
+            art.tuckStaff = AssetDatabase.LoadAssetAtPath<Sprite>(cast + "19.png");
+            if (!art.lowerStaff || !art.tuckStaff) throw new InvalidDataException("Missing running recovery poses");
+            const string run = "Assets/Characters/LittleWitch/Sprites/Run/run_";
+            art.runFront = AssetDatabase.LoadAssetAtPath<Sprite>(run + "00.png");
+            art.runBack = AssetDatabase.LoadAssetAtPath<Sprite>(run + "08.png");
+            if (!art.runFront || !art.runBack) throw new InvalidDataException("Missing running waist references");
             art.flashShader = AssetDatabase.LoadAssetAtPath<Shader>(Root + "QueenFlash.shader");
             if (!art.flashShader) throw new InvalidDataException("Missing flash shader");
             art.startsMs = new int[37];
@@ -59,6 +68,6 @@ namespace SpellPractice
             Debug.Log("WITCH_COMBO_READY " + AssetDatabase.AssetPathToGUID(Path));
         }
 
-        public static WitchCombo Art => AssetDatabase.LoadAssetAtPath<WitchCombo>(Path);
+        public static PlayerComboAnimation Art => AssetDatabase.LoadAssetAtPath<PlayerComboAnimation>(Path);
     }
 }

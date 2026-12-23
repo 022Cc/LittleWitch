@@ -1,6 +1,6 @@
+using LittleWitch.Game.Core;
 using System;
 using LittleWitch.Framework;
-using LittleWitch.Game;
 using NUnit.Framework;
 
 namespace LittleWitch.Tests
@@ -30,7 +30,7 @@ namespace LittleWitch.Tests
         {
             var scenes = new EventChannel<string>();
             using var host = new ModuleHost();
-            var clock = new SceneClock(scenes);
+            var clock = new CoreSceneClock(scenes);
             host.Register(clock);
             host.Initialize();
             scenes.Publish("ForestF01F13");
@@ -52,12 +52,12 @@ namespace LittleWitch.Tests
         public void RuntimeAssembliesHaveOneWayReferences()
         {
             var framework = typeof(ModuleHost).Assembly;
-            var game = typeof(SceneClock).Assembly;
-            Assert.AreSame(game, typeof(SpellPractice.SpellPracticePlayer).Assembly);
-            Assert.AreSame(game, typeof(SpellPractice.LittleWitchVisual).Assembly);
-            Assert.AreSame(game, typeof(SpellPractice.MushroomQueenBattle).Assembly);
-            Assert.AreSame(game, typeof(SpellPractice.ForestRoute).Assembly);
-            Assert.AreSame(game, typeof(SpellPractice.SpellPracticeArena).Assembly);
+            var game = typeof(CoreSceneClock).Assembly;
+            Assert.AreSame(game, typeof(LittleWitch.Game.Entity.Player.PlayerController).Assembly);
+            Assert.AreSame(game, typeof(LittleWitch.Game.Entity.Player.PlayerVisual).Assembly);
+            Assert.AreSame(game, typeof(LittleWitch.Game.Entity.Boss.MushroomBoss.MushroomBossBattle).Assembly);
+            Assert.AreSame(game, typeof(LittleWitch.Game.World.WorldController).Assembly);
+            Assert.AreSame(game, typeof(LittleWitch.Game.World.Region.Practice.PracticeArena).Assembly);
             Assert.AreEqual("LittleWitch.Framework", framework.GetName().Name);
             Assert.AreEqual("LittleWitch.Game", game.GetName().Name);
             foreach (var reference in framework.GetReferencedAssemblies())

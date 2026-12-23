@@ -1,5 +1,5 @@
+using LittleWitch.Game.Entity.Player;
 using NUnit.Framework;
-using SpellPractice;
 
 namespace LittleWitch.Tests
 {

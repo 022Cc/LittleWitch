@@ -1,7 +1,10 @@
-using LittleWitch.Game.Main;
-using LittleWitch.Game.Player;
-using LittleWitch.Game.Save;
-using SpellPractice;
+using LittleWitch.Game.Core;
+using LittleWitch.Game.Data.Save;
+using LittleWitch.Game.Entity.Boss.MushroomBoss;
+using LittleWitch.Game.Entity.Player;
+using LittleWitch.Game.UI.Main;
+using LittleWitch.Game.World;
+using LittleWitch.Game.World.Region.City;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -10,11 +13,11 @@ namespace LittleWitch.Game.Editor
 {
     internal sealed class EditorDebugPanel : EditorWindow
     {
-        SpellPracticePlayer player;
-        ForestRoute route;
-        MushroomQueenBattle queen;
+        PlayerController player;
+        WorldController route;
+        MushroomBossBattle queen;
         PlayerVitals vitals;
-        ForestCity city;
+        CityController city => route ? route.City : null;
         string[] rooms;
         int destination;
         Vector2 scroll;
@@ -54,7 +57,6 @@ namespace LittleWitch.Game.Editor
             player = null;
             queen = null;
             route = null;
-            city = null;
             vitals = null;
             rooms = null;
         }
@@ -68,11 +70,11 @@ namespace LittleWitch.Game.Editor
             if (queen) queen.DebugFrozen = false;
             EditorDebugGizmos.Hide();
             EditorDebugTime.Release();
-            if (city != null && route)
+            if (route && route.DebugParty != null)
             {
-                city.DebugNoCooldown = false;
+                route.DebugParty.NoCooldown = false;
                 // 只收起本次调试带出的练习墙，保留原有训练状态。
-                if (practice) city.HideHeavyPractice();
+                if (practice) city?.HideHeavyPractice();
             }
             practice = false;
             // 不撤销存档保护。跳房、解锁和战果已经改变本局模型。
@@ -83,40 +85,49 @@ namespace LittleWitch.Game.Editor
         {
             if (!Application.isPlaying) return;
             if (!ReferenceEquals(player, null) && !Ready) Detach();
-            if (!player && GameEntry.Current && !GameEntry.Current.Session.GameplayBlocked) Bind();
+            if (!player && CoreEntry.Current && !CoreEntry.Current.Session.GameplayBlocked) Bind();
+            if (route && !ReferenceEquals(queen, route.DebugBattle))
+            {
+                queen = route.DebugBattle;
+                if (EditorDebugGizmos.Visible)
+                {
+                    EditorDebugGizmos.Hide();
+                    EditorDebugGizmos.Show(player, route, queen);
+                }
+            }
             if (active && !SaveGame.IsDebug) StopDebug();
             if (EditorDebugGizmos.Visible) EditorDebugGizmos.BindBattle();
             Repaint();
         }
 
-        bool Ready => GameEntry.Current && player && player.isActiveAndEnabled && vitals != null && player.DebugVitals == vitals &&
+        bool Ready => CoreEntry.Current && player && player.isActiveAndEnabled && vitals != null && player.DebugVitals == vitals &&
             player.gameObject.scene == SceneManager.GetActiveScene();
 
         void Bind()
         {
             var scene = SceneManager.GetActiveScene();
-            var found = FindFirstObjectByType<SpellPracticePlayer>();
+            var found = FindFirstObjectByType<PlayerController>();
             if (!found || !found.isActiveAndEnabled || found.gameObject.scene != scene || found.DebugVitals == null) return;
-            var forest = found.GetComponent<ForestRoute>();
+            var forest = found.GetComponent<WorldController>();
             if (forest && !forest.didStart) return;
 
             player = found;
             vitals = player.DebugVitals;
             route = forest;
-            foreach (var battle in FindObjectsByType<MushroomQueenBattle>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (var battle in FindObjectsByType<MushroomBossBattle>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 if (battle.gameObject.scene == scene && battle.player == player) { queen = battle; break; }
             if (!route) return;
-            city = route.City;
+            queen = route.DebugBattle;
             rooms = new string[route.DebugRoomCount];
-            for (int i = 0; i < rooms.Length; ++i) rooms[i] = ForestRooms.RoomId(i + 1);
+            for (int i = 0; i < rooms.Length; ++i) rooms[i] = route.DebugRoomId(i + 1);
             destination = Mathf.Clamp(route.Room - 1, 0, rooms.Length - 1);
         }
 
         void OnGUI()
         {
-            if (!Application.isPlaying || !GameEntry.Current)
+            if (!Application.isPlaying || !CoreEntry.Current)
             {
-                EditorGUILayout.HelpBox("请进入 Play，再从主菜单进入关卡，或直接运行练习场、女王战。", MessageType.Info);
+                EditorGUILayout.HelpBox("请进入 Play，再从主菜单进入关卡，或直接运行练习场、蘑菇 Boss 战。", MessageType.Info);
                 return;
             }
 
@@ -147,7 +158,7 @@ namespace LittleWitch.Game.Editor
         void DrawControls()
         {
             bool blocked = EditorDebugTime.Blocked(player);
-            string location = route && route.Room > 0 ? ForestRooms.RoomId(route.Room) : player.gameObject.scene.name;
+            string location = route && route.Room > 0 ? route.DebugRoomId(route.Room) : player.gameObject.scene.name;
             EditorGUILayout.LabelField($"{location}    生命 {player.Health}/{player.MaxHealth}    法力 {player.Mana:0.#}/{player.MaxMana:0.#}");
             if (!active)
             {
@@ -203,16 +214,16 @@ namespace LittleWitch.Game.Editor
                 if (show) EditorDebugGizmos.Show(player, route, queen);
                 else EditorDebugGizmos.Hide();
             }
-            if (show) EditorGUILayout.HelpBox("请开启视图 Gizmos。绿为碰撞，青为主角受击，黄为目标，紫为挥杖，红为女王招式。", MessageType.None);
+            if (show) EditorGUILayout.HelpBox("请开启视图 Gizmos。绿为碰撞，青为主角受击，黄为目标，紫为挥杖，红为蘑菇 Boss 招式。", MessageType.None);
         }
 
         void DrawQueen()
         {
             EditorGUILayout.Space();
-            EditorGUILayout.LabelField("蘑菇女王", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("蘑菇 Boss", EditorStyles.boldLabel);
             if (!queen.isActiveAndEnabled || !queen.didStart)
             {
-                EditorGUILayout.LabelField("进入 F13 女王战后可冻结或重置。");
+                EditorGUILayout.LabelField("进入 F13 蘑菇 Boss 战后可冻结或重置。");
                 return;
             }
             bool frozen = EditorGUILayout.Toggle("冻结 Boss", queen.DebugFrozen);
@@ -222,7 +233,7 @@ namespace LittleWitch.Game.Editor
 
         void DrawRoute()
         {
-            var model = GameEntry.Current.Session.Player;
+            var model = CoreEntry.Current.Session.Player;
             using (new EditorGUI.DisabledScope(model.Dash && model.WallJump && model.Slam))
                 if (GUILayout.Button("解锁全技能 · 冲刺 / 蹬墙跳 / 下砸")) route.DebugLearnSkills();
             if (route.Desert == null)
@@ -240,7 +251,8 @@ namespace LittleWitch.Game.Editor
                 }
             }
             EditorGUILayout.LabelField("跳房和岩壁练习会重设本局进度。", EditorStyles.miniLabel);
-            if (city == null || rooms.Length < 14) return;
+            var party = route.DebugParty;
+            if (party == null || rooms.Length < 14) return;
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("队友", EditorStyles.boldLabel);
             using (new EditorGUI.DisabledScope(model.RangedCompanion && model.HeavyCompanion))
@@ -249,19 +261,14 @@ namespace LittleWitch.Game.Editor
                     model.RecruitCompanion();
                     if (!model.HeavyCompanion) practice = true;
                     model.RecruitHeavy();
-                    // 原邀请标记平时由 F14 加入事件收起。授权时只读取本场景引用。
-                    using var binding = new SerializedObject(route);
-                    using var invitation = binding.FindProperty("invitation");
-                    if (invitation?.objectReferenceValue is GameObject go && go.scene == route.gameObject.scene)
-                        go.SetActive(false);
+                    route.HideInvitation();
                 }
-            bool free = EditorGUILayout.Toggle("队友无冷却", city.DebugNoCooldown);
-            if (free != city.DebugNoCooldown) city.DebugNoCooldown = free;
-            EditorGUILayout.LabelField($"远射 {city.CompanionCooldown(false):0.0} 秒    重拳 {city.CompanionCooldown(true):0.0} 秒");
+            bool free = EditorGUILayout.Toggle("队友无冷却", party.NoCooldown);
+            if (free != party.NoCooldown) party.NoCooldown = free;
+            EditorGUILayout.LabelField($"远射 {party.Cooldown(false):0.0} 秒    重拳 {party.Cooldown(true):0.0} 秒");
             if (GUILayout.Button("前往 F14 · 特殊岩壁练习"))
             {
-                route.DebugRoom(14);
-                route.City.DebugHeavyPractice();
+                route.DebugPractice();
                 practice = true;
                 destination = 13;
             }

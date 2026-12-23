@@ -13,14 +13,11 @@ MonoBehaviour:
   m_Name: Camera
   m_EditorClassIdentifier:
   values:
-    FollowTime: 0.12
-    DeadWidth: 0.20
-    RunLead: 1.42
-    TurnTime: 0.17
-    GroundHeight: 0.82
-    RiseDead: 0.72
-    FallDead: 0.35
-    FallLead: 1.15
-    FallTime: 0.064
-    ShaftWidth: 3.5
-    ClimbHeight: 1.55
+    FollowTime: 0.2
+    DeadWidth: 0.53
+    RunLead: 1.83
+    TurnTime: 0.5
+    LookDistance: 0.92
+    LookTime: 0.5
+    GroundHeight: 1.6
+    RiseDead: 1.6

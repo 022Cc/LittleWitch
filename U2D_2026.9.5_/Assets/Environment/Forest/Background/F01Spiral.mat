@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: F01Spiral
+  m_Shader: {fileID: 4800000, guid: 4bfb97105a7019d48a3be9d6809a19f6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: a3514d63530d9584cab8b1e220270629, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _FadeBottom: 0.219
+    - _FadeLeft: 0.26
+    - _FadeRight: 0
+    - _ScrollX: 0.78
+    - _ScrollY: 0.93
+    - _Softness: 0.13
+    m_Colors:
+    - _Layout: {r: 4.77, g: 1.91, b: 5.15, a: 4.32}
+    - _Region: {r: 771, g: 417, b: 1506, a: 1019}
+    - _Room: {r: 20, g: 9, b: 5.5, a: 0}
+    - _Tint: {r: 0.81, g: 0.81, b: 0.81, a: 0.967}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

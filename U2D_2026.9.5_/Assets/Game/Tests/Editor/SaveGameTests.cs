@@ -1,12 +1,14 @@
+using LittleWitch.Game.Core;
+using LittleWitch.Game.Data.Model;
+using LittleWitch.Game.Data.Save;
+using LittleWitch.Game.World;
+using LittleWitch.Game.World.Checkpoint;
+using LittleWitch.Game.World.Region.Desert;
 using System;
 using System.IO;
 using System.Linq;
 using LittleWitch.Framework;
-using LittleWitch.Game;
-using LittleWitch.Game.Model;
-using LittleWitch.Game.Save;
 using NUnit.Framework;
-using SpellPractice;
 
 namespace LittleWitch.Tests
 {
@@ -37,7 +39,7 @@ namespace LittleWitch.Tests
         void StartGame()
         {
             Assert.IsTrue(slot.Prepare(session, false, out _));
-            session.Checkpoint.Set("F01", "Spawn", ForestRoute.Starts[0]);
+            session.Checkpoint.Set("F01", "Spawn", WorldController.Starts[0]);
             session.World.Visit("F01");
             Assert.IsTrue(slot.Save(session, true, out _));
         }
@@ -200,6 +202,24 @@ namespace LittleWitch.Tests
             Assert.IsFalse(session.Vitals.DebugHealth || session.Vitals.DebugMana);
         }
 
+        [Test]
+        public void MoonSitesKeepSeparateIdsAfterLegacyF02Save()
+        {
+            disk.Write(0, "F02.Rest|5|3|0|F01,F02|1");
+            Assert.IsTrue(slot.Prepare(session, true, out _));
+            Assert.AreEqual("F02.Rest", session.Checkpoint.Id);
+            Assert.IsTrue(session.World.Has(ModelWorld.Flag.F02Saved));
+            session.Checkpoint.Set("F02", "Moon.East", default);
+            Assert.IsTrue(slot.Save(session, true, out _));
+            var restored = new CoreSession();
+            Assert.IsTrue(new SaveSlot(root, true).Prepare(restored, true, out _));
+            Assert.AreEqual("F02.Moon.East", restored.Checkpoint.Id);
+            Assert.IsTrue(restored.World.Has(ModelWorld.Flag.F02Saved));
+        }
+
+        [TestCase("F02.Moon.|5|3|0||")]
+        [TestCase("F02.Moon.Bad.ID|5|3|0||")]
+        [TestCase("Z99.Moon.East|5|3|0||")]
         [TestCase("R20.Trial|5|3|0||")]
         [TestCase("F01.Spawn|0|3|0||")]
         [TestCase("F01.Spawn|99|NaN|0||")]
@@ -222,8 +242,8 @@ namespace LittleWitch.Tests
         {
             foreach (var id in new[] { "F01.Spawn", "F02.Rest", "F06.Dash", "F12.Rest", "F14.Companion",
                 "C03.Rest", "R01.Rest", "R20.Skill", "D01.Rest", "D21.Slam" })
-                Assert.IsTrue(ForestCheckpoint.TryPosition(id, out _), id);
-            Assert.IsFalse(ForestCheckpoint.TryPosition("R03.Junction", out _));
+                Assert.IsTrue(CheckpointController.TryPosition(id, out _), id);
+            Assert.IsFalse(CheckpointController.TryPosition("R03.Junction", out _));
             StartGame();
             int revision = session.World.Revision;
             session.World.Visit("F01");

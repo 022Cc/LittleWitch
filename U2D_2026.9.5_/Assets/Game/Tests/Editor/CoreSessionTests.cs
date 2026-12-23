@@ -1,10 +1,14 @@
-using LittleWitch.Game;
-using LittleWitch.Game.Model;
-using LittleWitch.Game.Player;
 using NUnit.Framework;
-using SpellPractice;
+using LittleWitch.Game.Core;
+using LittleWitch.Game.Data.Model;
+using LittleWitch.Game.Entity.Player;
+using LittleWitch.Game.World.Checkpoint;
+using LittleWitch.Game.World.Region.Desert;
+using LittleWitch.Game.World.Region.Forest;
+using LittleWitch.Game.World.Region.Rock;
+using LittleWitch.Game.World.Room;
 using UnityEngine;
-using static LittleWitch.Game.Model.ModelWorld;
+using static LittleWitch.Game.Data.Model.ModelWorld;
 
 namespace LittleWitch.Tests
 {
@@ -33,7 +37,7 @@ namespace LittleWitch.Tests
         public void EncounterResetAndCheckpointSelectionDoNotHeal()
         {
             var session = new CoreSession();
-            var checkpoint = new ForestCheckpoint(session.Checkpoint, session.Vitals);
+            var checkpoint = new CheckpointController(session.Checkpoint, session.Vitals);
             var combat = new PlayerCombat();
             combat.Bind(session.Vitals);
             session.Vitals.TakeHit();
@@ -67,7 +71,7 @@ namespace LittleWitch.Tests
             Assert.AreEqual(4, s.Vitals.Health);
             var next = new PlayerCombat();
             next.Bind(s.Vitals);
-            var point = new ForestCheckpoint(s.Checkpoint, next.Vitals);
+            var point = new CheckpointController(s.Checkpoint, next.Vitals);
             Assert.AreEqual(4, next.Vitals.Health);
             Assert.AreEqual(RockRoute.Skill, point.Position);
             Assert.AreEqual("R20.Skill", s.Checkpoint.Id);
@@ -78,8 +82,8 @@ namespace LittleWitch.Tests
         public void RoomIdentitySurvivesDifferentMapSizesAndRockOrder()
         {
             var world = new ModelWorld();
-            var full = new ForestRooms(default, new Rect[DesertRoute.Bottom], true, null, world);
-            var shortMap = new ForestRooms(default, new Rect[8], false, null, world);
+            var full = new RoomTracker(default, new Rect[DesertRoute.Bottom], true, null, world);
+            var shortMap = new RoomTracker(default, new Rect[8], false, null, world);
             world.Visit("F06");
             world.Visit("F06");
             world.Visit("R20");
@@ -95,8 +99,8 @@ namespace LittleWitch.Tests
             world.Visit("D21");
             Assert.IsTrue(full.Visited(DesertRoute.Bottom));
             Assert.IsFalse(shortMap.Contains("D21"));
-            Assert.AreEqual("D08",ForestRooms.RoomId(DesertRoute.Well));
-            Assert.AreEqual("D04",ForestRooms.RoomId(DesertRoute.Bridge));
+            Assert.AreEqual("D08",RoomTracker.RoomId(DesertRoute.Well));
+            Assert.AreEqual("D04",RoomTracker.RoomId(DesertRoute.Bridge));
         }
 
         [Test]

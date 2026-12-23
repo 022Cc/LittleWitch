@@ -12,4 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b67a25f6d35408e8792607a94d477a7, type: 3}
   m_Name: Scene
   m_EditorClassIdentifier:
-  areaPath: Assets/Scenes/ForestF01ToR20.unity
+  worldPath: Assets/Scenes/World.unity
+  regions:
+  - region: 森林
+    path: Assets/Scenes/Forest.unity
+  - region: 枯水城
+    path: Assets/Scenes/City.unity
+  - region: 岩石圈
+    path: Assets/Scenes/Rock.unity
+  - region: 沙漠
+    path: Assets/Scenes/Desert.unity
+  locks:
+  - requirement: 队友①远射
+    flag: 5
+  - requirement: 空中下砸
+    flag: 16

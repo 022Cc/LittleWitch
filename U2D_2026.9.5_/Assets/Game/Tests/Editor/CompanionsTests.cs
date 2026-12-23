@@ -1,10 +1,10 @@
-using LittleWitch.Game;
-using LittleWitch.Game.Combat;
-using LittleWitch.Game.Model;
-using LittleWitch.Game.Save;
 using NUnit.Framework;
-using static LittleWitch.Game.Config.ConfigCompanion;
-using static LittleWitch.Game.Companions.CompanionsRules;
+using LittleWitch.Game.Combat;
+using LittleWitch.Game.Core;
+using LittleWitch.Game.Data.Model;
+using LittleWitch.Game.Data.Save;
+using static LittleWitch.Game.Data.Config.ConfigCompanion;
+using static LittleWitch.Game.Entity.Companion.CompanionRules;
 
 namespace LittleWitch.Tests
 {

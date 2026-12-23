@@ -1,4 +1,4 @@
-using LittleWitch.Game.Config;
+using LittleWitch.Game.Data.Config;
 using UnityEditor;
 using UnityEngine;
 
@@ -31,6 +31,6 @@ namespace LittleWitch.Game.Editor
     [CustomEditor(typeof(ConfigEnemy))]
     internal sealed class ConfigEnemyEditor : ConfigBattleEditor { }
 
-    [CustomEditor(typeof(ConfigMushroomQueen))]
-    internal sealed class ConfigMushroomQueenEditor : ConfigBattleEditor { }
+    [CustomEditor(typeof(ConfigMushroomBoss))]
+    internal sealed class ConfigMushroomBossEditor : ConfigBattleEditor { }
 }

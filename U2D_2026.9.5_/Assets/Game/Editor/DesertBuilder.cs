@@ -1,6 +1,8 @@
 using System;
 using System.Linq;
-using SpellPractice;
+using LittleWitch.Game.Data.Config;
+using LittleWitch.Game.Entity.Player;
+using LittleWitch.Game.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -9,10 +11,10 @@ using Object = UnityEngine.Object;
 
 namespace LittleWitch.EditorTools
 {
-    // Append the west route in place. Coordinates are in standing heights, positive Y down.
+    // 森林保留裂地和五个标记。沙漠独立创建，世界坐标不变。
     public sealed class DesertBuilder
     {
-        const float H = SpellPracticePlayer.H;
+        const float H = PlayerController.H;
         readonly Color sand = new Color32(129,86,61,255), dark = new Color32(74,53,48,255);
         readonly Color edge = new Color32(239,184,115,255), ledge = new Color32(135,221,235,255);
         readonly Color gold = new Color32(255,208,79,255), closed = new Color32(170,125,224,255);
@@ -27,26 +29,38 @@ namespace LittleWitch.EditorTools
         public static void Create()
         {
             var scene = SceneManager.GetActiveScene();
-            if (EditorApplication.isPlayingOrWillChangePlaymode || scene.isDirty || scene.path != "Assets/Scenes/ForestF01ToR20.unity")
-                throw new InvalidOperationException("请先打开已保存的 ForestF01ToR20。");
-            var so = new SerializedObject(Object.FindFirstObjectByType<ForestRoute>());
-            if (so.FindProperty("bounds").arraySize != 45 || GameObject.Find("Desert"))
-                throw new InvalidOperationException("只可在已接通东链的 45 间房场景中添加沙漠。");
-            var blocks = Object.FindObjectsByType<BoxCollider2D>(FindObjectsSortMode.None);
-            var stop = blocks.Single(b => b.name == "D01" && b.transform.parent.name == "C05");
+            if (EditorApplication.isPlayingOrWillChangePlaymode || scene.isDirty || scene.path != "Assets/Scenes/Forest.unity")
+                throw new InvalidOperationException("请先打开已保存的 Forest。");
+            var so = new SerializedObject(WorldAreaData.InScene(scene));
+            if (so.FindProperty("bounds").arraySize != 16 || GameObject.Find("Desert") || System.IO.File.Exists(ConfigScene.DefaultDesert))
+                throw new InvalidOperationException("需要 16 间房的森林，且 Desert.unity 尚未创建。");
+            var blocks = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BoxCollider2D>(true));
             var floor = blocks.Single(b => b.name.StartsWith("break ",StringComparison.Ordinal) && b.transform.parent.name == "F04");
             var marks = floor.transform.parent.GetComponentsInChildren<SpriteRenderer>()
                 .Where(s => s.name == "Lock" && floor.bounds.Contains(s.transform.position)).ToArray();
             if (marks.Length != 5) throw new InvalidOperationException("请检查 F04 裂地的标记。");
-            var builder = new DesertBuilder(so,stop.GetComponent<SpriteRenderer>().sprite);
-            builder.Build(floor,marks);
-            stop.gameObject.SetActive(false);
-            foreach (Transform part in stop.transform.parent)
-                if (part.name == "Stripe" && Mathf.Abs(part.position.x-stop.transform.position.x) < .18f)
-                    part.gameObject.SetActive(false);
+            var field = so.FindProperty("desert");
+            field.FindPropertyRelative("bridgeFloor").objectReferenceValue = floor;
+            var refs = field.FindPropertyRelative("bridgeMarks");
+            refs.arraySize = marks.Length;
+            for (int i = 0; i < marks.Length; i++) refs.GetArrayElementAtIndex(i).objectReferenceValue = marks[i].gameObject;
+
+            var sand = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            var entry = new GameObject("Desert").AddComponent<WorldArea>();
+            SceneManager.MoveGameObjectToScene(entry.gameObject, sand);
+            var target = new SerializedObject(entry);
+            target.FindProperty("worldShift").vector2Value = so.FindProperty("worldShift").vector2Value;
+            var builder = new DesertBuilder(target, floor.GetComponent<SpriteRenderer>().sprite);
+            builder.Build();
+            target.ApplyModifiedPropertiesWithoutUndo();
+            if (!EditorSceneManager.SaveScene(sand, ConfigScene.DefaultDesert))
+                throw new System.IO.IOException(ConfigScene.DefaultDesert);
+            SceneManager.SetActiveScene(scene);
+            EditorSceneManager.CloseScene(sand, true);
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorSceneManager.MarkSceneDirty(scene);
             if (!EditorSceneManager.SaveScene(scene)) throw new System.IO.IOException(scene.path);
+            LittleWitch.Game.Editor.EditorWorldTerrain.Rebuild();
         }
 
         DesertBuilder(SerializedObject so, Sprite sprite)
@@ -55,18 +69,13 @@ namespace LittleWitch.EditorTools
             bounds = so.FindProperty("bounds");
             desert = so.FindProperty("desert");
             shift = so.FindProperty("worldShift").vector2Value;
-            root = new GameObject("Desert").transform;
+            root = ((WorldArea)so.targetObject).transform;
         }
 
         void Bind(string field,Object value) => desert.FindPropertyRelative(field).objectReferenceValue = value;
 
-        void Build(BoxCollider2D floor,SpriteRenderer[] marks)
+        void Build()
         {
-            Bind("bridgeFloor",floor);
-            var refs = desert.FindPropertyRelative("bridgeMarks");
-            refs.arraySize = marks.Length;
-            for (int i=0;i<marks.Length;++i) refs.GetArrayElementAtIndex(i).objectReferenceValue = marks[i].gameObject;
-
             Room("D01",102,20.35f,113.4f,33.9f);
             Wall(102,20.35f,113.4f,21.91f);
             Wall(102,21.91f,102.45f,28.1f);

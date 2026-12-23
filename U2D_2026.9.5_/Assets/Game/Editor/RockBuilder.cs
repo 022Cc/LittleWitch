@@ -2,7 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SpellPractice;
+using LittleWitch.Game.Entity.Player;
+using LittleWitch.Game.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -13,8 +14,8 @@ namespace LittleWitch.EditorTools
     // Build once into a separate playable scene. All blocks remain editable in the hierarchy.
     public sealed class RockBuilder
     {
-        const string Path = "Assets/Scenes/ForestF01ToR20.unity";
-        const float H = SpellPracticePlayer.H;
+        const string Path = "Assets/Scenes/Rock.unity";
+        const float H = PlayerController.H;
         readonly List<BoxCollider2D> grips = new();
         readonly List<Rect> areas = new();
         readonly Color stone = new Color32(81,74,117,255), ceiling = new Color32(53,49,82,255);
@@ -29,17 +30,25 @@ namespace LittleWitch.EditorTools
         public static void Create()
         {
             var scene = SceneManager.GetActiveScene();
-            if (Application.isPlaying || scene.isDirty || scene.name != "ForestF01ToC11" || File.Exists(Path))
-                throw new InvalidOperationException("需要打开已保存的 ForestF01ToC11，且目标场景尚未创建。");
-            var route = UnityEngine.Object.FindFirstObjectByType<ForestRoute>();
-            var stop = UnityEngine.Object.FindObjectsByType<BoxCollider2D>(FindObjectsSortMode.None)
+            if (EditorApplication.isPlayingOrWillChangePlaymode || scene.isDirty ||
+                scene.path != "Assets/Scenes/City.unity" || File.Exists(Path))
+                throw new InvalidOperationException("需要打开已保存的 City，且 Rock.unity 尚未创建。");
+            var city = (WorldArea)WorldAreaData.InScene(scene);
+            var stop = scene.GetRootGameObjects().SelectMany(go => go.GetComponentsInChildren<BoxCollider2D>(true))
                 .Single(b => b.name == "R01" && b.transform.parent.name == "C09");
-            var so = new SerializedObject(route);
-            if (so.FindProperty("bounds").arraySize != 27) throw new InvalidOperationException("请检查房间清单。");
-            if (!EditorSceneManager.SaveScene(scene,Path)) throw new IOException(Path);
-            new RockBuilder().Build(so,stop);
-            new RockBuilder().BuildEast(so);
-            if (!EditorSceneManager.SaveScene(scene)) throw new IOException(Path);
+            if (stop.gameObject.activeSelf) throw new InvalidOperationException("请先开放 C09 东口。");
+            var rock = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+            SceneManager.SetActiveScene(rock);
+            try
+            {
+                var area = new GameObject("World Area").AddComponent<WorldArea>();
+                area.worldShift = city.worldShift;
+                var so = new SerializedObject(area);
+                new RockBuilder().Build(so,stop);
+                new RockBuilder().BuildEast(so);
+                if (!EditorSceneManager.SaveScene(rock,Path)) throw new IOException(Path);
+            }
+            finally { SceneManager.SetActiveScene(scene); }
         }
 
         [MenuItem("Little Witch/Extend Rock to R10")]
@@ -47,8 +56,8 @@ namespace LittleWitch.EditorTools
         {
             var scene = SceneManager.GetActiveScene();
             if (Application.isPlaying || scene.isDirty || scene.path != Path)
-                throw new InvalidOperationException("请先打开已保存的 ForestF01ToR20。");
-            var so = new SerializedObject(UnityEngine.Object.FindFirstObjectByType<ForestRoute>());
+                throw new InvalidOperationException("请先打开已保存的 Rock。");
+            var so = new SerializedObject(WorldAreaData.InScene(scene));
             new RockBuilder().BuildEast(so);
             if (!EditorSceneManager.SaveScene(scene)) throw new IOException(Path);
         }
@@ -57,8 +66,8 @@ namespace LittleWitch.EditorTools
         {
             var bounds = so.FindProperty("bounds");
             root = GameObject.Find("Rock").transform;
-            if (bounds.arraySize != 34 || root.Find("R04"))
-                throw new InvalidOperationException("仅限尚未接入东链的 34 间房场景。");
+            if (bounds.arraySize != 7 || root.Find("R04"))
+                throw new InvalidOperationException("仅限尚未接入东链的 7 间房场景。");
             shift = so.FindProperty("worldShift").vector2Value;
             sprite = root.Find("R03/R04").GetComponent<SpriteRenderer>().sprite;
             string[] exits = {"R03/R04","R03/R13","R01/R15","R01/R16"};
@@ -290,7 +299,6 @@ namespace LittleWitch.EditorTools
         {
             shift = so.FindProperty("worldShift").vector2Value;
             sprite = stop.GetComponent<SpriteRenderer>().sprite;
-            HideEntrance(stop);
             root = new GameObject("Rock").transform;
             Entry();
             Well();
@@ -306,14 +314,6 @@ namespace LittleWitch.EditorTools
             so.FindProperty("rockReward").objectReferenceValue = prize;
             so.FindProperty("rockCover").objectReferenceValue = cover;
             so.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        static void HideEntrance(BoxCollider2D stop)
-        {
-            stop.gameObject.SetActive(false);
-            foreach (Transform part in stop.transform.parent)
-                if (part.name=="Stripe" && Mathf.Abs(part.position.x-stop.transform.position.x)<.18f)
-                    part.gameObject.SetActive(false);
         }
 
         void Room(string name,float l,float t,float r,float b)
