@@ -1,4 +1,4 @@
-using System;
+using LittleWitch.Game.Manager.Audio;
 using LittleWitch.Game.Combat;
 using LittleWitch.Game.Core;
 using LittleWitch.Game.Data.Model;
@@ -30,13 +30,15 @@ namespace LittleWitch.Game.Entity.Player
         readonly PlayerCombat combat = new();
         PlayerDash dash;
         readonly PlayerGuard guard = new();
+        readonly PlayerRest rest = new();
+        int restExitFrame = -1;
+        internal bool Resting => rest.Active;
         PlayerSlam slam;
         PlayerMotor motor;
         PlayerMelee melee;
         internal PlayerInputReader Input { get; private set; }
 
         private Rigidbody2D body;
-        private BoxCollider2D hitbox;
         private PhysicsMaterial2D frictionless;
         private PlayerVisual visual;
         private Vector2 spawn;
@@ -58,7 +60,9 @@ namespace LittleWitch.Game.Entity.Player
         internal PlayerVitals DebugVitals => combat.Vitals;
         public bool DodgeInvulnerable => DebugInvincible || dash.Invulnerable;
         public bool OnWall => motor.Jump.OnWall;
-        internal bool CameraGrounded => motor.Grounded(.1f);
+        internal PlayerLift Lift { get; private set; }
+        internal bool Standing => Lift.Active || motor.Grounded(.1f);
+        internal bool DroppingThroughPlatform => motor.Dropping;
         public bool Slamming => slam.Active;
         public bool InCombat => combat.InCombat;
         public string SpellName => arena ? arena.SpellName : string.Empty;
@@ -68,8 +72,8 @@ namespace LittleWitch.Game.Entity.Player
         internal PlayerCombo Combo => melee.Combo;
         internal Bounds Swing => melee.Swing;
 
-        internal void BindMelee(IMeleeTarget[] targets, PlayerComboAnimation art = null, Action<bool> sound = null) =>
-            melee.BindMelee(targets, art, sound);
+        internal void BindMelee(IMeleeTarget[] targets, PlayerComboAnimation art = null) =>
+            melee.BindMelee(targets, art);
         internal void CancelMelee() => melee?.Cancel();
         internal bool BeginMeleeFrame(bool attack, bool dodge, bool controls = true) => melee.BeginMeleeFrame(attack, dodge, controls);
         internal void AdvanceMelee(float dt) => melee.AdvanceMelee(dt);
@@ -89,26 +93,27 @@ namespace LittleWitch.Game.Entity.Player
         public void Configure(MushroomBossBattle battle, BoxCollider2D leftWall, BoxCollider2D rightWall)
         {
             CancelMelee();
+            if (visual) visual.ClearHitFeedback();
             queenBattle = battle;
             SetWalls(leftWall, rightWall);
         }
 
-        public void ReceiveQueenHit() => TakeHit();
+        public void ReceiveQueenHit() => ApplyDamage();
 
-        internal bool ApplyDamage()
+        internal bool ApplyDamage(double protectedUntil = 0)
         {
             if (DebugInvincible) return false;
+            CancelRest();
             CancelMelee();
+            int before = Health;
             bool dead = combat.Vitals.TakeHit();
+            if (Health < before)
+            {
+                visual.Hit(dead ? 0 : protectedUntil);
+                CoreEntry.Audio?.Play(AudioCue.Hurt);
+            }
             if (dead) motor.StopInput();
             return dead;
-        }
-
-        private void TakeHit()
-        {
-            if (DebugInvincible) return;
-            ApplyDamage();
-            visual.Hit();
         }
 
         public void Configure(PracticeArena practiceArena, BoxCollider2D leftWall, BoxCollider2D rightWall)
@@ -124,11 +129,12 @@ namespace LittleWitch.Game.Entity.Player
             var settings = CoreEntry.PlayerSettings;
             dash = new PlayerDash(settings);
             slam = new PlayerSlam(settings);
-            // 独立蘑菇 Boss 和练习场使用本地血魔。主线由 WorldController.Register 绑定会话。
-            if (!forest) combat.Bind(new PlayerVitals(new ModelPlayer(settings)));
-            hitbox = GetComponent<BoxCollider2D>();
+            // 主线由 WorldController 绑定会话。独立 Boss 和练习场各用本地状态。
+            if (!forest) combat.Bind(new PlayerVitals(new ModelPlayer(settings), practice: arena != null));
+            var hitbox = GetComponent<BoxCollider2D>();
             visual = GetComponentInChildren<PlayerVisual>();
             motor = new PlayerMotor(body, hitbox, settings) { LeftWall = leftJumpWall, RightWall = rightJumpWall };
+            Lift = new PlayerLift(body, motor);
             melee = new PlayerMelee(motor, dash, combat, TryDodge);
             spawn = body.position;
             body.gravityScale = 0f; // Integrate the jump at the midpoint of each physics step.
@@ -143,6 +149,7 @@ namespace LittleWitch.Game.Entity.Player
 
         private void OnDisable()
         {
+            if (visual) visual.ClearHitFeedback();
             Input?.Dispose();
             Input = null;
             ClearMotion();
@@ -179,7 +186,7 @@ namespace LittleWitch.Game.Entity.Player
                 return;
             }
 
-            if (forest != null && forest.Riding) return;
+            if (Resting || restExitFrame == Time.frameCount || Lift.Active) return;
             motor.Read(Input, Dodging || Combo.LockFacing,
                 !Dodging && !Slamming && !slam.Recovering && !Input.DodgePressed);
             if (queenBattle != null) return;
@@ -190,15 +197,17 @@ namespace LittleWitch.Game.Entity.Player
                 melee.UpdateMelee(Input.AttackPressed, abilities.Dash && Input.DodgePressed);
                 return;
             }
-            if (arena && !slam.Recovering) ReadPracticeAbilities();
+            if (!arena) return;
+            if (!slam.Recovering) ReadPracticeAbilities();
             combat.Recover();
         }
 
         internal bool TryDodge()
         {
-            if (Slamming || slam.Recovering || !dash.TryStart()) return false;
+            if (Resting || Slamming || slam.Recovering || !dash.TryStart()) return false;
             motor.FaceMovement();
             visual.Dodge();
+            CoreEntry.Audio?.Play(AudioCue.Dash);
             guard.Release();
             motor.EndJump();
             return true;
@@ -211,7 +220,7 @@ namespace LittleWitch.Game.Entity.Player
             CancelMelee();
             combat.Attack();
             visual.Slam();
-            slam.Start(body);
+            slam.Start(motor);
             return true;
         }
 
@@ -232,7 +241,16 @@ namespace LittleWitch.Game.Entity.Player
         {
             if (!body.simulated) return;
             motor.RefreshDrop();
-            if (forest != null && forest.Riding) return;
+            if (Lift.Active) return;
+            if (Resting)
+            {
+                if (motor.Grounded(.1f))
+                {
+                    body.velocity = Vector2.zero;
+                    return;
+                }
+                CancelRest();
+            }
             if (body.position.y < (forest != null ? forest.FallLimit : -2.65f))
             {
                 if (queenBattle != null)
@@ -253,12 +271,12 @@ namespace LittleWitch.Game.Entity.Player
             if (Slamming)
             {
                 ISlamSurface terrain = forest != null ? slamSurface : arena;
-                slam.Step(body, hitbox, terrain, motor, visual, combat);
+                slam.Step(terrain, motor, visual, combat);
                 return;
             }
             if (Dodging)
             {
-                motor.StepDash(dash.Step(Facing));
+                motor.Move(dash.Step(Facing));
                 return;
             }
             int kick = motor.Step(slam.LockedStep, Input.JumpHeld, guard.Speed, Combo.GroundSpeed, queenBattle);
@@ -267,10 +285,67 @@ namespace LittleWitch.Game.Entity.Player
             if (arena != null) arena.ShowFeedback("Wall jump");
         }
 
-        internal void StopForLift() => ClearMotion();
+        internal void StartLift(Rigidbody2D car, Vector2 from, Vector2 to, float halfHeight, float duration, bool solidAtEnd)
+        {
+            ClearMotion();
+            Lift.Begin(car, from, to, halfHeight, duration, solidAtEnd);
+        }
+
+        internal bool CanStartInteraction => !Resting && body.simulated && Health > 0 &&
+            !motor.Dropping && !OnWall && !Dodging && !Slamming && !slam.Recovering && !Combo.Playing &&
+            !Input.JumpPressed && !Input.DodgePressed && !Input.AttackPressed;
+
+        internal bool CanRest => CanStartInteraction && motor.Grounded(.1f);
+
+        internal bool BeginRest()
+        {
+            if (!CanRest) return false;
+            CancelMelee();
+            motor.StopInput();
+            motor.EndJump(true);
+            guard.Release();
+            body.velocity = Vector2.zero;
+            rest.Begin(Input.WantsMove);
+            return true;
+        }
+
+        internal bool AdvanceRest()
+        {
+            var pose = rest.Pose;
+            float before = rest.Seconds;
+            bool seated = rest.Advance(Time.deltaTime, Input.WantsMove);
+            // 与采样姿势一起停走，不把被打断的休息声排进延时队列。
+            if (pose == PlayerRest.Phase.Enter && before < .54f && (seated || rest.Seconds >= .54f))
+                CoreEntry.Audio?.Play(AudioCue.RestSit);
+            if (pose == PlayerRest.Phase.Rise && before < AudioService.HatTime &&
+                (!Resting || rest.Seconds >= AudioService.HatTime))
+                CoreEntry.Audio?.Play(AudioCue.Hat);
+            if (!Resting)
+            {
+                EndRest();
+                // 不依赖两个 Update 的执行顺序，只接回仍按住的方向，不补发跳跃和攻击。
+                motor.ReadDirection(Input.Move);
+            }
+            return seated;
+        }
+
+        internal void CancelRest()
+        {
+            if (!Resting) return;
+            rest.Cancel();
+            EndRest();
+        }
+
+        void EndRest()
+        {
+            restExitFrame = Time.frameCount;
+            visual.ResetPose();
+        }
 
         private void ClearMotion()
         {
+            Lift.Cancel();
+            CancelRest();
             CancelMelee();
             motor.StopInput();
             motor.EndJump(true);
@@ -282,13 +357,20 @@ namespace LittleWitch.Game.Entity.Player
 
         private void LateUpdate()
         {
+            visual.UpdateHitFeedback(Health > 0 && queenBattle && queenBattle.HitProtected);
             if (GameplayBlocked) return;
+            if (Resting)
+            {
+                visual.ShowRest(rest, Facing);
+                return;
+            }
             if (Combo.Playing)
             {
                 visual.ShowAttack(Combo, melee.Art, Facing, motor.Grounded(.1f), body.velocity);
                 return;
             }
-            visual.Animate(this, motor.Grounded(.1f), body.velocity, motor.Jump.Grip);
+            visual.Animate(this, Standing, Lift.Active ? Vector2.zero : body.velocity, motor.Jump.Grip,
+                restExitFrame == Time.frameCount && motor.Movement != 0);
         }
 
         public void MarkCombat() => combat.MarkCombat();
@@ -298,20 +380,23 @@ namespace LittleWitch.Game.Entity.Player
             if (DebugInvincible) return;
             MarkCombat();
             if (guard.Deflect(DodgeInvulnerable, arena)) return;
-            TakeHit();
+            ApplyDamage();
             arena.ShowFeedback("Hit by the practice pulse");
             if (Health == 0) Respawn(spawn);
         }
 
+        Vector2 QueenStart => new(-3.25f, queenBattle.Arena.Ground + FootOffset + 0.024f);
+
         internal void EnterForestBattle()
         {
-            ResetEncounter(new Vector2(-3.25f, FootOffset + 0.024f));
+            ResetEncounter(QueenStart);
         }
 
         public void ResetPractice()
         {
-            combat.Vitals.Restore();
-            ResetEncounter(forest != null && queenBattle != null ? new Vector2(-3.25f, FootOffset + 0.024f) : spawn);
+            if (combat.Vitals.UsesMana) combat.Vitals.Restore();
+            else combat.Vitals.Heal();
+            ResetEncounter(forest != null && queenBattle != null ? QueenStart : spawn);
         }
 
         private void ResetEncounter(Vector2 point)

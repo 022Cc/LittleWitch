@@ -189,6 +189,18 @@ namespace LittleWitch.Tests
             Assert.AreEqual(expected,PlayerPlatformDrop.Ordinary(name,stationary,oneWay));
         }
 
+        [TestCase(1f, 0f, true)]
+        [TestCase(.75f, -.12f, true)]
+        [TestCase(.75f, .12f, true)]
+        [TestCase(.749f, 0f, false)]
+        [TestCase(1f, .121f, false)]
+        [TestCase(1f, -.121f, false)]
+        [TestCase(-1f, 0f, false)]
+        public void SlamRequiresAnUpwardContactNearTheFeet(float normalY, float gap, bool expected)
+        {
+            Assert.AreEqual(expected, PlayerSlam.IsImpact(normalY, gap));
+        }
+
         [TestCase(.12f)]
         [TestCase(.14f)]
         public void RestoreCollisionBeforeLandingOneLevelBelow(float thickness)

@@ -59,7 +59,11 @@ MonoBehaviour:
   summon: {fileID: 7400000, guid: 911acd26421d68b44af6511bd7e4a0f8, type: 2}
   guard: {fileID: 7400000, guid: e4fca6b5dcc4b4344846bae214a77ea2, type: 2}
   hit: {fileID: 7400000, guid: 2a4430b9c84c50c458a3d80dd6da3ea9, type: 2}
+  restEnter: {fileID: 7400000, guid: ab10338df1af5d4492ecddfe1c353176, type: 2}
+  restLoop: {fileID: 7400000, guid: 4fd6ab1d350b5fd68e90c05ff6891720, type: 2}
+  restRise: {fileID: 7400000, guid: 987a0a4cc44356bb8f7c10321eae42a8, type: 2}
   effects: {fileID: 2394810209557582681}
+  flashMaterial: {fileID: 2100000, guid: b142cba1fc2d42969a7ad411e3588447, type: 2}
 --- !u!95 &8620356121813768464
 Animator:
   serializedVersion: 7

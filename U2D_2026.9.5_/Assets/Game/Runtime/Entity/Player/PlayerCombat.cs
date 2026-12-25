@@ -18,13 +18,14 @@ namespace LittleWitch.Game.Entity.Player
 
         public void Reward(float amount)
         {
+            if (!Vitals.UsesMana) return;
             Vitals.RecoverMana(amount);
             MarkCombat();
         }
 
         public void Recover()
         {
-            if (!InCombat) Vitals.RecoverMana(Time.deltaTime * ManaRecoveryPerSecond);
+            if (Vitals.UsesMana && !InCombat) Vitals.RecoverMana(Time.deltaTime * ManaRecoveryPerSecond);
         }
 
         public void Reset() => combatUntil = nextAttackAt = 0;

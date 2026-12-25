@@ -1,3 +1,5 @@
+using LittleWitch.Game.Core;
+using LittleWitch.Game.Manager.Audio;
 using LittleWitch.Game.Data.Model;
 using LittleWitch.Game.Data.Save;
 using LittleWitch.Game.Entity.Companion;
@@ -162,6 +164,7 @@ namespace LittleWitch.Game.World.Region.City
             if (!Party && Room == 14 && p.y > 15.8f)
             {
                 abilities.RecruitCompanion();
+                CoreEntry.Audio?.Play(AudioCue.Ability);
                 invitation.SetActive(false);
                 checkpoint.Set("F14", "Companion", CityStarts[0]);
                 hud.Tell("队友加入了    向右走到黄色标记，远射放桥", 2.8f);
@@ -174,15 +177,6 @@ namespace LittleWitch.Game.World.Region.City
             }
             if (Room != 19) return;
 
-            if (Mathf.Abs(p.x - TownSave.x) < .8f && Mathf.Abs(p.y - TownSave.y) < .85f)
-            {
-                if (!world.Has(Flag.C03Saved))
-                {
-                    hud.Tell("已在 C03 存档    两条锁链都松开后，水牢门才会打开", 2.6f);
-                }
-                world.Set(Flag.C03Saved);
-                checkpoint.Set("C03", "Rest", TownSave, true);
-            }
             var kb = Keyboard.current;
             bool testEast = rooms.Count < RockEast.Ladder && kb?.xKey.wasPressedThisFrame == true;
             if (kb == null || !(kb.zKey.wasPressedThisFrame || testEast)) return;
@@ -236,7 +230,8 @@ namespace LittleWitch.Game.World.Region.City
                 case 14:
                     if (p.y > 16.25f) return "往左跳上两块薄平台，回到桥边";
                     if (p.x < 109.3f) return "左边回桥下    向右放桥进城    站在升降机上按 W 返回 F13";
-                    return bridge.BridgeOpen ? "吊桥已放下    往右去枯水城" : "站到黄色标记上，点按 E 射中空中的开关放桥";
+                    if (bridge.Lowering) return "等桥落下";
+                    return bridge.BridgeOpen ? "吊桥已放下    往右去枯水城" : $"站到黄标上，点按 {player.Input.CastHint} 射断发光的绳结";
                 case 15: return "往左下去 F16    回程站到升降机中央";
                 case 16: return !bridge.ShortcutOpen ? "站在黄色标记处向左射    从窗口下方回 F04" : "左边的门已打开    左回 F04，右回 F14";
                 case 17: return "向右下走    上面通往 C17，需要二段跳";
@@ -252,7 +247,7 @@ namespace LittleWitch.Game.World.Region.City
                     if (p.y > 22.25f) return "下方通往 C07    试玩到此为止，沿薄平台跳回去";
                     if (p.x < 147.4f && p.y > 20) return "C04 去沙漠    试玩到此为止，向右上返回";
                     if (p.x > 164f) return p.y < 15.35f ? "C08 去岩石圈    试玩到此为止" : "已到 C12 水牢入口    试玩到此为止";
-                    if (p.x < 154 && p.y < 19.2f) return "向右走到蓝色十字存档    上方高台需要二段跳";
+                    if (p.x < 154 && p.y < 19.2f) return "右侧蓝色十字是休息点    上方高台需要二段跳";
                     return WestOpen && EastOpen ? "水牢已打开    沿地面向右走" : "左下去沙漠    右上去岩石圈    右边是水牢";
                 default: return "";
             }
@@ -270,7 +265,7 @@ namespace LittleWitch.Game.World.Region.City
             }
             if (Branches && Room >= 19) branches.BranchLabels(Label);
             if (!guide) return;
-            if (Room == 14) { Label(110.6f, 14.18f, "远射  3.6 H", Gold); Label(114.0f, 17.75f, "1", Accent); Label(112.2f, 16.70f, "2", Accent); }
+            if (Room == 14) { Label(114.0f, 17.75f, "1", Accent); Label(112.2f, 16.70f, "2", Accent); }
             if (Room == 16) Label(64.35f, 21.55f, "远射  6.0 H", Gold);
             if (Room == 18) Label(133.65f, 16.2f, "远射  4.8 H", Gold);
             if (Room == 17) Label(125.0f, 13.56f, "↑ C17  二段跳", Gold);

@@ -1,4 +1,5 @@
 using LittleWitch.Game.Entity.Boss.MushroomBoss;
+using LittleWitch.Game.World.Region.City;
 using NUnit.Framework;
 using Move = LittleWitch.Game.Entity.Boss.MushroomBoss.MushroomBossDecision.Move;
 using static LittleWitch.Game.Entity.Boss.MushroomBoss.MushroomBossBattle;
@@ -7,6 +8,50 @@ namespace LittleWitch.Tests
 {
     public sealed class MushroomBossTests
     {
+        [Test]
+        public void ForestStageKeepsTheQueenAndAttackBoxesOnTheLowerFloor()
+        {
+            const float floor = -1.2008333f;
+            var arena = new MushroomBossArena(floor);
+            var attacks = new MushroomBossAttacks(null, null, null, null, arena);
+            using var sequence = new MushroomBossChoreography(null, null, new MushroomBossMelee(), attacks, null);
+            sequence.Reset(new Act(), new Act(), 86);
+            Assert.AreEqual(5.458333f, sequence.X, .0001f);
+            Assert.AreEqual(10.916667f, arena.Wall, .0001f);
+            Assert.AreEqual(-10.116667f, arena.ClampX(-100), .0001f);
+            Assert.AreEqual(10.116667f, arena.ClampX(100), .0001f);
+            Assert.AreEqual(9f, arena.ClampX(9f));
+            Assert.AreEqual(floor, sequence.Hurtbox.min.y, .0001f);
+            Assert.AreEqual(floor, attacks.SpinBox(sequence.X).min.y, .0001f);
+            Assert.AreEqual(floor, attacks.DiveBox.min.y, .0001f);
+            Assert.AreEqual(floor, attacks.Crest(-1).min.y, .0001f);
+            sequence.SetPosition(-8, 2);
+            Assert.AreEqual(floor + 2, sequence.Hurtbox.min.y, .0001f);
+            Assert.AreEqual(-8, sequence.Hurtbox.center.x);
+        }
+
+        [Test]
+        public void LiftMeetsTheStageOnBothSidesOfTheRoomBoundary()
+        {
+            foreach (var room in new[] { 13, 14 })
+            {
+                var landing = new CityLanding(room);
+                Assert.AreEqual(10.22f, landing.Top);
+                Assert.AreEqual(16f, landing.Bottom);
+                Assert.AreEqual(9.34f, new CityLanding(room, 9.34f).Top);
+            }
+        }
+
+        [Test]
+        public void PracticeRetainsItsOriginalWallsAndGround()
+        {
+            MushroomBossArena arena = default;
+            Assert.AreEqual(0f, arena.Ground);
+            Assert.AreEqual(7.35f, arena.Wall);
+            Assert.AreEqual(6.55f, arena.ClampX(12), .0001f);
+            Assert.AreEqual(3.25f, arena.Start);
+        }
+
         [Test]
         public void PracticeStaysInReadyPhaseUntilRestart()
         {

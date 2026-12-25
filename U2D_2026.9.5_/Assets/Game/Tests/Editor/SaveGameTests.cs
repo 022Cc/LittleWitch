@@ -4,6 +4,10 @@ using LittleWitch.Game.Data.Save;
 using LittleWitch.Game.World;
 using LittleWitch.Game.World.Checkpoint;
 using LittleWitch.Game.World.Region.Desert;
+using LittleWitch.Game.World.Region.Rock;
+using LittleWitch.Game.World.Room;
+using UnityEngine;
+using Interaction = LittleWitch.Game.World.Checkpoint.CheckpointController.Interaction;
 using System;
 using System.IO;
 using System.Linq;
@@ -57,7 +61,7 @@ namespace LittleWitch.Tests
             p.RecruitHeavy();
             p.SelectHeavy(true);
             session.Vitals.TakeHit();
-            session.Vitals.TryCast();
+            Assert.IsFalse(session.Vitals.TryCast());
             foreach (ModelWorld.Flag flag in Enum.GetValues(typeof(ModelWorld.Flag))) session.World.Set(flag);
             foreach (string id in new[] { "C03", "F13", "R20", "D21" }) session.World.Visit(id);
             session.Checkpoint.Set("D21", "Slam", DesertRoute.Skill);
@@ -72,6 +76,8 @@ namespace LittleWitch.Tests
             Assert.AreEqual(DesertRoute.Skill, next.Checkpoint.Position);
             Assert.AreEqual(9, next.Vitals.Health);
             Assert.AreEqual(5.5f, next.Vitals.Mana);
+            Assert.AreEqual(5.5f, next.Player.MaxMana);
+            Assert.IsFalse(next.Vitals.TryCast());
             Assert.IsTrue(next.Player.HeavySelected && next.Player.HeavyCompanion && next.Player.RangedCompanion);
             Assert.IsTrue(next.Player.Dash && next.Player.WallJump && next.Player.Slam);
             Assert.IsTrue(next.World.Has(ModelWorld.Flag.F14PracticeRock));
@@ -192,6 +198,72 @@ namespace LittleWitch.Tests
         }
 
         [Test]
+        public void ManualRestChecksUnchangedSlotAndCanRetryAfterFailure()
+        {
+            StartGame();
+            var original = File.ReadAllBytes(Primary);
+            File.WriteAllBytes(Primary, new byte[] { 7 });
+            Assert.IsFalse(slot.Save(session, true, out var error, manualRest: true));
+            Assert.IsNotEmpty(error);
+            File.WriteAllBytes(Primary, original);
+            session.Checkpoint.Set("F02", "Rest", default);
+            Assert.IsTrue(slot.Save(session, true, out _));
+            CollectionAssert.AreEqual(original, File.ReadAllBytes(Primary));
+            Assert.IsTrue(slot.Save(session, true, out _, manualRest: true));
+            Assert.AreEqual(SlotStatus.Ok, disk.Read(0, out var raw));
+            StringAssert.StartsWith("F02.Rest|", raw);
+            session.Reset();
+            Assert.IsFalse(slot.Owns(session));
+        }
+
+        [TestCase(2, "F02.Rest")]
+        [TestCase(12, "F12.Rest")]
+        [TestCase(19, "C03.Rest")]
+        [TestCase(RockRoute.First, "R01.Rest")]
+        [TestCase(DesertRoute.First, "D01.Rest")]
+        public void RestRequiresFreshPressInRangeAndWorksAgainWithoutLeaving(int room, string id)
+        {
+            StartGame();
+            session.World.Set(ModelWorld.Flag.F13Queen);
+            var rooms = new RoomTracker(default, new Rect[DesertRoute.Bottom], true, null, session.World);
+            var controller = new CheckpointController(session.Checkpoint, session.Vitals);
+            Assert.IsTrue(CheckpointController.TryPosition(id, out var p));
+            int revision = session.World.Revision;
+            session.Vitals.TakeHit();
+            Assert.AreEqual(Interaction.None, controller.Interact(rooms, room, p + Vector2.right * 2, true));
+            Assert.AreEqual(Interaction.Prompt, controller.Interact(rooms, room, p, false));
+            Assert.AreEqual("F01.Spawn", session.Checkpoint.Id);
+            Assert.AreEqual(revision, session.World.Revision);
+            Assert.AreEqual(4, session.Vitals.Health);
+            Assert.AreEqual(Interaction.Rested, controller.Interact(rooms, room, p, true));
+            Assert.AreEqual(id, session.Checkpoint.Id);
+            Assert.AreEqual(p, controller.Position);
+            Assert.AreEqual(5, session.Vitals.Health);
+            Assert.AreEqual(room == 2, session.World.Has(ModelWorld.Flag.F02Saved));
+            Assert.AreEqual(room == 12, session.World.Has(ModelWorld.Flag.F12Rested));
+            Assert.AreEqual(room == 19, session.World.Has(ModelWorld.Flag.C03Saved));
+            session.Vitals.TakeHit();
+            Assert.AreEqual(Interaction.Prompt, controller.Interact(rooms, room, p, false));
+            Assert.AreEqual(4, session.Vitals.Health);
+            Assert.AreEqual(Interaction.Rested, controller.Interact(rooms, room, p, true));
+            Assert.AreEqual(5, session.Vitals.Health);
+            Assert.AreEqual(Interaction.None, controller.Interact(rooms, room, p + Vector2.right * 2, false));
+        }
+
+        [Test]
+        public void SplitForestHasNoInvisibleLegacyRest()
+        {
+            var layout = new RoomLayout("header\nF01,F,start,,0,0,1,1,1,,,,\nF02,F,rest,,1,0,1,1,1,,,,",
+                new[] { "F01", "F02" });
+            var rooms = new RoomTracker(default, new Rect[2], true, null, session.World, layout);
+            var controller = new CheckpointController(session.Checkpoint, session.Vitals);
+            Assert.IsTrue(CheckpointController.TryPosition("F02.Rest", out var p));
+            Assert.AreEqual(Interaction.None, controller.Interact(rooms, 2, p, true));
+            Assert.IsNull(session.Checkpoint.Id);
+            Assert.IsFalse(session.World.Has(ModelWorld.Flag.F02Saved));
+        }
+
+        [Test]
         public void FreshGameAndContinueDisableDebugVitals()
         {
             session.Vitals.DebugHealth = session.Vitals.DebugMana = true;
@@ -254,10 +326,9 @@ namespace LittleWitch.Tests
             session.Player.SelectHeavy(true);
             Assert.IsFalse(session.Player.HeavySelected);
             session.Vitals.TakeHit();
-            session.Vitals.TryCast();
             session.Vitals.DebugHealth = session.Vitals.DebugMana = true;
             Assert.IsFalse(session.Vitals.TakeHit());
-            Assert.IsTrue(session.Vitals.TryCast());
+            Assert.IsFalse(session.Vitals.TryCast());
             Assert.AreEqual(5, session.Vitals.Health);
             Assert.AreEqual(3f, session.Vitals.Mana);
         }

@@ -19,6 +19,8 @@ namespace LittleWitch.Game.Data.Config
             [Header("跳跃与下落")]
             [InspectorName("地面上方取景高度（H）")] public float GroundHeight;
             [InspectorName("起跳死区（H）"), Tooltip("大于普通短跳高度时，短跳基本不带动镜头。")] public float RiseDead;
+            [InspectorName("下降前瞻距离（H）"), Tooltip("比离地前低约一个身高时完整生效，设为 0 关闭。")] public float DescentLead;
+            [InspectorName("落地保留视野（秒）"), Tooltip("连续下台阶时刷新，按住下方向时保持。")] public float DescentHold;
 
             // DeadCell 半高 8，本场景半高 5。距离乘 5 / 8 再除以 H（131 / 96）。
             // 死区半宽 (3 - .7) / 2，上方余量 5 - 1.5，取景高度 5 / 2 + 1，前瞻 4 和 2。
@@ -26,7 +28,7 @@ namespace LittleWitch.Game.Data.Config
             {
                 FollowTime = .2f, DeadWidth = .53f, RunLead = 1.83f, TurnTime = .5f,
                 LookDistance = .92f, LookTime = .5f,
-                GroundHeight = 1.6f, RiseDead = 1.6f
+                GroundHeight = 1.6f, RiseDead = 1.6f, DescentLead = 1.85f, DescentHold = 1.25f
             };
 
             public static Values Validate(Values v)
@@ -40,6 +42,8 @@ namespace LittleWitch.Game.Data.Config
                 v.LookTime = Limit(v.LookTime,.03f,1,d.LookTime);
                 v.GroundHeight = Limit(v.GroundHeight,0,1.8f,d.GroundHeight);
                 v.RiseDead = Limit(v.RiseDead,0,2,d.RiseDead);
+                v.DescentLead = Limit(v.DescentLead,0,2.5f,d.DescentLead);
+                v.DescentHold = Limit(v.DescentHold,0,4,d.DescentHold);
                 return v;
             }
 

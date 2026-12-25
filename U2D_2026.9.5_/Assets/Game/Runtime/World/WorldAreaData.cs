@@ -13,8 +13,7 @@ namespace LittleWitch.Game.World
         [SerializeField] internal GameObject pickup;
         [SerializeField] internal Transform[] enemies;
         [SerializeField] internal Rect[] bounds;
-        // The queen's attacks, hit boxes and camera use the arena floor as (0,0).
-        // The original eight-room scene keeps its original world coordinates.
+        // 各区域共用同一个原点。女王战的地面高度由战斗节点提供。
         [SerializeField] internal Vector2 worldShift;
         [SerializeField] internal Rigidbody2D lift;
         [SerializeField] internal GameObject reward, hatch, waitingQueen;

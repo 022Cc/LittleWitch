@@ -86,17 +86,20 @@ namespace LittleWitch.Game.Data.Save
             return true;
         }
 
-        internal bool Save(CoreSession session, bool playableFrame, out string error)
+        internal bool Owns(CoreSession session) =>
+            owner != null && session == owner && generation == session.Generation;
+
+        internal bool Save(CoreSession session, bool playableFrame, out string error, bool manualRest = false)
         {
             error = null;
-            if (owner == null || session != owner || generation != session.Generation) return true;
+            if (!Owns(session)) return true;
             if (playableFrame) entered = true;
             if (!entered) return true;
 
             var p = session.Player;
             var stamp = (session.Checkpoint.Id, session.World.Revision, SaveRecord.Abilities(p), p.MaxHealth, p.MaxMana);
-            // 失败后不在每帧重试。暂停菜单显式保存仍可重试。
-            if (playableFrame && (saveFailed || stamp == saved)) return true;
+            // 失败后只允许主动休息或暂停菜单重试。同一休息点重复存档也要核对磁盘。
+            if (playableFrame && !manualRest && (saveFailed || stamp == saved)) return true;
             var raw = SaveRecord.Encode(session);
             saveFailed = true;
             if (!SaveRecord.TryParse(raw, out _))

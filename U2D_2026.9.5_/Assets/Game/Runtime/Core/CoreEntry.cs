@@ -1,3 +1,4 @@
+using LittleWitch.Game.Manager.Audio;
 using LittleWitch.Framework;
 using LittleWitch.Game.Data.Config;
 using LittleWitch.Game.Data.Save;
@@ -10,6 +11,7 @@ namespace LittleWitch.Game.Core
     public sealed class CoreEntry : MonoBehaviour
     {
         public static CoreEntry Current { get; private set; }
+        internal static AudioService Audio => Current?.Services?.Audio;
         public CoreSceneClock Clock { get; private set; }
         public CoreServices Services { get; private set; }
         internal CoreSession Session { get; private set; }

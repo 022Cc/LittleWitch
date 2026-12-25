@@ -51,6 +51,14 @@ namespace LittleWitch.Game.Data.Settings
             Dirty = true;
         }
 
+        internal void Set(Item item, int value)
+        {
+            int clamped = Math.Clamp(value, 0, Maximum(item));
+            if (values[(int)item] == clamped) return;
+            values[(int)item] = clamped;
+            Dirty = true;
+        }
+
         internal void Save() => Save(PlayerPrefs.SetInt, PlayerPrefs.Save);
 
         internal void Save(Action<string, int> write, Action flush)

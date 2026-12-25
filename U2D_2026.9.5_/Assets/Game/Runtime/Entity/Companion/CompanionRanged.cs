@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using LittleWitch.Game.Core;
+using LittleWitch.Game.Manager.Audio;
 using LittleWitch.Game.Entity.Projectile;
 using LittleWitch.Game.Entity.Player;
 using LittleWitch.Game.UI.HUD;
@@ -167,6 +169,7 @@ namespace LittleWitch.Game.Entity.Companion
             }
             if (fired == 0)
             {
+                CoreEntry.Audio?.Play(AudioCue.Shot);
                 lockMark.enabled = false;
                 foreach (var dot in dots) dot.enabled = false;
             }

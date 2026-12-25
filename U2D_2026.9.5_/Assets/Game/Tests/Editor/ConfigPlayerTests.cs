@@ -45,7 +45,7 @@ namespace LittleWitch.Tests
             v.MaxHealth = 99;
             v.MaxMana = 6.5f;
             var session = new CoreSession(v);
-            var practice = new PlayerVitals(new ModelPlayer(v));
+            var practice = new PlayerVitals(new ModelPlayer(v), practice: true);
             v.MaxHealth = 2;
             Assert.AreEqual(99, session.Player.MaxHealth);
             Assert.AreEqual(99, session.Vitals.Health);
@@ -54,13 +54,14 @@ namespace LittleWitch.Tests
             Assert.IsTrue(session.Player.Dash);
             Assert.IsFalse(session.Player.WallJump || session.Player.RangedCompanion);
             session.Vitals.TakeHit();
-            session.Vitals.TryCast();
+            Assert.IsFalse(session.Vitals.TryCast());
             Assert.AreEqual(98, session.Vitals.Health);
-            Assert.AreEqual(5.5f, session.Vitals.Mana);
             Assert.AreEqual(99, practice.Health);
-            Assert.AreEqual(6.5f, practice.Mana);
-            session.Vitals.RecoverMana(10);
+            Assert.IsTrue(practice.TryCast());
+            Assert.AreEqual(5.5f, practice.Mana);
             Assert.AreEqual(6.5f, session.Vitals.Mana);
+            practice.RecoverMana(10);
+            Assert.AreEqual(6.5f, practice.Mana);
             session.Reset();
             Assert.AreEqual(99, session.Vitals.Health);
             Assert.IsFalse(session.Player.Dash);

@@ -56,7 +56,7 @@ namespace LittleWitch.Game.World
             hud.Areas = this;
             if (split)
             {
-                Desert = new DesertRoute();
+                Desert = new DesertRoute { SlamEnemies = mobs.Slam };
                 Desert.Bind(session.Player, session.World, hud, checkpoint);
             }
             if (!split && !owner.queenCar) return;
@@ -110,7 +110,7 @@ namespace LittleWitch.Game.World
 
         internal void Bind(WorldAreaData source)
         {
-            mobs.Attach(source);
+            mobs.Attach(source, rooms);
             if (source.pickup)
             {
                 area = source;
@@ -164,6 +164,7 @@ namespace LittleWitch.Game.World
             if (source.desert?.Built == true) Desert.Attach(true, null);
             if (area == source)
             {
+                if (upper?.Riding == true) player.Lift.Cancel();
                 if (area.battle)
                 {
                     if (owner.InBattle) player.Configure((MushroomBossBattle)null, null, null);

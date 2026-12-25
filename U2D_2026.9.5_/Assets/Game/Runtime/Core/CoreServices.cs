@@ -4,7 +4,9 @@ using System.IO;
 using LittleWitch.Framework;
 using LittleWitch.Game.Data.Settings;
 using LittleWitch.Game.Manager.Audio;
+using LittleWitch.Game.Manager.Event;
 using LittleWitch.Game.Manager.Resource;
+using LittleWitch.Game.Manager.UI;
 using UnityEngine;
 using Asset = UnityEngine.Object;
 
@@ -23,6 +25,8 @@ namespace LittleWitch.Game.Core
         ResourceService maps;
         ResourceCache<Asset> resources;
         PanelStack<GameObject> ui;
+        EventManager events;
+        UIManager panels;
         AudioService audio;
         SlotStorage storage;
 
@@ -51,6 +55,8 @@ namespace LittleWitch.Game.Core
             () => new ResourceCache<Asset>(UnityEngine.Resources.Load, asset => asset != null));
         public PanelStack<GameObject> UI => Get(ref ui,
             () => new PanelStack<GameObject>((panel, visible) => panel.SetActive(visible), panel => panel != null));
+        internal EventManager Events => Get(ref events, () => new EventManager());
+        internal UIManager Panels => Get(ref panels, () => new UIManager(Events, UI, Resources));
         public AudioService Audio => Get(ref audio, () =>
         {
             var settings = SettingsStore.Current;
@@ -106,12 +112,17 @@ namespace LittleWitch.Game.Core
             timers?.Tick(deltaTime, unscaledDeltaTime, reportTimerError);
             sceneTimers?.Tick(deltaTime, unscaledDeltaTime, reportTimerError);
             procedure?.Tick(deltaTime, unscaledDeltaTime);
+            audio?.Tick(unscaledDeltaTime);
         }
 
         // 由 CoreEntry 的 activeSceneChanged 回调通知。
         public void SceneChanged()
         {
-            try { ui?.Clear(); }
+            try
+            {
+                if (panels != null) panels.Clear();
+                else ui?.Clear();
+            }
             finally { ReleaseSceneTimers(); }
         }
 

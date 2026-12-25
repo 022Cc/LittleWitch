@@ -7,22 +7,39 @@ namespace LittleWitch.Game.Entity.Player
     {
         [SerializeField] private AnimationClip idle, run, jump, dash, wallGrip, wallJump;
         [SerializeField] private AnimationClip melee, slam, cast, summon, guard, hit;
+        [SerializeField] private AnimationClip restEnter, restLoop, restRise;
         [SerializeField] private SpriteRenderer effects;
+        [SerializeField] private Material flashMaterial;
 
         private Animator animator;
         private SpriteRenderer comboBody;
         private PlayerRunAttack runAttack;
         private AnimationClip current;
         private int state;
+        private const double FlashSeconds = .08;
+        private const float PulseSeconds = .22f;
+        private const float PulsePeak = .25f;
+        private static readonly int Flash = Shader.PropertyToID("_Flash");
+        private double hitAt, protectedUntil;
+        private bool feedback;
+        private Material originalMaterial, bodyFlash;
 
         private void Awake()
         {
             animator = GetComponent<Animator>();
             animator.speed = 0f;
             comboBody = transform.Find("Body").GetComponent<SpriteRenderer>();
+            // 每个主角只创建一份。本体和跑攻分层共用强度，精灵纹理由各自的渲染器绑定。
+            if (flashMaterial) bodyFlash = new Material(flashMaterial);
         }
 
-        private void OnDestroy() => runAttack?.Release();
+        private void OnDestroy()
+        {
+            runAttack?.Release();
+            if (bodyFlash) Destroy(bodyFlash);
+        }
+
+        private void OnDisable() => ClearHitFeedback();
 
         private float started;
         private float offset;
@@ -43,9 +60,27 @@ namespace LittleWitch.Game.Entity.Player
 
         public void ResetPose()
         {
+            ClearHitFeedback();
             runAttack?.Hide();
+            effects.sprite = null;
             wasAirborne = false;
             Play(idle);
+        }
+
+        internal void ShowRest(PlayerRest rest, int direction)
+        {
+            runAttack?.Hide();
+            wasAirborne = false;
+            transform.localScale = new Vector3(direction, 1f, 1f);
+            effects.sortingOrder = 1;
+            var clip = rest.Pose switch
+            {
+                PlayerRest.Phase.Enter => restEnter,
+                PlayerRest.Phase.Loop => restLoop,
+                _ => restRise
+            };
+            if (current != clip) Play(clip);
+            Sample(rest.Seconds);
         }
 
         internal void ShowAttack(PlayerCombo combo, PlayerComboAnimation art, int direction, bool grounded, Vector2 velocity)
@@ -90,7 +125,47 @@ namespace LittleWitch.Game.Entity.Player
         // The first melee frame is the long pause between swings in the source GIF.
         public void Swing() => Play(melee, 0.25f, 1.35f);
         public void Cast(bool returning) => Play(returning ? summon : cast, 0.11f, 2.4f);
-        public void Hit() => Play(hit);
+        internal void Hit(double until)
+        {
+            Play(hit);
+            ClearHitFeedback();
+            if (!isActiveAndEnabled || !bodyFlash) return;
+            hitAt = Time.timeAsDouble;
+            protectedUntil = until;
+            originalMaterial = comboBody.sharedMaterial;
+            feedback = true;
+            bodyFlash.SetFloat(Flash, flashMaterial.GetFloat(Flash));
+            SetBodyMaterial(bodyFlash);
+        }
+
+        private void SetBodyMaterial(Material material)
+        {
+            comboBody.sharedMaterial = material;
+            runAttack?.SyncMaterial();
+        }
+
+        internal void UpdateHitFeedback(bool bossProtected)
+        {
+            if (!feedback) return;
+            double now = Time.timeAsDouble;
+            double elapsed = now - hitAt - FlashSeconds;
+            if (elapsed < -0.000001) return;
+            if (!bossProtected && now >= protectedUntil)
+            {
+                ClearHitFeedback();
+                return;
+            }
+            float phase = (float)elapsed * (2 * Mathf.PI / PulseSeconds);
+            bodyFlash.SetFloat(Flash, PulsePeak * .5f * (1f - Mathf.Cos(phase)));
+        }
+
+        internal void ClearHitFeedback()
+        {
+            if (!feedback) return;
+            feedback = false;
+            if (comboBody) SetBodyMaterial(originalMaterial);
+        }
+
         public void Dodge() => Play(dash);
         public void Slam() => Play(slam, 0.38f, 3f);
         public void Impact(float recovery) => Play(slam, 0.72f, (1.18f - 0.72f) / recovery);
@@ -101,13 +176,14 @@ namespace LittleWitch.Game.Entity.Player
             Play(wallJump);
         }
 
-        public void Animate(PlayerController player, bool grounded, Vector2 velocity, int wallNormal)
+        public void Animate(PlayerController player, bool grounded, Vector2 velocity, int wallNormal, bool resumeRun = false)
         {
             runAttack?.Hide();
             bool airborne = !grounded && !player.OnWall;
             bool landed = wasAirborne && grounded;
             wasAirborne = airborne;
-            float time = SelectPose(player, grounded, velocity, landed);
+            // 起身完成到下个物理步之间速度仍为零，持续按方向时直接显示跑步首帧。
+            float time = resumeRun && grounded ? RunTime(1f) : SelectPose(player, grounded, velocity, landed);
 
             // Both wall poses were drawn against the right wall, even during the kick.
             int direction = player.Facing;

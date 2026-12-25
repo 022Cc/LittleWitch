@@ -35,7 +35,7 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
         readonly MushroomBossAttacks attacks;
         readonly MushroomBossPresentation view;
         readonly MushroomBossDecision decision = new();
-        const float Limit = 6.55f;
+        float Limit => attacks.Arena.Limit;
         Step step;
         Act act, elegant, frantic;
         int direction;
@@ -57,7 +57,7 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
         public bool Ended => machine.Current == end;
         public bool CanShowHit => step == Step.Walk || step == Step.Pause || step == Step.Practice;
         public float CurtainPosition { get; private set; }
-        public Bounds Hurtbox => new(new Vector2(x, y + 1.36f), new Vector3(1.34f, 2.72f, 1));
+        public Bounds Hurtbox => new(new Vector2(x, attacks.Arena.Ground + y + 1.36f), new Vector3(1.34f, 2.72f, 1));
 
         public MushroomBossChoreography(PlayerController player, MushroomBossDance dance, MushroomBossMelee receiver,
             MushroomBossAttacks attacks, MushroomBossPresentation view)
@@ -83,7 +83,7 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
             retreated = forceStomp = false;
             NewRound();
             direction = -1;
-            x = 3.25f;
+            x = attacks.Arena.Start;
             y = walking = phaseTime = 0;
             CurtainPosition = 0;
             if (machine.Current == ready) Begin(Step.Ready);
@@ -118,7 +118,6 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
                 view.Cue(next);
         }
 
-        public static float ClampX(float value) => Mathf.Clamp(value, -Limit, Limit);
         public void TickPhase(float dt) => phaseTime -= dt;
 
         public void Advance(float dt) => machine.Tick(dt, dt);
@@ -214,7 +213,7 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
             y = 0;
             // Give the finale a clear silhouette, including when the last hit was in a corner.
             float side = Distance < 0 ? -1 : 1;
-            if (Mathf.Abs(x + side * 2.15f) > 6.8f) side *= -1;
+            if (Mathf.Abs(x + side * 2.15f) > Wall - .55f) side *= -1;
             CurtainPosition = x + side * 2.15f;
             Begin(Step.Finale);
             view.Cue(Step.Finale);
@@ -233,7 +232,9 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
             }
         }
 
-        const float Wall = 7.35f, PlayerEdge = Wall - PlayerController.BodyWidth * 0.5f, DashRange = 2.28f;
+        float Wall => attacks.Arena.Wall;
+        float PlayerEdge => Wall - PlayerController.BodyWidth * 0.5f;
+        const float DashRange = 2.28f;
         const float CornerGap = 2.05f, Clearance = 3.8f;
         const float PhaseWalk = 1.4f;
         bool jumped, retreated, forceStomp, finishingSpin;
@@ -376,7 +377,7 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
                 float travel = Mathf.Min(speed * dt, Mathf.Max(0, Gap - stop));
                 if (travel > 0 || transition)
                 {
-                    x = ClampX(x + direction * travel);
+                    x = attacks.Arena.ClampX(x + direction * travel);
                     walking += dt * speed / (200f / MushroomBossDance.Ppu);
                     Pose(dance.walk, walking % dance.walk.duration);
                 }

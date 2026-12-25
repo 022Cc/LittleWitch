@@ -266,55 +266,55 @@ MonoBehaviour:
       body: {fileID: 21300000, guid: 5162d541e63507945ac131bdbcd62bb4, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.07
+    - time: 0.05
       body: {fileID: 21300000, guid: 60ae63900ee512b48b5acc8d51e5fac7, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.13
+    - time: 0.1
       body: {fileID: 21300000, guid: b629bb1d541e04a49936f3812252be7c, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.19
+    - time: 0.15
       body: {fileID: 21300000, guid: f4305ceaa94e1f44b8f846c5fea8abee, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.24
+    - time: 0.19
       body: {fileID: 21300000, guid: bccf83749e407084ba1b6c49d42ec917, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.28
+    - time: 0.23
       body: {fileID: 21300000, guid: 8545849d6e11199488664b3eebdc5afa, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.32
+    - time: 0.27
       body: {fileID: 21300000, guid: fc9b10cafa1eea84f927909b688687fb, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.36
+    - time: 0.32
       body: {fileID: 21300000, guid: eb0ebffa150d51147bbf2901ffa0d318, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.4
+    - time: 0.36
       body: {fileID: 21300000, guid: 52f56e1d3b412dd4ba4f7b56018a1a6b, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.44
+    - time: 0.41
       body: {fileID: 21300000, guid: 9b256101a2bdf5a418408a2943eb9d54, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.48
+    - time: 0.46
       body: {fileID: 21300000, guid: a940d8c00bdebfb488aec8f0ae94a73a, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.52
+    - time: 0.5
       body: {fileID: 21300000, guid: f32cd4142eb5fc44facbc10e7eea5f35, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.56
+    - time: 0.55
       body: {fileID: 21300000, guid: 08348274528f6fe42869224aef343f1d, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.6
+    - time: 0.74
       body: {fileID: 21300000, guid: 4e06b9d051f87c247ade2e4852dd5ced, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
@@ -326,7 +326,7 @@ MonoBehaviour:
       body: {fileID: 21300000, guid: d1786a6e116ba56478bf3c209d96d33b, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.83
+    - time: 0.82
       body: {fileID: 21300000, guid: 1eeaedd3d4555cd4292db14e9a07eaf8, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
@@ -342,43 +342,71 @@ MonoBehaviour:
       body: {fileID: 21300000, guid: cc049fcd9bbf14d489e524cc32f7659f, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 0.96
+    - time: 0.91
       body: {fileID: 21300000, guid: bdd86ce4b1ea9a94dbb931e465f25d43, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 1.02
+    - time: 0.93
       body: {fileID: 21300000, guid: 4cbecbe199753104bab3f5bb3e30a30b, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 1.1
+    - time: 0.95
       body: {fileID: 21300000, guid: a9cdc5eaeee6f2e4faf39b56958723bb, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 1.16
+    - time: 0.99
       body: {fileID: 21300000, guid: 0e831992d937a5c4b9f674d37a40f31c, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 1.22
+    - time: 1.02
       body: {fileID: 21300000, guid: 812d8b9a93ab73c4087d35c473bb4702, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 1.28
+    - time: 1.05
       body: {fileID: 21300000, guid: d7b20e58fb7c68a448946ab4db72247d, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 1.34
+    - time: 1.08
       body: {fileID: 21300000, guid: 4e4ce807fd8992d449c413bfc03be9cd, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 1.4
+    - time: 1.11
       body: {fileID: 21300000, guid: eb5c8a9d9cd65b645ba76535a4a7c4b9, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    - time: 1.46
+    - time: 1.15
       body: {fileID: 21300000, guid: 2509ed871e70d2742827ff020ba785b7, type: 3}
       effect: {fileID: 0}
       offset: {x: 0, y: 0}
-    duration: 1.5300001
+    - time: 1.19
+      body: {fileID: 21300000, guid: 999ab32fd3b01184da1d56ac8b2a6ad1, type: 3}
+      effect: {fileID: 0}
+      offset: {x: 0, y: 0}
+    - time: 1.24
+      body: {fileID: 21300000, guid: e572a0b18a9b2204594dadceb1896fe0, type: 3}
+      effect: {fileID: 0}
+      offset: {x: 0, y: 0}
+    - time: 1.29
+      body: {fileID: 21300000, guid: 87d16f22def820f4a85c8423ac5153c6, type: 3}
+      effect: {fileID: 0}
+      offset: {x: 0, y: 0}
+    - time: 1.34
+      body: {fileID: 21300000, guid: 947ad99e0bdc9a14195ccf64096543e8, type: 3}
+      effect: {fileID: 0}
+      offset: {x: 0, y: 0}
+    - time: 1.39
+      body: {fileID: 21300000, guid: 4a81aabe408dc44458d528b4a58e30fa, type: 3}
+      effect: {fileID: 0}
+      offset: {x: 0, y: 0}
+    - time: 1.44
+      body: {fileID: 21300000, guid: fff3e7dec61c92f409094f1c02959d39, type: 3}
+      effect: {fileID: 0}
+      offset: {x: 0, y: 0}
+    - time: 1.49
+      body: {fileID: 21300000, guid: 2a62186b461645a4a9ab27c467354610, type: 3}
+      effect: {fileID: 0}
+      offset: {x: 0, y: 0}
+    duration: 1.53
     endOffset: {x: 0, y: 0}
   wave:
     frames:

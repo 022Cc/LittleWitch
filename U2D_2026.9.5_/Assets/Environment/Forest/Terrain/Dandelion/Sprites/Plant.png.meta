@@ -1,0 +1,3885 @@
+fileFormatVersion: 2
+guid: 57bc1abf46dd5f749f21524c36cf0209
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Bloom000
+  - first:
+      213: 21300002
+    second: Bloom001
+  - first:
+      213: 21300004
+    second: Bloom002
+  - first:
+      213: 21300006
+    second: Bloom003
+  - first:
+      213: 21300008
+    second: Bloom004
+  - first:
+      213: 21300010
+    second: Bloom005
+  - first:
+      213: 21300012
+    second: Bloom006
+  - first:
+      213: 21300014
+    second: Bloom007
+  - first:
+      213: 21300016
+    second: Bloom008
+  - first:
+      213: 21300018
+    second: Bloom009
+  - first:
+      213: 21300020
+    second: Bloom010
+  - first:
+      213: 21300022
+    second: Bloom011
+  - first:
+      213: 21300024
+    second: Bloom012
+  - first:
+      213: 21300026
+    second: Bloom013
+  - first:
+      213: 21300028
+    second: Bloom014
+  - first:
+      213: 21300030
+    second: Bloom015
+  - first:
+      213: 21300032
+    second: Bloom016
+  - first:
+      213: 21300034
+    second: Bloom017
+  - first:
+      213: 21300036
+    second: Bloom018
+  - first:
+      213: 21300038
+    second: Bloom019
+  - first:
+      213: 21300040
+    second: Bloom020
+  - first:
+      213: 21300042
+    second: Bloom021
+  - first:
+      213: 21300044
+    second: Bloom022
+  - first:
+      213: 21300046
+    second: Bloom023
+  - first:
+      213: 21300048
+    second: Bloom024
+  - first:
+      213: 21300050
+    second: Bloom025
+  - first:
+      213: 21300052
+    second: Bloom026
+  - first:
+      213: 21300054
+    second: Bloom027
+  - first:
+      213: 21300056
+    second: Bloom028
+  - first:
+      213: 21300058
+    second: Bloom029
+  - first:
+      213: 21300060
+    second: Bloom030
+  - first:
+      213: 21300062
+    second: Bloom031
+  - first:
+      213: 21300064
+    second: Bloom032
+  - first:
+      213: 21300066
+    second: Bloom033
+  - first:
+      213: 21300068
+    second: Bloom034
+  - first:
+      213: 21300070
+    second: Bloom035
+  - first:
+      213: 21300072
+    second: Bloom036
+  - first:
+      213: 21300074
+    second: Bloom037
+  - first:
+      213: 21300076
+    second: Bloom038
+  - first:
+      213: 21300078
+    second: Bloom039
+  - first:
+      213: 21300080
+    second: Bloom040
+  - first:
+      213: 21300082
+    second: Bloom041
+  - first:
+      213: 21300084
+    second: Bloom042
+  - first:
+      213: 21300086
+    second: Bloom043
+  - first:
+      213: 21300088
+    second: Bloom044
+  - first:
+      213: 21300090
+    second: Bloom045
+  - first:
+      213: 21300092
+    second: Bloom046
+  - first:
+      213: 21300094
+    second: Bloom047
+  - first:
+      213: 21300096
+    second: Bloom048
+  - first:
+      213: 21300098
+    second: Bloom049
+  - first:
+      213: 21300100
+    second: Bloom050
+  - first:
+      213: 21300102
+    second: Bloom051
+  - first:
+      213: 21300104
+    second: Bloom052
+  - first:
+      213: 21300106
+    second: Bloom053
+  - first:
+      213: 21300108
+    second: Bloom054
+  - first:
+      213: 21300110
+    second: Bloom055
+  - first:
+      213: 21300112
+    second: Bloom056
+  - first:
+      213: 21300114
+    second: Bloom057
+  - first:
+      213: 21300116
+    second: Bloom058
+  - first:
+      213: 21300118
+    second: Bloom059
+  - first:
+      213: 21300120
+    second: Bloom060
+  - first:
+      213: 21300122
+    second: Bloom061
+  - first:
+      213: 21300124
+    second: Bloom062
+  - first:
+      213: 21300126
+    second: Bloom063
+  - first:
+      213: 21300128
+    second: Bloom064
+  - first:
+      213: 21300130
+    second: Bloom065
+  - first:
+      213: 21300132
+    second: Bloom066
+  - first:
+      213: 21300134
+    second: Bloom067
+  - first:
+      213: 21300136
+    second: Bloom068
+  - first:
+      213: 21300138
+    second: Bloom069
+  - first:
+      213: 21300140
+    second: Bloom070
+  - first:
+      213: 21300142
+    second: Bloom071
+  - first:
+      213: 21300144
+    second: Bloom072
+  - first:
+      213: 21300146
+    second: Bloom073
+  - first:
+      213: 21300148
+    second: Bloom074
+  - first:
+      213: 21300150
+    second: Bloom075
+  - first:
+      213: 21300152
+    second: Bloom076
+  - first:
+      213: 21300154
+    second: Bloom077
+  - first:
+      213: 21300156
+    second: Bloom078
+  - first:
+      213: 21300158
+    second: Bloom079
+  - first:
+      213: 21300160
+    second: Bloom080
+  - first:
+      213: 21300162
+    second: Bloom081
+  - first:
+      213: 21300164
+    second: Bloom082
+  - first:
+      213: 21300166
+    second: Bloom083
+  - first:
+      213: 21300168
+    second: Bloom084
+  - first:
+      213: 21300170
+    second: Bloom085
+  - first:
+      213: 21300172
+    second: Bloom086
+  - first:
+      213: 21300174
+    second: Bloom087
+  - first:
+      213: 21300176
+    second: Bloom088
+  - first:
+      213: 21300178
+    second: Bloom089
+  - first:
+      213: 21300180
+    second: Bloom090
+  - first:
+      213: 21300182
+    second: Bloom091
+  - first:
+      213: 21300184
+    second: Bloom092
+  - first:
+      213: 21300186
+    second: Bloom093
+  - first:
+      213: 21300188
+    second: Bloom094
+  - first:
+      213: 21300190
+    second: Bloom095
+  - first:
+      213: 21300192
+    second: Bloom096
+  - first:
+      213: 21300194
+    second: Bloom097
+  - first:
+      213: 21300196
+    second: Bloom098
+  - first:
+      213: 21300198
+    second: Bloom099
+  - first:
+      213: 21300200
+    second: Bloom100
+  - first:
+      213: 21300202
+    second: Bloom101
+  - first:
+      213: 21300204
+    second: Bloom102
+  - first:
+      213: 21300206
+    second: Bloom103
+  - first:
+      213: 21300208
+    second: Bloom104
+  - first:
+      213: 21300210
+    second: Bloom105
+  - first:
+      213: 21300212
+    second: Bloom106
+  - first:
+      213: 21300214
+    second: Bloom107
+  - first:
+      213: 21300216
+    second: Bloom108
+  - first:
+      213: 21300218
+    second: Bloom109
+  - first:
+      213: 21300220
+    second: Bloom110
+  - first:
+      213: 21300222
+    second: Bloom111
+  - first:
+      213: 21300224
+    second: Bloom112
+  - first:
+      213: 21300226
+    second: Bloom113
+  - first:
+      213: 21300228
+    second: Bloom114
+  - first:
+      213: 21300230
+    second: Bloom115
+  - first:
+      213: 21300232
+    second: Bloom116
+  - first:
+      213: 21300234
+    second: Bloom117
+  - first:
+      213: 21300236
+    second: Bloom118
+  - first:
+      213: 21300238
+    second: Bloom119
+  - first:
+      213: 21300240
+    second: Bloom120
+  - first:
+      213: 21300242
+    second: Bloom121
+  - first:
+      213: 21300244
+    second: Bloom122
+  - first:
+      213: 21300246
+    second: Bloom123
+  - first:
+      213: 21300248
+    second: Bloom124
+  - first:
+      213: 21300250
+    second: Bloom125
+  - first:
+      213: 21300252
+    second: Bloom126
+  - first:
+      213: 21300254
+    second: Bloom127
+  - first:
+      213: 21300256
+    second: Bloom128
+  - first:
+      213: 21300258
+    second: Bloom129
+  - first:
+      213: 21300260
+    second: Bloom130
+  - first:
+      213: 21300262
+    second: Bloom131
+  - first:
+      213: 21300264
+    second: Bloom132
+  - first:
+      213: 21300266
+    second: Bloom133
+  - first:
+      213: 21300268
+    second: Bloom134
+  - first:
+      213: 21300270
+    second: Bloom135
+  - first:
+      213: 21300272
+    second: Bloom136
+  - first:
+      213: 21300274
+    second: Bloom137
+  - first:
+      213: 21300276
+    second: Bloom138
+  - first:
+      213: 21300278
+    second: Bloom139
+  - first:
+      213: 21300280
+    second: Bloom140
+  - first:
+      213: 21300282
+    second: Bloom141
+  - first:
+      213: 21300284
+    second: Bloom142
+  - first:
+      213: 21300286
+    second: Bloom143
+  - first:
+      213: 21300288
+    second: Bloom144
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 98
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bloom000
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8b5b9c8003d52788f5853d67bb06b8f
+      internalID: 21300000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom001
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a064291463fd5571be608f4ca037440c
+      internalID: 21300002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom002
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 899d9196486e5987b97710e896a4fe02
+      internalID: 21300004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom003
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e60cdf038a7f5e72850d0722ae760a8c
+      internalID: 21300006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom004
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb3637a179395467aeed7befa2295f89
+      internalID: 21300008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom005
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26501f6e4eff5497974db2b4a34e0913
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom006
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f836ec60999563792e14719350cad6b
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom007
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57b7b473d22056c7a13e87c0d033747d
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom008
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b2546627f1d5b6e9b064d38c550c513
+      internalID: 21300016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom009
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99c195cab6305f07983cc62bcff5aa45
+      internalID: 21300018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom010
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 017a1a5cc37558e4bd58be801286ca0f
+      internalID: 21300020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom011
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 336dde83ba47522dadd347146e1253e1
+      internalID: 21300022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom012
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79452871b7ac59f6a5d71fdccf16d934
+      internalID: 21300024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom013
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 1524
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22a13633ca5e5f93adf9716fb0d86655
+      internalID: 21300026
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom014
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 725f05cb673951ada2ca63e1a76c1e9a
+      internalID: 21300028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom015
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f0d1bcc56b855a2a069d3db51836d1e
+      internalID: 21300030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom016
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07d9277236ae50e8b50fc0daf86412a3
+      internalID: 21300032
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom017
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d151cc5c74353108abeeb31cb434587
+      internalID: 21300034
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom018
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c3ef878b3185b05a96b69d214fca959
+      internalID: 21300036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom019
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf57516023e55dc5bb9aef4c3fefdea4
+      internalID: 21300038
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom020
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aac47d878d555496ba8d31074b67a5ec
+      internalID: 21300040
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom021
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51690cc652425f408685c77415eae422
+      internalID: 21300042
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom022
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dafed069860256c498a3af4868e361fb
+      internalID: 21300044
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom023
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96cfdf1a3b0d514ab3f9d3386fa46502
+      internalID: 21300046
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom024
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ae1424333615ee688509303f464a841
+      internalID: 21300048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom025
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 049e012b93165ae6885c711c336ece48
+      internalID: 21300050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom026
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90dede47338850e2bc72cf89011ec6e7
+      internalID: 21300052
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom027
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 1372
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a19edd88d96755d0854098049731a344
+      internalID: 21300054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom028
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d13a9ee86297560fa151e2c4e56600df
+      internalID: 21300056
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom029
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8ad91168dfd522e9153b5a4abcddba4
+      internalID: 21300058
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom030
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b1441de03445dacaa8a3bce1ba44eb1
+      internalID: 21300060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom031
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b388ebbdd895ca6ae5a04e65695ad7f
+      internalID: 21300062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom032
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee1b595071cb51eb8d4497799cff43a3
+      internalID: 21300064
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom033
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8a1affa67e65a15b1d6a9b6d183a19e
+      internalID: 21300066
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom034
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 272ba09f74cf5ffd9211b2b117b3e168
+      internalID: 21300068
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom035
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 029b5e0b9d2d5aacb7cd1f6e0474ba79
+      internalID: 21300070
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom036
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 011faad7daeb50629d864df6d9ce40a0
+      internalID: 21300072
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom037
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66c71a9c061b567894a32d9f07c34715
+      internalID: 21300074
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom038
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a53cad16b174511cafb63d34dedb85e5
+      internalID: 21300076
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom039
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99eaf2705ec257be9f76e829cf532830
+      internalID: 21300078
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom040
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e7a16d3eb0f53fe837a53095e2ae13c
+      internalID: 21300080
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom041
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 1220
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0b9b4ff0bd25c498841b67601dce407
+      internalID: 21300082
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom042
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e059a76fe1fb585ab95fe5b78ee3386c
+      internalID: 21300084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom043
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbe8936b02fe57f8a25e2c06b155d531
+      internalID: 21300086
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom044
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ce9e12eedfb568091f40678e9a294a1
+      internalID: 21300088
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom045
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e7c0490f548574baf047d6bbb066c65
+      internalID: 21300090
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom046
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5d4fcf503fb509fb753ed7216e8b007
+      internalID: 21300092
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom047
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80d71eb148bd53ad83abb6bc14920979
+      internalID: 21300094
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom048
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b67ce258dfef5f54b0d484fb53129ef7
+      internalID: 21300096
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom049
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccdf62ccc8065074ab5246f43e22d9df
+      internalID: 21300098
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom050
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a440e218bc8d5b4596ea415c58368464
+      internalID: 21300100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom051
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98c3e45434565857b1d40231a69ad55e
+      internalID: 21300102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom052
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 037977a0892a5af99afee0f37f06984f
+      internalID: 21300104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom053
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d5b72abf0235fa5aabbc384380e77fe
+      internalID: 21300106
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom054
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 445cfb95811e5e258e564caa8e6b5851
+      internalID: 21300108
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom055
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 1068
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f20976c1a220546cb0b7e7dee7e43978
+      internalID: 21300110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom056
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7366a7612d951f987c3e43b6a23a68b
+      internalID: 21300112
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom057
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b819764ada7c5a58ab0ddc83216e8fba
+      internalID: 21300114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom058
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b52bdff079e05c23b37d3c2f67cc32f9
+      internalID: 21300116
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom059
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f20739f0c395b2bba532b6825a36a8d
+      internalID: 21300118
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom060
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b803f7405d165a7aa9e2751765389ac8
+      internalID: 21300120
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom061
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 012418c0e51350e389f39b104f06f3d2
+      internalID: 21300122
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom062
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bffc53f71a05e5d9902f55e3963dd4a
+      internalID: 21300124
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom063
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34151e6777265b0db6257b6db3027b48
+      internalID: 21300126
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom064
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a6fda15a3ac5067a705bd6f3dc1de25
+      internalID: 21300128
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom065
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8fdecbce030c5715baf2014af4d62322
+      internalID: 21300130
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom066
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abcbf124c7e45eda836b11eb2e3dc05d
+      internalID: 21300132
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom067
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ad3cf8a0df35c319d98ff04e8619dc4
+      internalID: 21300134
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom068
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c789219f83475a28bfd2086e10cd97d7
+      internalID: 21300136
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom069
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 916
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa6a766b6c7052958e79843a490a73fb
+      internalID: 21300138
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom070
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b583cdad83c75e988b3b1e3e8e6630ba
+      internalID: 21300140
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom071
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bce5892b7a685c30bd36bbd01f4a3500
+      internalID: 21300142
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom072
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99c8b46928c0509aaa97367152bf13cd
+      internalID: 21300144
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom073
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 933f248411c85d6e999c1c25fa8473c3
+      internalID: 21300146
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom074
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfd812c4ffa75ffb8ac8bf9dfcae1811
+      internalID: 21300148
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom075
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3d988a2609d5895a41a34f984ffc3ae
+      internalID: 21300150
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom076
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac3f38161e2c58de9009501f7905b832
+      internalID: 21300152
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom077
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cc6a548e889571da9f549d2b96ccaee
+      internalID: 21300154
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom078
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8551e62acc405d818de6feeb2797324d
+      internalID: 21300156
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom079
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b1a91368ddf56ddb0a74582bf2efe37
+      internalID: 21300158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom080
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b28958436a8f5246afb38fed513bb8c4
+      internalID: 21300160
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom081
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d9116732289515697a62e89f73b6918
+      internalID: 21300162
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom082
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 824ce35612825e6f94bf00e9d9a090c8
+      internalID: 21300164
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom083
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 764
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8e5b677ab2d569a912d9b7d020fe2c1
+      internalID: 21300166
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom084
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38b14cd5e4385b7583fac0a8d088a5c1
+      internalID: 21300168
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom085
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75c08fae053a52ec825ddd6f27352715
+      internalID: 21300170
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom086
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aefb411ce37530fbf4d28643e3971c3
+      internalID: 21300172
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom087
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb3d06cb4e3f59beacca8761f873176d
+      internalID: 21300174
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom088
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e73d1de5259537e8b3612ee7f600f95
+      internalID: 21300176
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom089
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 306305893b5c599096722afa8381a80b
+      internalID: 21300178
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom090
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 657cef5b15125b33a2254714b8efc1ef
+      internalID: 21300180
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom091
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58a6710dc6655f06bc922b61e07c6907
+      internalID: 21300182
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom092
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7321279bad565f45a61a89fe07607be7
+      internalID: 21300184
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom093
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fc10c303e255534b02fc105a1282710
+      internalID: 21300186
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom094
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baf9370a67795520bd23eab7a5ffc9ec
+      internalID: 21300188
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom095
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b403fa325f2e571d9c6070651b4a5253
+      internalID: 21300190
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom096
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fe4638f1e675f38a50044efc54c9b73
+      internalID: 21300192
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom097
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 612
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d88aa28e4bf055ffbad94e60a9c2cf9d
+      internalID: 21300194
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom098
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32ca258184b65a66a3e40ad1a31e80e9
+      internalID: 21300196
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom099
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d045a65014f5117b8556d142064a8b3
+      internalID: 21300198
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom100
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 158ab2e5b475539bb6b229c608f7efa6
+      internalID: 21300200
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom101
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd7a5a14a7a756128ea390b88e57d63c
+      internalID: 21300202
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom102
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23f9c8093b96595f9ca66854cf15f0b8
+      internalID: 21300204
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom103
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e374edb2f52c52b69054d7fa0da82f5c
+      internalID: 21300206
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom104
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 152339d8972658648956cd8a7e387da9
+      internalID: 21300208
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom105
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7d508b9ca85566fb555d35c06750206
+      internalID: 21300210
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom106
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 028e2c90c47259b086d155d13b1a3089
+      internalID: 21300212
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom107
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7676223885585d0ba914782143b1c8e2
+      internalID: 21300214
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom108
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1332bc6acbc9567791bb5e0d77634d04
+      internalID: 21300216
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom109
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff7290dfac3d59339498d420dfcf15fb
+      internalID: 21300218
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom110
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c6c0032eed55ade9145270348231d29
+      internalID: 21300220
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom111
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 460
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5ab7c6ffcd057b7bbb38640d1cee2b4
+      internalID: 21300222
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom112
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86d866592f0b52b18d272941b7dee4de
+      internalID: 21300224
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom113
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c528fc1218054faa87a7144c19c93f0
+      internalID: 21300226
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom114
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31bd344a5ea452c08b6ada19b111bbb6
+      internalID: 21300228
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom115
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 177ce6cb227b551f86176d444f23f634
+      internalID: 21300230
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom116
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86c97a36e34e548584853c0a374b3528
+      internalID: 21300232
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom117
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0573d1ddd75c55c2a23601b289e8c2aa
+      internalID: 21300234
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom118
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9f8d5b9a8ff5c10934832935311750e
+      internalID: 21300236
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom119
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1cfeff7dd6b56068dc9c8dd51232654
+      internalID: 21300238
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom120
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: babf5aa90e99586393d758af2f60937f
+      internalID: 21300240
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom121
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2434c238063f52bda552e56807f96fc2
+      internalID: 21300242
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom122
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b66795f2da5c5f0a9505dc62c34f72a5
+      internalID: 21300244
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom123
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66ce206bd19b50af944dda41bc415801
+      internalID: 21300246
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom124
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f75e81385805a7099ba74a6e6a698f8
+      internalID: 21300248
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom125
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 308
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d2e311fa51559b6ac82ff82f24facb9
+      internalID: 21300250
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom126
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6689dc57fd7f5563825b48805ecb8e41
+      internalID: 21300252
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom127
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de42e7458c335675aeab9d76a0a1f990
+      internalID: 21300254
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom128
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d56b5963022a5503a80c25042aaedf4d
+      internalID: 21300256
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom129
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c415dffc03045c80810d8642b06e63eb
+      internalID: 21300258
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom130
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4e08b8318ce518cbe308b1595ea7ae3
+      internalID: 21300260
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom131
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da579e7e87f65eb0b688d8c025e95e18
+      internalID: 21300262
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom132
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0aa77ae92354586da5b9670d319c130b
+      internalID: 21300264
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom133
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec4bc59362d45534bd365290541ea294
+      internalID: 21300266
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom134
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5861852fc9c54f38ad71402b45f4c20
+      internalID: 21300268
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom135
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9682fece8eb050d9a486b0058ad84658
+      internalID: 21300270
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom136
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f385c2ef641a5be9b1a051b16bd7f34e
+      internalID: 21300272
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom137
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2a132b86ba0503fb918e6020ffc4c03
+      internalID: 21300274
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom138
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f088ee14d64531cb3a2a6c965653c40
+      internalID: 21300276
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom139
+      rect:
+        serializedVersion: 2
+        x: 1772
+        y: 156
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea913d2fae3b5a528820c1ec483b9b76
+      internalID: 21300278
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom140
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a873e6f03fa5faa8859887a2b500960
+      internalID: 21300280
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom141
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 4
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baa2b045cadd56419f87dd925beb1b1d
+      internalID: 21300282
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom142
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 4
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57356d6f67985ea293ce0e7a8355b077
+      internalID: 21300284
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom143
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 4
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 692c872a2d7c56c0ad68f6496aef17a8
+      internalID: 21300286
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bloom144
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 4
+        width: 128
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5304eef3a0b550e7acdd6202be879336
+      internalID: 21300288
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Bloom000: 21300000
+      Bloom001: 21300002
+      Bloom002: 21300004
+      Bloom003: 21300006
+      Bloom004: 21300008
+      Bloom005: 21300010
+      Bloom006: 21300012
+      Bloom007: 21300014
+      Bloom008: 21300016
+      Bloom009: 21300018
+      Bloom010: 21300020
+      Bloom011: 21300022
+      Bloom012: 21300024
+      Bloom013: 21300026
+      Bloom014: 21300028
+      Bloom015: 21300030
+      Bloom016: 21300032
+      Bloom017: 21300034
+      Bloom018: 21300036
+      Bloom019: 21300038
+      Bloom020: 21300040
+      Bloom021: 21300042
+      Bloom022: 21300044
+      Bloom023: 21300046
+      Bloom024: 21300048
+      Bloom025: 21300050
+      Bloom026: 21300052
+      Bloom027: 21300054
+      Bloom028: 21300056
+      Bloom029: 21300058
+      Bloom030: 21300060
+      Bloom031: 21300062
+      Bloom032: 21300064
+      Bloom033: 21300066
+      Bloom034: 21300068
+      Bloom035: 21300070
+      Bloom036: 21300072
+      Bloom037: 21300074
+      Bloom038: 21300076
+      Bloom039: 21300078
+      Bloom040: 21300080
+      Bloom041: 21300082
+      Bloom042: 21300084
+      Bloom043: 21300086
+      Bloom044: 21300088
+      Bloom045: 21300090
+      Bloom046: 21300092
+      Bloom047: 21300094
+      Bloom048: 21300096
+      Bloom049: 21300098
+      Bloom050: 21300100
+      Bloom051: 21300102
+      Bloom052: 21300104
+      Bloom053: 21300106
+      Bloom054: 21300108
+      Bloom055: 21300110
+      Bloom056: 21300112
+      Bloom057: 21300114
+      Bloom058: 21300116
+      Bloom059: 21300118
+      Bloom060: 21300120
+      Bloom061: 21300122
+      Bloom062: 21300124
+      Bloom063: 21300126
+      Bloom064: 21300128
+      Bloom065: 21300130
+      Bloom066: 21300132
+      Bloom067: 21300134
+      Bloom068: 21300136
+      Bloom069: 21300138
+      Bloom070: 21300140
+      Bloom071: 21300142
+      Bloom072: 21300144
+      Bloom073: 21300146
+      Bloom074: 21300148
+      Bloom075: 21300150
+      Bloom076: 21300152
+      Bloom077: 21300154
+      Bloom078: 21300156
+      Bloom079: 21300158
+      Bloom080: 21300160
+      Bloom081: 21300162
+      Bloom082: 21300164
+      Bloom083: 21300166
+      Bloom084: 21300168
+      Bloom085: 21300170
+      Bloom086: 21300172
+      Bloom087: 21300174
+      Bloom088: 21300176
+      Bloom089: 21300178
+      Bloom090: 21300180
+      Bloom091: 21300182
+      Bloom092: 21300184
+      Bloom093: 21300186
+      Bloom094: 21300188
+      Bloom095: 21300190
+      Bloom096: 21300192
+      Bloom097: 21300194
+      Bloom098: 21300196
+      Bloom099: 21300198
+      Bloom100: 21300200
+      Bloom101: 21300202
+      Bloom102: 21300204
+      Bloom103: 21300206
+      Bloom104: 21300208
+      Bloom105: 21300210
+      Bloom106: 21300212
+      Bloom107: 21300214
+      Bloom108: 21300216
+      Bloom109: 21300218
+      Bloom110: 21300220
+      Bloom111: 21300222
+      Bloom112: 21300224
+      Bloom113: 21300226
+      Bloom114: 21300228
+      Bloom115: 21300230
+      Bloom116: 21300232
+      Bloom117: 21300234
+      Bloom118: 21300236
+      Bloom119: 21300238
+      Bloom120: 21300240
+      Bloom121: 21300242
+      Bloom122: 21300244
+      Bloom123: 21300246
+      Bloom124: 21300248
+      Bloom125: 21300250
+      Bloom126: 21300252
+      Bloom127: 21300254
+      Bloom128: 21300256
+      Bloom129: 21300258
+      Bloom130: 21300260
+      Bloom131: 21300262
+      Bloom132: 21300264
+      Bloom133: 21300266
+      Bloom134: 21300268
+      Bloom135: 21300270
+      Bloom136: 21300272
+      Bloom137: 21300274
+      Bloom138: 21300276
+      Bloom139: 21300278
+      Bloom140: 21300280
+      Bloom141: 21300282
+      Bloom142: 21300284
+      Bloom143: 21300286
+      Bloom144: 21300288
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

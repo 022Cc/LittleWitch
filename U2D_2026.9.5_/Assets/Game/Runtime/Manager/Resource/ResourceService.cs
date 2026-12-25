@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using LittleWitch.Game.Data.Config;
 using LittleWitch.Game.World;
+using LittleWitch.Game.World.Room;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using YooAsset;
@@ -19,6 +20,8 @@ namespace LittleWitch.Game.Manager.Resource
         string releasing;
 #if UNITY_EDITOR
         AsyncOperation previewLoad;
+        EditorMapWarmup common, warmup;
+        bool committed;
 #endif
         bool leaving;
         UnloadSceneOperation unloading;
@@ -37,23 +40,58 @@ namespace LittleWitch.Game.Manager.Resource
             return request = new ResourceSceneLoad(key, bind, Load, key);
         }
 
-        internal void Poll() => request?.Poll();
+        internal void PrepareEntry(string room, bool confirmed = false)
+        {
+#if UNITY_EDITOR
+            if (request != null) return;
+            committed = confirmed;
+            try
+            {
+                if (common == null && ConfigScene.Validate(ConfigScene.Load()) is string world)
+                    common = new EditorMapWarmup(world, null);
+                if (warmup?.Room == room) return;
+                warmup = null;
+                if (room == null) return;
+                // 与 World 入场使用同一份房间表。只按检查点查归属，不创建玩家或恢复存档。
+                var layout = new RoomLayout(Resources.Load<TextAsset>("WorldRooms").text, Array.Empty<string>());
+                string region = layout.Rooms.Find(cell => cell.Id == room)?.Region;
+                foreach (var row in ConfigScene.Read().regions)
+                    if (row.region == region && ConfigScene.Validate(row.path) is string path)
+                    {
+                        warmup = new EditorMapWarmup(path, room);
+                        break;
+                    }
+            }
+            catch (Exception e) { Debug.LogWarning("跳过地图预读：" + e.Message); }
+#endif
+        }
+
+        internal void Poll()
+        {
+#if UNITY_EDITOR
+            if (common != null && !common.Done) common.Tick(committed);
+            else warmup?.Tick(committed);
+#endif
+            request?.Poll();
+#if UNITY_EDITOR
+            if (request?.Done == true) common = warmup = null;
+#endif
+        }
 
         IEnumerator<float> Load(ResourceSceneLoad load)
         {
             if (!ready)
             {
                 load.Stage = "模拟清单";
-                if (!Application.isEditor) throw new NotSupportedException("当前仅支持编辑器模拟");
-                var result = EditorSimulateBuildInvoker.Build(PackageName, (int)EBundleType.VirtualAssetBundle);
+#if UNITY_EDITOR
+                var root = EditorMapWarmup.PackageRoot(PackageName);
                 load.Stage = "初始化资源包";
                 if (!YooAssets.IsInitialized) YooAssets.Initialize();
                 package ??= YooAssets.CreatePackage(PackageName);
                 var options = new EditorSimulateModeOptions
                 {
                     AutoUnloadBundleWhenUnused = true,
-                    EditorFileSystemParameters = FileSystemParameters.CreateDefaultEditorFileSystemParameters(
-                        result.PackageRootDirectory)
+                    EditorFileSystemParameters = FileSystemParameters.CreateDefaultEditorFileSystemParameters(root)
                 };
                 var init = package.InitializePackageAsync(options);
                 while (!init.IsDone) yield return init.Progress * .1f;
@@ -67,6 +105,9 @@ namespace LittleWitch.Game.Manager.Resource
                 while (!manifest.IsDone) yield return .15f + manifest.Progress * .1f;
                 Check(manifest);
                 ready = true;
+#else
+                throw new NotSupportedException("当前仅支持编辑器模拟");
+#endif
             }
 
             foreach (float progress in load.EnterWorld(this)) yield return progress;
@@ -78,6 +119,10 @@ namespace LittleWitch.Game.Manager.Resource
         {
             load.Target = path;
             load.Stage = "检查场景路径";
+#if UNITY_EDITOR
+            if (common?.Path == path) common = null;
+            if (warmup?.Path == path) warmup = null;
+#endif
             var handle = Acquire(path);
             load.Stage = "加载场景";
             while (!handle.IsDone) yield return Mathf.Lerp(from, to, handle.Progress);
@@ -139,6 +184,9 @@ namespace LittleWitch.Game.Manager.Resource
 
         internal bool Unload(Scene main)
         {
+#if UNITY_EDITOR
+            common = warmup = null;
+#endif
             if (request == null) return true;
             if (!request.Done) return false;
             if (!leaving)
@@ -154,7 +202,13 @@ namespace LittleWitch.Game.Manager.Resource
             if (!ReleaseArea(request.WorldPath)) return false;
             leaving = false;
             request = null;
-            if (!ready) ResetPackage();
+            if (!ready)
+            {
+#if UNITY_EDITOR
+                EditorMapWarmup.Invalidate();
+#endif
+                ResetPackage();
+            }
             return true;
         }
 
@@ -229,6 +283,9 @@ namespace LittleWitch.Game.Manager.Resource
 
         public void Dispose()
         {
+#if UNITY_EDITOR
+            common = warmup = null;
+#endif
             request?.Dispose();
             request = null;
             scenes.Clear();

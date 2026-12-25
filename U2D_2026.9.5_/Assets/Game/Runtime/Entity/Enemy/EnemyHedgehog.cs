@@ -1,3 +1,4 @@
+using LittleWitch.Game.Core;
 using UnityEngine;
 using Pose = LittleWitch.Game.Entity.Enemy.EnemyHedgehogCycle.Pose;
 using static LittleWitch.Game.World.Room.RoomTracker;
@@ -34,7 +35,7 @@ namespace LittleWitch.Game.Entity.Enemy
             if (!cycle.Guarding) return false;
             blockedSwing = swing;
             Spark(point, false);
-            clang.Play();
+            if (clang) CoreEntry.Audio?.PlayEffect(clang.clip, clang.volume);
             return true;
         }
 
@@ -47,7 +48,6 @@ namespace LittleWitch.Game.Entity.Enemy
             offset = recoil = recoilTime = flash = sparkTime = flight = 0;
             blockedSwing = 0;
             spark.enabled = false;
-            clang.Stop();
             foreach (var quill in quills) quill.enabled = false;
             animator.speed = 0;
             Sample();

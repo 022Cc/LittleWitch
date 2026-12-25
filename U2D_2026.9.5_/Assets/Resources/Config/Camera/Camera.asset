@@ -21,3 +21,5 @@ MonoBehaviour:
     LookTime: 0.5
     GroundHeight: 1.6
     RiseDead: 1.6
+    DescentLead: 1.85
+    DescentHold: 1.25

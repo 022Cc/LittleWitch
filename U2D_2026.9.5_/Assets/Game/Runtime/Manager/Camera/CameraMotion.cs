@@ -11,7 +11,9 @@ namespace LittleWitch.Game.Manager.Camera
         Vector2 position, lookAhead, lookVelocity;
         float targetLookAheadX;
         float lastY, smoothVelocityY;
-        bool lookAheadStopped, isLookAheadY;
+        float groundY, descentTarget, descentOffset, holdRemaining;
+        bool wasAirborne;
+        bool lookAheadStopped, isLookAheadY, downConsumed;
 
         public CameraMotion(in ConfigCamera.Values tuning) => this.tuning = tuning;
 
@@ -36,7 +38,7 @@ namespace LittleWitch.Game.Manager.Camera
             }
         }
 
-        public Vector2 Follow(Vector2 feet, Vector2Int input, bool canLook, float dt, bool snap)
+        public Vector2 Follow(Vector2 feet, Vector2Int input, bool grounded, float dt, bool snap, bool dropping = false)
         {
             if (!snap && dt <= 0) return position;
             focusArea.Update(feet,tuning,snap);
@@ -45,14 +47,58 @@ namespace LittleWitch.Game.Manager.Camera
             {
                 lookAhead = lookVelocity = Vector2.zero;
                 targetLookAheadX = smoothVelocityY = 0;
-                lookAheadStopped = isLookAheadY = false;
+                lookAheadStopped = isLookAheadY = downConsumed = false;
+                groundY = feet.y;
+                wasAirborne = false;
+                descentTarget = descentOffset = holdRemaining = 0;
                 position = new Vector2(focusArea.CenterX,focusY);
                 return position;
             }
             UpdateHorizontal(input.x,dt);
             position.x = focusArea.CenterX+lookAhead.x;
-            position.y = FollowVertical(focusY,canLook ? input.y : 0,dt);
+            // 成功下穿后，同一次按住「下」不能在落地时再次触发观察。
+            downConsumed = input.y < 0 && (dropping || downConsumed);
+            int look = grounded && !downConsumed && !dropping ? input.y : 0;
+            float drop = feet.y-groundY;
+            bool descending = dropping || (!grounded && drop >= 0);
+            UpdateDescent(feet.y,drop,grounded && !dropping,input.y,dt);
+            // 下探和手动观察共用视野，落地时不再叠加第二次向下偏移。
+            if (look > 0) descentTarget = descentOffset = holdRemaining = 0;
+            if (descentOffset > 0 && look < 0) look = 0;
+            focusY += descentOffset;
+            position.y = FollowVertical(focusY,look,dt,descending,drop);
             return position;
+        }
+
+        void UpdateDescent(float feetY,float drop,bool grounded,int inputY,float dt)
+        {
+            // 起跳和落回原平台不触发。落地首帧先结算最后一段落差，再更新基准。
+            if ((!grounded || wasAirborne) && drop > .12f)
+            {
+                float weight = Mathf.SmoothStep(0,1,Mathf.InverseLerp(.12f,1f,drop));
+                // 上一层可能还在死区内，扣掉画面中已经可见的下方空间。
+                float available = Mathf.Max(0,tuning.DescentLead-(focusArea.Bottom-feetY));
+                descentTarget = Mathf.Max(descentTarget,available*weight);
+                holdRemaining = tuning.DescentHold;
+            }
+            else if (drop < -.2f) descentTarget = 0;
+            else if (inputY < 0 && descentOffset > 0)
+            {
+                // 回位途中再次按下，也直接从当前前瞻量衔接。
+                descentTarget = Mathf.Max(descentTarget,Mathf.Max(descentOffset,tuning.LookDistance));
+                holdRemaining = tuning.DescentHold;
+            }
+            else if (descentTarget > 0)
+            {
+                holdRemaining -= dt;
+                if (holdRemaining <= 0) descentTarget = 0;
+            }
+            if (grounded) groundY = feetY;
+            wasAirborne = !grounded;
+
+            // 只调整跟随目标，最终纵向位置仍走一次 SmoothDamp。回位比下探慢。
+            float speed = descentTarget > descentOffset ? 4f : 1.6f;
+            descentOffset = Mathf.MoveTowards(descentOffset,descentTarget,speed*dt);
         }
 
         void UpdateHorizontal(int move,float dt)
@@ -78,13 +124,16 @@ namespace LittleWitch.Game.Manager.Camera
                 tuning.TurnTime,Mathf.Infinity,dt);
         }
 
-        float FollowVertical(float focusY,int lookDirection,float dt)
+        float FollowVertical(float focusY,int lookDirection,float dt,bool descending,float drop)
         {
             if (lookDirection != 0 && tuning.LookDistance > 0)
             {
                 if (!isLookAheadY)
                 {
                     lastY = position.y;
+                    // 落地尚未跟稳时再次按下，从当前画面开始观察。
+                    lookAhead.y = focusY-position.y;
+                    lookVelocity.y = smoothVelocityY = 0;
                     isLookAheadY = true;
                 }
                 float targetLookAheadY = lookDirection*tuning.LookDistance;
@@ -95,12 +144,19 @@ namespace LittleWitch.Game.Manager.Camera
 
             if (isLookAheadY)
             {
-                // 和参考包一样，仅松开首帧以观察前的镜头高度为目标。
-                focusY = lastY;
+                if (!descending) focusY = lastY;
                 lookAhead.y = 0;
                 isLookAheadY = false;
             }
-            return Mathf.SmoothDamp(position.y,focusY,ref smoothVelocityY,tuning.FollowTime,Mathf.Infinity,dt);
+            // 已经向下看到的部分由下落吸收，脚底追上之前不往上拉回。
+            if (descending && focusY <= position.y)
+            {
+                smoothVelocityY = 0;
+                return position.y;
+            }
+            // 一层台阶内限制跟随和前瞻的合计速度。长落时放开限制，避免角色跑出画面。
+            float maxSpeed = descentOffset > 0 ? 4f + 20f*Mathf.Max(0,drop-1.2f) : Mathf.Infinity;
+            return Mathf.SmoothDamp(position.y,focusY,ref smoothVelocityY,tuning.FollowTime,maxSpeed,dt);
         }
     }
 }

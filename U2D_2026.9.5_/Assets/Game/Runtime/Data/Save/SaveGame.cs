@@ -60,17 +60,20 @@ namespace LittleWitch.Game.Data.Save
             return true;
         }
 
-        static bool Save(CoreSession session, bool playableFrame, out string error)
+        internal static bool CanSave(CoreSession session) => !IsDebug && slot?.Owns(session) == true;
+
+        static bool Save(CoreSession session, bool playableFrame, out string error, bool manualRest = false)
         {
             error = null;
             if (session.Vitals.DebugHealth || session.Vitals.DebugMana) MarkDebug();
-            return IsDebug || slot == null || slot.Save(session, playableFrame, out error);
+            return !CanSave(session) || slot.Save(session, playableFrame, out error, manualRest);
         }
 
         internal static bool TrySave(CoreSession session, out string error) => Save(session, false, out error);
 
         // 仅正式地图在可操作帧调用。直接 Play 没有 Prepare，故不会创建文件。
-        internal static bool AutoSave(CoreSession session, out string error) => Save(session, true, out error);
+        internal static bool AutoSave(CoreSession session, out string error, bool manualRest = false) =>
+            Save(session, true, out error, manualRest);
 
         internal static void MarkDebug() => IsDebug = true;
 

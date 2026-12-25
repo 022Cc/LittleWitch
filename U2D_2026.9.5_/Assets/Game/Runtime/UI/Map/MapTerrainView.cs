@@ -146,7 +146,7 @@ namespace LittleWitch.Game.UI.Map
             }
             DrawLift(state.Terrain.Lift,LiftX,UpperY,LowerY);
             DrawLift(state.Terrain.PathCar,86.8f,18.10f,24.10f);
-            DrawLift(state.Terrain.QueenCar,108.13168f,9.34f,16f);
+            DrawLift(state.Terrain.QueenCar,108.13168f,state.Terrain.QueenTop,16f);
             DrawLift(state.Terrain.TownCar,TownCarX,TownTop,TownBottom);
             DrawSave(new Vector2(28.6f,10.4f));
             DrawSave(Rest);

@@ -9,16 +9,19 @@ namespace LittleWitch.Game.Entity.Player
         readonly ModelPlayer model;
         public int MaxHealth => model.MaxHealth;
         public float MaxMana => model.MaxMana;
+        // 存档仍保留上限，只有旧施法练习场启用魔力。
+        public bool UsesMana { get; }
         public int Health { get; private set; }
         public float Mana { get; private set; }
         internal bool DebugHealth { get; set; }
         internal bool DebugMana { get; set; }
 
-        public PlayerVitals() : this(new ModelPlayer(ConfigPlayer.Values.Defaults)) { }
+        public PlayerVitals(bool practice = false) : this(new ModelPlayer(ConfigPlayer.Values.Defaults), practice) { }
 
-        public PlayerVitals(ModelPlayer model)
+        public PlayerVitals(ModelPlayer model, bool practice = false)
         {
             this.model = model;
+            UsesMana = practice;
             Restore();
         }
 
@@ -43,6 +46,7 @@ namespace LittleWitch.Game.Entity.Player
 
         public bool TryCast()
         {
+            if (!UsesMana) return false;
             if (DebugMana)
             {
                 Mana = MaxMana;
@@ -55,7 +59,7 @@ namespace LittleWitch.Game.Entity.Player
 
         public void RecoverMana(float amount)
         {
-            if (amount > 0f) Mana = Math.Min(MaxMana, Mana + amount);
+            if (UsesMana && amount > 0f) Mana = Math.Min(MaxMana, Mana + amount);
         }
     }
 }

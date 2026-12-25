@@ -35,7 +35,7 @@ Material:
     m_Floats:
     - _Bark: 0
     - _FadeBottom: 0.43
-    - _FadeRight: 0
+    - _FadeRight: 0.19
     - _ScrollX: 1.14
     - _ScrollY: 1.04
     - _Softness: 0.51

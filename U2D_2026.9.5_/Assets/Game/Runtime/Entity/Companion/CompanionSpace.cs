@@ -1,4 +1,5 @@
 using LittleWitch.Game.Entity.Player;
+using LittleWitch.Game.Entity.Enemy;
 using UnityEngine;
 
 namespace LittleWitch.Game.Entity.Companion
@@ -17,7 +18,7 @@ namespace LittleWitch.Game.Entity.Companion
             int n = Physics2D.CircleCast(start, radius, dir, solids, hits, length);
             float result = length;
             for (int i = 0; i < n; i++)
-                if (hits[i].rigidbody != owner) result = Mathf.Min(result, hits[i].distance);
+                if (hits[i].rigidbody != owner && !ShellTop(hits[i])) result = Mathf.Min(result, hits[i].distance);
             return result;
         }
 
@@ -31,7 +32,7 @@ namespace LittleWitch.Game.Entity.Companion
             float distance = reach;
             for (int i = 0; i < n; i++)
             {
-                if (hits[i].rigidbody == owner || hits[i].distance > distance) continue;
+                if (hits[i].rigidbody == owner || hits[i].distance > distance || ShellTop(hits[i])) continue;
                 float edge = hits[i].distance + size.x * .5f;
                 if (edge > reach) continue;
                 distance = edge;
@@ -39,5 +40,8 @@ namespace LittleWitch.Game.Entity.Companion
             }
             return distance;
         }
+
+        static bool ShellTop(RaycastHit2D hit) =>
+            hit.collider.usedByEffector && hit.collider.GetComponentInParent<EnemySnail>();
     }
 }

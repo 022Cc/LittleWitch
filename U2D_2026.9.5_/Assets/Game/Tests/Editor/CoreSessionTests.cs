@@ -17,7 +17,7 @@ namespace LittleWitch.Tests
         [Test]
         public void VitalsClampAtZeroAndMaxAndSpendWholeMana()
         {
-            var v = new PlayerVitals();
+            var v = new PlayerVitals(practice: true);
             Assert.AreEqual(5, v.Health);
             for (int i = 0; i < 4; i++) Assert.IsFalse(v.TakeHit());
             Assert.IsTrue(v.TakeHit());
@@ -31,6 +31,27 @@ namespace LittleWitch.Tests
             Assert.AreEqual(.5f, v.Mana);
             v.RecoverMana(10);
             Assert.AreEqual(3, v.Mana);
+            Assert.IsTrue(v.TryCast());
+            v.DebugMana = true;
+            Assert.IsTrue(v.TryCast());
+            Assert.AreEqual(3, v.Mana);
+        }
+
+        [Test]
+        public void WorldRejectsSpendingAndRecoveryEvenWithRoomBelowSavedCap()
+        {
+            var session = new CoreSession();
+            var combat = new PlayerCombat();
+            combat.Bind(session.Vitals);
+            session.Player.RestoreLimits(5, 6.5f);
+            Assert.IsFalse(session.Vitals.UsesMana);
+            Assert.IsFalse(session.Vitals.TryCast());
+            Assert.AreEqual(3f, session.Vitals.Mana);
+            combat.Reward(.5f);
+            combat.Recover();
+            session.Vitals.RecoverMana(1f);
+            Assert.AreEqual(3f, session.Vitals.Mana);
+            Assert.AreEqual(6.5f, session.Vitals.MaxMana);
         }
 
         [Test]
@@ -41,18 +62,18 @@ namespace LittleWitch.Tests
             var combat = new PlayerCombat();
             combat.Bind(session.Vitals);
             session.Vitals.TakeHit();
-            session.Vitals.TryCast();
+            Assert.IsFalse(session.Vitals.TryCast());
             checkpoint.Set("F12", "Rest", ForestUpper.Rest);
             combat.Reset();
             Assert.AreSame(session.Vitals, combat.Vitals);
             Assert.AreEqual(4, combat.Vitals.Health);
-            Assert.AreEqual(2, combat.Vitals.Mana);
+            Assert.AreEqual(3, combat.Vitals.Mana);
             combat.Vitals.TakeHit();
             session.World.Set(Flag.F13Queen);
             Assert.AreEqual(3, session.Vitals.Health);
             checkpoint.Set("F12", "Rest", ForestUpper.Rest, true);
             Assert.AreEqual(5, combat.Vitals.Health);
-            Assert.AreEqual(2, combat.Vitals.Mana);
+            Assert.AreEqual(3, combat.Vitals.Mana);
         }
 
         [Test]
@@ -65,9 +86,11 @@ namespace LittleWitch.Tests
             s.Vitals.TakeHit();
             s.Checkpoint.Set("R20", "Skill", RockRoute.Skill);
             var practice = new PlayerCombat();
-            practice.Bind(new PlayerVitals());
-            practice.Vitals.TryCast();
+            practice.Bind(new PlayerVitals(practice: true));
+            Assert.IsTrue(practice.Vitals.TryCast());
+            Assert.AreEqual(2f, practice.Vitals.Mana);
             practice.Vitals.Restore();
+            Assert.AreEqual(3f, practice.Vitals.Mana);
             Assert.AreEqual(4, s.Vitals.Health);
             var next = new PlayerCombat();
             next.Bind(s.Vitals);
@@ -122,7 +145,7 @@ namespace LittleWitch.Tests
             Assert.IsFalse(world.Has(Flag.C03WestChain));
             point.Set("R03", "Junction", RockEast.Junction);
             vitals.TakeHit();
-            vitals.TryCast();
+            Assert.IsFalse(vitals.TryCast());
             s.Reset();
             Assert.IsFalse(player.Dash || player.WallJump || player.Slam || player.RangedCompanion);
             Assert.AreEqual(0, world.VisitCount);

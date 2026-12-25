@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using LittleWitch.Game.Data.Model;
+using LittleWitch.Game.Entity.Interaction;
 using LittleWitch.Game.Entity.Player;
 using LittleWitch.Game.World;
 using LittleWitch.Game.World.Region.City;
@@ -29,7 +30,7 @@ namespace LittleWitch.Game.World.Checkpoint
             {
                 case "F01.Spawn": position = WorldController.Starts[0]; return true;
                 case "F02.Rest": position = LegacyRest; return true;
-                case "F06.Dash": position = new Vector2(8.35f, 18.7f); return true;
+                case "F06.Dash": position = new Vector2(9.65f, 18.7f); return true;
                 case "F12.Rest": position = ForestUpper.Rest; return true;
                 case "F14.Companion": position = CityController.CityStarts[0]; return true;
                 case "C03.Rest": position = CityController.TownSave; return true;
@@ -78,31 +79,81 @@ namespace LittleWitch.Game.World.Checkpoint
             if (sites.TryGetValue(point.Id, out var entry) && entry.site && entry.site.isActiveAndEnabled)
             {
                 Set(entry.room, entry.site.PointId(entry.room), rooms.ToMap(entry.site.respawnPoint.position));
-                entry.site.Arrive();
             }
             else if (point.Id.Contains("." + CheckpointSite.Prefix))
                 throw new System.InvalidOperationException($"找不到存档中的巫阵：{point.Id}");
         }
 
-        internal bool EnterSite(RoomTracker rooms, Vector2 feet)
+        internal enum Interaction { None, Prompt, Rested }
+
+        // 调试 HUD 继续报告在范围内；场景提示只接受玩家当前可以使用的点。
+        internal bool Collect(InteractionController choices, RoomTracker rooms, int room, Vector2 p, bool canRest)
         {
-            foreach (var (room, site) in sites.Values)
+            if (room <= 0) return false;
+            bool nearby = false;
+            foreach (var (name, site) in sites.Values)
             {
-                if (!site || !site.Entered(feet)) continue;
-                Set(room, site.PointId(room), rooms.ToMap(site.respawnPoint.position), true);
-                if (room == "F02") rooms.World.Set(ModelWorld.Flag.F02Saved);
-                return true;
+                if (name != rooms.Id(room) || !site || !site.Contains(rooms.PlayerFeet)) continue;
+                nearby = true;
+                if (canRest)
+                    choices.Offer(new InteractionOption(site, room, site.restPoint.position, site.PromptAnchor, "休息"));
             }
-            return false;
+            if (!Legacy(rooms, room, p, out var rest)) return nearby;
+            var point = rooms.Point(rest.x, rest.y);
+            choices.Offer(new InteractionOption(this, room, point, point + Vector2.up * (1.5f * RoomTracker.H), "休息"), canRest);
+            return true;
         }
 
-        // 未拆区的历史试玩场景没有巫阵实例。
-        internal bool EnterLegacyRest(RoomTracker rooms, float x)
+        static bool Legacy(RoomTracker rooms, int room, Vector2 p, out Vector2 rest)
         {
-            if (rooms.Room != 2 || rooms.World.Has(ModelWorld.Flag.F02Saved) || x < 27.65f || x > 29.6f) return false;
-            rooms.World.Set(ModelWorld.Flag.F02Saved);
-            Set("F02", "Rest", LegacyRest, true);
+            // 沿用各区原有范围。正式地图的 F02 只认巫阵碰撞盒。
+            switch (room)
+            {
+                case 2 when rooms.Layout == null && p.x >= 27.65f && p.x <= 29.6f:
+                    rest = LegacyRest;
+                    break;
+                case 12 when Mathf.Abs(p.x - ForestUpper.Rest.x) < .76f && Mathf.Abs(p.y - ForestUpper.Rest.y) < .95f:
+                    rest = ForestUpper.Rest;
+                    break;
+                case 19 when rooms.World.Has(ModelWorld.Flag.F13Queen) &&
+                    Mathf.Abs(p.x - CityController.TownSave.x) < .8f && Mathf.Abs(p.y - CityController.TownSave.y) < .85f:
+                    rest = CityController.TownSave;
+                    break;
+                case RockRoute.First when rooms.World.Has(ModelWorld.Flag.F13Queen) &&
+                    Mathf.Abs(p.x - RockRoute.Save.x) < .82f && p.y > 11.25f:
+                    rest = RockRoute.Save;
+                    break;
+                case DesertRoute.First when (p - DesertRoute.Save).sqrMagnitude < .64f:
+                    rest = DesertRoute.Save;
+                    break;
+                default: rest = default; return false;
+            }
             return true;
+        }
+
+        // 入座后只能向开始时选中的实例提交。已销毁的 Unity 对象不能回退到旧点。
+        internal Interaction Interact(RoomTracker rooms, int room, Vector2 p, bool commit, CheckpointSite site = null)
+        {
+            if (!ReferenceEquals(site, null))
+            {
+                if (!site || room <= 0 || !site.Contains(rooms.PlayerFeet)) return Interaction.None;
+                string name = rooms.Id(room);
+                string id = site.PointId(name);
+                if (!sites.TryGetValue(name + "." + id, out var registered) ||
+                    !ReferenceEquals(registered.site, site)) return Interaction.None;
+                if (!commit) return Interaction.Prompt;
+                site.Light();
+                Set(name, id, rooms.ToMap(site.respawnPoint.position), true);
+                if (name == "F02") rooms.World.Set(ModelWorld.Flag.F02Saved);
+                return Interaction.Rested;
+            }
+            if (!Legacy(rooms, room, p, out var rest)) return Interaction.None;
+            if (!commit) return Interaction.Prompt;
+            Set(rooms.Id(room), "Rest", rest, true);
+            if (room == 2) rooms.World.Set(ModelWorld.Flag.F02Saved);
+            if (room == 12) rooms.World.Set(ModelWorld.Flag.F12Rested);
+            if (room == 19) rooms.World.Set(ModelWorld.Flag.C03Saved);
+            return Interaction.Rested;
         }
 
         public void Set(string room, string id, Vector2 position, bool heal = false)

@@ -41,6 +41,7 @@ Material:
     - _Softness: 0
     m_Colors:
     - _BarkTint: {r: 1, g: 1, b: 1, a: 1}
+    - _RoomFade: {r: 0.89, g: 0, b: 0, a: 0}
     - _Layout: {r: -0.16999817, g: 0, b: 6.72, a: 5.24}
     - _Region: {r: 1530, g: 8, b: 922, a: 391}
     - _Room: {r: 30, g: 25.1, b: 10, a: 0}

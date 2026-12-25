@@ -59,6 +59,7 @@ namespace LittleWitch.Game.World.Checkpoint
         {
             if (streaming == null || streaming.Ready(room)) return false;
             if (arriving != null) return true;
+            player.CancelRest();
             arriving = action;
             streaming.Destination = room;
             body.simulated = false;

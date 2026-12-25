@@ -1,0 +1,7291 @@
+fileFormatVersion: 2
+guid: 6692dfffb031581fa036ab06cbdc4208
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Firefly0483
+  - first:
+      213: 21300002
+    second: Firefly0150
+  - first:
+      213: 21300004
+    second: Firefly0459
+  - first:
+      213: 21300006
+    second: Firefly0506
+  - first:
+      213: 21300008
+    second: Firefly0461
+  - first:
+      213: 21300010
+    second: Firefly0148
+  - first:
+      213: 21300012
+    second: Firefly0144
+  - first:
+      213: 21300014
+    second: Firefly0146
+  - first:
+      213: 21300016
+    second: Firefly0453
+  - first:
+      213: 21300018
+    second: Firefly0507
+  - first:
+      213: 21300020
+    second: Firefly0463
+  - first:
+      213: 21300022
+    second: Firefly0484
+  - first:
+      213: 21300024
+    second: Firefly0142
+  - first:
+      213: 21300026
+    second: Firefly0452
+  - first:
+      213: 21300028
+    second: Firefly0401
+  - first:
+      213: 21300030
+    second: Firefly0402
+  - first:
+      213: 21300032
+    second: Firefly0403
+  - first:
+      213: 21300034
+    second: Firefly0404
+  - first:
+      213: 21300036
+    second: Firefly0405
+  - first:
+      213: 21300038
+    second: Firefly0406
+  - first:
+      213: 21300040
+    second: Firefly0407
+  - first:
+      213: 21300042
+    second: Firefly0408
+  - first:
+      213: 21300044
+    second: Firefly0409
+  - first:
+      213: 21300046
+    second: Firefly0410
+  - first:
+      213: 21300048
+    second: Firefly0411
+  - first:
+      213: 21300050
+    second: Firefly0412
+  - first:
+      213: 21300052
+    second: Firefly0413
+  - first:
+      213: 21300054
+    second: Firefly0414
+  - first:
+      213: 21300056
+    second: Firefly0140
+  - first:
+      213: 21300058
+    second: Firefly0511
+  - first:
+      213: 21300060
+    second: Firefly0138
+  - first:
+      213: 21300062
+    second: Firefly0126
+  - first:
+      213: 21300064
+    second: Firefly0253
+  - first:
+      213: 21300066
+    second: Firefly0255
+  - first:
+      213: 21300068
+    second: Firefly0257
+  - first:
+      213: 21300070
+    second: Firefly0259
+  - first:
+      213: 21300072
+    second: Firefly0466
+  - first:
+      213: 21300074
+    second: Firefly0112
+  - first:
+      213: 21300076
+    second: Firefly0128
+  - first:
+      213: 21300078
+    second: Firefly0134
+  - first:
+      213: 21300080
+    second: Firefly0136
+  - first:
+      213: 21300082
+    second: Firefly0251
+  - first:
+      213: 21300084
+    second: Firefly0261
+  - first:
+      213: 21300086
+    second: Firefly0114
+  - first:
+      213: 21300088
+    second: Firefly0130
+  - first:
+      213: 21300090
+    second: Firefly0132
+  - first:
+      213: 21300092
+    second: Firefly0249
+  - first:
+      213: 21300094
+    second: Firefly0263
+  - first:
+      213: 21300096
+    second: Firefly0512
+  - first:
+      213: 21300098
+    second: Firefly0451
+  - first:
+      213: 21300100
+    second: Firefly0116
+  - first:
+      213: 21300102
+    second: Firefly0265
+  - first:
+      213: 21300104
+    second: Firefly0467
+  - first:
+      213: 21300106
+    second: Firefly0247
+  - first:
+      213: 21300108
+    second: Firefly0450
+  - first:
+      213: 21300110
+    second: Firefly0118
+  - first:
+      213: 21300112
+    second: Firefly0267
+  - first:
+      213: 21300114
+    second: Firefly0449
+  - first:
+      213: 21300116
+    second: Firefly0018
+  - first:
+      213: 21300118
+    second: Firefly0020
+  - first:
+      213: 21300120
+    second: Firefly0022
+  - first:
+      213: 21300122
+    second: Firefly0124
+  - first:
+      213: 21300124
+    second: Firefly0269
+  - first:
+      213: 21300126
+    second: Firefly0012
+  - first:
+      213: 21300128
+    second: Firefly0014
+  - first:
+      213: 21300130
+    second: Firefly0016
+  - first:
+      213: 21300132
+    second: Firefly0024
+  - first:
+      213: 21300134
+    second: Firefly0026
+  - first:
+      213: 21300136
+    second: Firefly0084
+  - first:
+      213: 21300138
+    second: Firefly0086
+  - first:
+      213: 21300140
+    second: Firefly0088
+  - first:
+      213: 21300142
+    second: Firefly0090
+  - first:
+      213: 21300144
+    second: Firefly0092
+  - first:
+      213: 21300146
+    second: Firefly0094
+  - first:
+      213: 21300148
+    second: Firefly0096
+  - first:
+      213: 21300150
+    second: Firefly0098
+  - first:
+      213: 21300152
+    second: Firefly0100
+  - first:
+      213: 21300154
+    second: Firefly0120
+  - first:
+      213: 21300156
+    second: Firefly0122
+  - first:
+      213: 21300158
+    second: Firefly0245
+  - first:
+      213: 21300160
+    second: Firefly0271
+  - first:
+      213: 21300162
+    second: Firefly0329
+  - first:
+      213: 21300164
+    second: Firefly0332
+  - first:
+      213: 21300166
+    second: Firefly0006
+  - first:
+      213: 21300168
+    second: Firefly0010
+  - first:
+      213: 21300170
+    second: Firefly0028
+  - first:
+      213: 21300172
+    second: Firefly0030
+  - first:
+      213: 21300174
+    second: Firefly0032
+  - first:
+      213: 21300176
+    second: Firefly0080
+  - first:
+      213: 21300178
+    second: Firefly0082
+  - first:
+      213: 21300180
+    second: Firefly0102
+  - first:
+      213: 21300182
+    second: Firefly0104
+  - first:
+      213: 21300184
+    second: Firefly0448
+  - first:
+      213: 21300186
+    second: Firefly0495
+  - first:
+      213: 21300188
+    second: Firefly0331
+  - first:
+      213: 21300190
+    second: Firefly0501
+  - first:
+      213: 21300192
+    second: Firefly0002
+  - first:
+      213: 21300194
+    second: Firefly0008
+  - first:
+      213: 21300196
+    second: Firefly0034
+  - first:
+      213: 21300198
+    second: Firefly0036
+  - first:
+      213: 21300200
+    second: Firefly0078
+  - first:
+      213: 21300202
+    second: Firefly0106
+  - first:
+      213: 21300204
+    second: Firefly0108
+  - first:
+      213: 21300206
+    second: Firefly0110
+  - first:
+      213: 21300208
+    second: Firefly0273
+  - first:
+      213: 21300210
+    second: Firefly0275
+  - first:
+      213: 21300212
+    second: Firefly0330
+  - first:
+      213: 21300214
+    second: Firefly0496
+  - first:
+      213: 21300216
+    second: Firefly0004
+  - first:
+      213: 21300218
+    second: Firefly0038
+  - first:
+      213: 21300220
+    second: Firefly0074
+  - first:
+      213: 21300222
+    second: Firefly0076
+  - first:
+      213: 21300224
+    second: Firefly0243
+  - first:
+      213: 21300226
+    second: Firefly0277
+  - first:
+      213: 21300228
+    second: Firefly0279
+  - first:
+      213: 21300230
+    second: Firefly0311
+  - first:
+      213: 21300232
+    second: Firefly0040
+  - first:
+      213: 21300234
+    second: Firefly0042
+  - first:
+      213: 21300236
+    second: Firefly0070
+  - first:
+      213: 21300238
+    second: Firefly0072
+  - first:
+      213: 21300240
+    second: Firefly0281
+  - first:
+      213: 21300242
+    second: Firefly0307
+  - first:
+      213: 21300244
+    second: Firefly0309
+  - first:
+      213: 21300246
+    second: Firefly0447
+  - first:
+      213: 21300248
+    second: Firefly0502
+  - first:
+      213: 21300250
+    second: Firefly0494
+  - first:
+      213: 21300252
+    second: Firefly0044
+  - first:
+      213: 21300254
+    second: Firefly0046
+  - first:
+      213: 21300256
+    second: Firefly0066
+  - first:
+      213: 21300258
+    second: Firefly0068
+  - first:
+      213: 21300260
+    second: Firefly0283
+  - first:
+      213: 21300262
+    second: Firefly0285
+  - first:
+      213: 21300264
+    second: Firefly0287
+  - first:
+      213: 21300266
+    second: Firefly0289
+  - first:
+      213: 21300268
+    second: Firefly0303
+  - first:
+      213: 21300270
+    second: Firefly0305
+  - first:
+      213: 21300272
+    second: Firefly0048
+  - first:
+      213: 21300274
+    second: Firefly0050
+  - first:
+      213: 21300276
+    second: Firefly0052
+  - first:
+      213: 21300278
+    second: Firefly0054
+  - first:
+      213: 21300280
+    second: Firefly0056
+  - first:
+      213: 21300282
+    second: Firefly0058
+  - first:
+      213: 21300284
+    second: Firefly0060
+  - first:
+      213: 21300286
+    second: Firefly0062
+  - first:
+      213: 21300288
+    second: Firefly0064
+  - first:
+      213: 21300290
+    second: Firefly0291
+  - first:
+      213: 21300292
+    second: Firefly0295
+  - first:
+      213: 21300294
+    second: Firefly0297
+  - first:
+      213: 21300296
+    second: Firefly0299
+  - first:
+      213: 21300298
+    second: Firefly0301
+  - first:
+      213: 21300300
+    second: Firefly0485
+  - first:
+      213: 21300302
+    second: Firefly0493
+  - first:
+      213: 21300304
+    second: Firefly0499
+  - first:
+      213: 21300306
+    second: Firefly0500
+  - first:
+      213: 21300308
+    second: Firefly0241
+  - first:
+      213: 21300310
+    second: Firefly0293
+  - first:
+      213: 21300312
+    second: Firefly0498
+  - first:
+      213: 21300314
+    second: Firefly0347
+  - first:
+      213: 21300316
+    second: Firefly0348
+  - first:
+      213: 21300318
+    second: Firefly0503
+  - first:
+      213: 21300320
+    second: Firefly0446
+  - first:
+      213: 21300322
+    second: Firefly0486
+  - first:
+      213: 21300324
+    second: Firefly0491
+  - first:
+      213: 21300326
+    second: Firefly0349
+  - first:
+      213: 21300328
+    second: Firefly0352
+  - first:
+      213: 21300330
+    second: Firefly0497
+  - first:
+      213: 21300332
+    second: Firefly0487
+  - first:
+      213: 21300334
+    second: Firefly0239
+  - first:
+      213: 21300336
+    second: Firefly0350
+  - first:
+      213: 21300338
+    second: Firefly0351
+  - first:
+      213: 21300340
+    second: Firefly0504
+  - first:
+      213: 21300342
+    second: Firefly0488
+  - first:
+      213: 21300344
+    second: Firefly0237
+  - first:
+      213: 21300346
+    second: Firefly0490
+  - first:
+      213: 21300348
+    second: Firefly0445
+  - first:
+      213: 21300350
+    second: Firefly0489
+  - first:
+      213: 21300352
+    second: Firefly0235
+  - first:
+      213: 21300354
+    second: Firefly0339
+  - first:
+      213: 21300356
+    second: Firefly0340
+  - first:
+      213: 21300358
+    second: Firefly0338
+  - first:
+      213: 21300360
+    second: Firefly0341
+  - first:
+      213: 21300362
+    second: Firefly0337
+  - first:
+      213: 21300364
+    second: Firefly0342
+  - first:
+      213: 21300366
+    second: Firefly0335
+  - first:
+      213: 21300368
+    second: Firefly0336
+  - first:
+      213: 21300370
+    second: Firefly0343
+  - first:
+      213: 21300372
+    second: Firefly0334
+  - first:
+      213: 21300374
+    second: Firefly0233
+  - first:
+      213: 21300376
+    second: Firefly0333
+  - first:
+      213: 21300378
+    second: Firefly0345
+  - first:
+      213: 21300380
+    second: Firefly0346
+  - first:
+      213: 21300382
+    second: Firefly0442
+  - first:
+      213: 21300384
+    second: Firefly0468
+  - first:
+      213: 21300386
+    second: Firefly0353
+  - first:
+      213: 21300388
+    second: Firefly0344
+  - first:
+      213: 21300390
+    second: Firefly0354
+  - first:
+      213: 21300392
+    second: Firefly0443
+  - first:
+      213: 21300394
+    second: Firefly0444
+  - first:
+      213: 21300396
+    second: Firefly0231
+  - first:
+      213: 21300398
+    second: Firefly0355
+  - first:
+      213: 21300400
+    second: Firefly0469
+  - first:
+      213: 21300402
+    second: Firefly0470
+  - first:
+      213: 21300404
+    second: Firefly0229
+  - first:
+      213: 21300406
+    second: Firefly0515
+  - first:
+      213: 21300408
+    second: Firefly0471
+  - first:
+      213: 21300410
+    second: Firefly0513
+  - first:
+      213: 21300412
+    second: Firefly0514
+  - first:
+      213: 21300414
+    second: Firefly0227
+  - first:
+      213: 21300416
+    second: Firefly0492
+  - first:
+      213: 21300418
+    second: Firefly0516
+  - first:
+      213: 21300420
+    second: Firefly0225
+  - first:
+      213: 21300422
+    second: Firefly0215
+  - first:
+      213: 21300424
+    second: Firefly0517
+  - first:
+      213: 21300426
+    second: Firefly0217
+  - first:
+      213: 21300428
+    second: Firefly0472
+  - first:
+      213: 21300430
+    second: Firefly0518
+  - first:
+      213: 21300432
+    second: Firefly0219
+  - first:
+      213: 21300434
+    second: Firefly0223
+  - first:
+      213: 21300436
+    second: Firefly0519
+  - first:
+      213: 21300438
+    second: Firefly0221
+  - first:
+      213: 21300440
+    second: Firefly0474
+  - first:
+      213: 21300442
+    second: Firefly0520
+  - first:
+      213: 21300444
+    second: Firefly0475
+  - first:
+      213: 21300446
+    second: Firefly0473
+  - first:
+      213: 21300448
+    second: Firefly0522
+  - first:
+      213: 21300450
+    second: Firefly0521
+  - first:
+      213: 21300452
+    second: Firefly0209
+  - first:
+      213: 21300454
+    second: Firefly0211
+  - first:
+      213: 21300456
+    second: Firefly0213
+  - first:
+      213: 21300458
+    second: Firefly0523
+  - first:
+      213: 21300460
+    second: Firefly0524
+  - first:
+      213: 21300462
+    second: Firefly0525
+  - first:
+      213: 21300464
+    second: Firefly0476
+  - first:
+      213: 21300466
+    second: Firefly0526
+  - first:
+      213: 21300468
+    second: Firefly0527
+  - first:
+      213: 21300470
+    second: Firefly0480
+  - first:
+      213: 21300472
+    second: Firefly0203
+  - first:
+      213: 21300474
+    second: Firefly0205
+  - first:
+      213: 21300476
+    second: Firefly0207
+  - first:
+      213: 21300478
+    second: Firefly0477
+  - first:
+      213: 21300480
+    second: Firefly0481
+  - first:
+      213: 21300482
+    second: Firefly0528
+  - first:
+      213: 21300484
+    second: Firefly0370
+  - first:
+      213: 21300486
+    second: Firefly0371
+  - first:
+      213: 21300488
+    second: Firefly0372
+  - first:
+      213: 21300490
+    second: Firefly0373
+  - first:
+      213: 21300492
+    second: Firefly0374
+  - first:
+      213: 21300494
+    second: Firefly0375
+  - first:
+      213: 21300496
+    second: Firefly0376
+  - first:
+      213: 21300498
+    second: Firefly0377
+  - first:
+      213: 21300500
+    second: Firefly0378
+  - first:
+      213: 21300502
+    second: Firefly0379
+  - first:
+      213: 21300504
+    second: Firefly0380
+  - first:
+      213: 21300506
+    second: Firefly0381
+  - first:
+      213: 21300508
+    second: Firefly0382
+  - first:
+      213: 21300510
+    second: Firefly0383
+  - first:
+      213: 21300512
+    second: Firefly0384
+  - first:
+      213: 21300514
+    second: Firefly0385
+  - first:
+      213: 21300516
+    second: Firefly0386
+  - first:
+      213: 21300518
+    second: Firefly0387
+  - first:
+      213: 21300520
+    second: Firefly0388
+  - first:
+      213: 21300522
+    second: Firefly0389
+  - first:
+      213: 21300524
+    second: Firefly0390
+  - first:
+      213: 21300526
+    second: Firefly0391
+  - first:
+      213: 21300528
+    second: Firefly0392
+  - first:
+      213: 21300530
+    second: Firefly0393
+  - first:
+      213: 21300532
+    second: Firefly0394
+  - first:
+      213: 21300534
+    second: Firefly0395
+  - first:
+      213: 21300536
+    second: Firefly0396
+  - first:
+      213: 21300538
+    second: Firefly0397
+  - first:
+      213: 21300540
+    second: Firefly0398
+  - first:
+      213: 21300542
+    second: Firefly0399
+  - first:
+      213: 21300544
+    second: Firefly0400
+  - first:
+      213: 21300546
+    second: Firefly0478
+  - first:
+      213: 21300548
+    second: Firefly0479
+  - first:
+      213: 21300550
+    second: Firefly0482
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 292
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: 25
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Firefly0483
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2842
+        width: 490
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bac7b21549815089a8b3059c37ff599d
+      internalID: 21300000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0150
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 2843
+        width: 201
+        height: 225
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5496040ff53651caad38704e78721ec5
+      internalID: 21300002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0459
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 2843
+        width: 397
+        height: 225
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f71b717c73b5610a8c2e919637938de
+      internalID: 21300004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0506
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 2843
+        width: 538
+        height: 225
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c7645656de55b3bad70528a6840d5fb
+      internalID: 21300006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0461
+      rect:
+        serializedVersion: 2
+        x: 1654
+        y: 2846
+        width: 540
+        height: 222
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09663c270af65b65ab602e642182adfb
+      internalID: 21300008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0148
+      rect:
+        serializedVersion: 2
+        x: 2200
+        y: 2847
+        width: 197
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04044b4445135f218e4a65098414b0f9
+      internalID: 21300010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0144
+      rect:
+        serializedVersion: 2
+        x: 2403
+        y: 2849
+        width: 195
+        height: 219
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11daa7bdb6a752cd8f6cc8c21c149064
+      internalID: 21300012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0146
+      rect:
+        serializedVersion: 2
+        x: 2604
+        y: 2849
+        width: 195
+        height: 219
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 401aa099c5f65f3eba8955c26dfea250
+      internalID: 21300014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0453
+      rect:
+        serializedVersion: 2
+        x: 2805
+        y: 2849
+        width: 472
+        height: 219
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45cd6abd753d541bb616bab77f661a16
+      internalID: 21300016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0507
+      rect:
+        serializedVersion: 2
+        x: 3283
+        y: 2850
+        width: 560
+        height: 218
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4210d101ecd45a4cae94eb848e09a054
+      internalID: 21300018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0463
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2621
+        width: 578
+        height: 215
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ebee31aac6f5a479db834be714f6e70
+      internalID: 21300020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0484
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 2621
+        width: 451
+        height: 215
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ce3fc7eaf2c55848760cda6d26935d5
+      internalID: 21300022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0142
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 2623
+        width: 207
+        height: 213
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f10ff4a34b954389c896c73e91ffd71
+      internalID: 21300024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0452
+      rect:
+        serializedVersion: 2
+        x: 1258
+        y: 2624
+        width: 456
+        height: 212
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 763c61f4d05d5a9c8c3bf17eef89f26c
+      internalID: 21300026
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0401
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 2626
+        width: 299
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a46418bfc0d5ae88b4198112b7816ac
+      internalID: 21300028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0402
+      rect:
+        serializedVersion: 2
+        x: 2025
+        y: 2626
+        width: 298
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72725262894a5afba1c3ab70524a10a2
+      internalID: 21300030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0403
+      rect:
+        serializedVersion: 2
+        x: 2329
+        y: 2626
+        width: 299
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31a8ce836ca1521882fea92c3f66bf2b
+      internalID: 21300032
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0404
+      rect:
+        serializedVersion: 2
+        x: 2634
+        y: 2626
+        width: 299
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6d0b9d703445b88976695d597ff94a9
+      internalID: 21300034
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0405
+      rect:
+        serializedVersion: 2
+        x: 2939
+        y: 2626
+        width: 298
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29653019315052a1832d99e3619f6ef9
+      internalID: 21300036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0406
+      rect:
+        serializedVersion: 2
+        x: 3243
+        y: 2626
+        width: 299
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84138bc93b0a5797b4eb21bc034a7d01
+      internalID: 21300038
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0407
+      rect:
+        serializedVersion: 2
+        x: 3548
+        y: 2626
+        width: 299
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9d52f5a76d556109ef37e9768fb2a73
+      internalID: 21300040
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0408
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2405
+        width: 298
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5de4ea0a7675ee6a4678e8c80a61593
+      internalID: 21300042
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0409
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 2405
+        width: 299
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 593521cf4fe059c3afdad04ef7f3c0b6
+      internalID: 21300044
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0410
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 2405
+        width: 298
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be028f1377fd5399b98bc2a2c36589e9
+      internalID: 21300046
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0411
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 2405
+        width: 298
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2b5cbf2d2ee5607930b62d26462247c
+      internalID: 21300048
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0412
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 2405
+        width: 298
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbfcdf67eaab5d9eaa574622807d1cfe
+      internalID: 21300050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0413
+      rect:
+        serializedVersion: 2
+        x: 1525
+        y: 2405
+        width: 298
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 889b952d44ce5d99ae63551eceaf0901
+      internalID: 21300052
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0414
+      rect:
+        serializedVersion: 2
+        x: 1829
+        y: 2405
+        width: 298
+        height: 210
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfceeb6f359d5fe28bfeaf2d4142df1f
+      internalID: 21300054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0140
+      rect:
+        serializedVersion: 2
+        x: 2133
+        y: 2406
+        width: 203
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 048d9c0331e0584cbac5ccfa8706de47
+      internalID: 21300056
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0511
+      rect:
+        serializedVersion: 2
+        x: 2342
+        y: 2407
+        width: 383
+        height: 208
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d37435bd6c7f54a9b0663355e6d2c237
+      internalID: 21300058
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0138
+      rect:
+        serializedVersion: 2
+        x: 2731
+        y: 2408
+        width: 201
+        height: 207
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fea056900345fdaaa3d6ebfefce21d0
+      internalID: 21300060
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0126
+      rect:
+        serializedVersion: 2
+        x: 2938
+        y: 2409
+        width: 202
+        height: 206
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bdbc2e1b2bd5b83b2f62994a977cc3d
+      internalID: 21300062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0253
+      rect:
+        serializedVersion: 2
+        x: 3146
+        y: 2410
+        width: 199
+        height: 205
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff2f464a50bd5c918a0bc76c889f0154
+      internalID: 21300064
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0255
+      rect:
+        serializedVersion: 2
+        x: 3351
+        y: 2410
+        width: 199
+        height: 205
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d724189b04858c898cde24aefd89760
+      internalID: 21300066
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0257
+      rect:
+        serializedVersion: 2
+        x: 3556
+        y: 2410
+        width: 199
+        height: 205
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05298136f0ea505b88722e314ede5691
+      internalID: 21300068
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0259
+      rect:
+        serializedVersion: 2
+        x: 3761
+        y: 2410
+        width: 199
+        height: 205
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3632105348c657bcb7609a2aa226f2d8
+      internalID: 21300070
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0466
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 2195
+        width: 361
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f73b8fa812445695a6fe6eb704c953b3
+      internalID: 21300072
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0112
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 2196
+        width: 175
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bf6c74ff0e5581e8c41b0c07c891bfe
+      internalID: 21300074
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0128
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 2196
+        width: 218
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e503b06dcebd5a2aac459213d7937385
+      internalID: 21300076
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0134
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 2196
+        width: 198
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5432bc9c938c51c5935035f329987864
+      internalID: 21300078
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0136
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 2196
+        width: 197
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76ca05e1467658a7b315b44d6aa93d56
+      internalID: 21300080
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0251
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 2196
+        width: 197
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0f727836d60522d91bfd8e17d2ede01
+      internalID: 21300082
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0261
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 2198
+        width: 195
+        height: 201
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 721e391bcf86574381b9b5c86fa1986f
+      internalID: 21300084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0114
+      rect:
+        serializedVersion: 2
+        x: 1587
+        y: 2200
+        width: 182
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dbbc7a931ec57ceb3465d1af1f009a5
+      internalID: 21300086
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0130
+      rect:
+        serializedVersion: 2
+        x: 1775
+        y: 2200
+        width: 209
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39317bc86eda53dc860ee1232f087516
+      internalID: 21300088
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0132
+      rect:
+        serializedVersion: 2
+        x: 1990
+        y: 2200
+        width: 201
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca611f616f9a5185a4cecb993c69ecb8
+      internalID: 21300090
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0249
+      rect:
+        serializedVersion: 2
+        x: 2197
+        y: 2200
+        width: 193
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d254121de73595cb47ecede56027795
+      internalID: 21300092
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0263
+      rect:
+        serializedVersion: 2
+        x: 2396
+        y: 2200
+        width: 193
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 794130eda0a65e5695f99dabd5f2452e
+      internalID: 21300094
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0512
+      rect:
+        serializedVersion: 2
+        x: 2595
+        y: 2200
+        width: 376
+        height: 199
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 982e85b7bf8f5fa0bf98198b6d1a2e5e
+      internalID: 21300096
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0451
+      rect:
+        serializedVersion: 2
+        x: 2977
+        y: 2201
+        width: 433
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8eeb95e25cf65c0582edfd03f9bbf333
+      internalID: 21300098
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0116
+      rect:
+        serializedVersion: 2
+        x: 3416
+        y: 2202
+        width: 181
+        height: 197
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c058563480557c59c042146fb73151b
+      internalID: 21300100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0265
+      rect:
+        serializedVersion: 2
+        x: 3603
+        y: 2202
+        width: 191
+        height: 197
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a3d7d6993825bcdb8ea8ed6e014a5b3
+      internalID: 21300102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0467
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1993
+        width: 339
+        height: 196
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 723f299143815eec8ef6d21eae178af1
+      internalID: 21300104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0247
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 1996
+        width: 187
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc4b45c89cc45ca0a4d132b9e6326ab9
+      internalID: 21300106
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0450
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 1996
+        width: 495
+        height: 193
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7231f8b796915f68ae9ee9dd22aaa530
+      internalID: 21300108
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0118
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 1998
+        width: 202
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4c1fbde177b562382423ea08fe4be93
+      internalID: 21300110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0267
+      rect:
+        serializedVersion: 2
+        x: 1251
+        y: 1998
+        width: 185
+        height: 191
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e632356315df56eb861e32277e7a3aa8
+      internalID: 21300112
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0449
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 1999
+        width: 475
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d97ec69b1f250af998c390c73e2baee
+      internalID: 21300114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0018
+      rect:
+        serializedVersion: 2
+        x: 1923
+        y: 2000
+        width: 183
+        height: 189
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29504e58820059d5919a408b81e11c32
+      internalID: 21300116
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0020
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 2000
+        width: 183
+        height: 189
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69874f4a310259f58f02014a96ab41f2
+      internalID: 21300118
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0022
+      rect:
+        serializedVersion: 2
+        x: 2301
+        y: 2000
+        width: 183
+        height: 189
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb3746f4b935557bb0e0f322fcaa5d5f
+      internalID: 21300120
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0124
+      rect:
+        serializedVersion: 2
+        x: 2490
+        y: 2000
+        width: 205
+        height: 189
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d172a1d0b47452baa6b06cef659f2b5b
+      internalID: 21300122
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0269
+      rect:
+        serializedVersion: 2
+        x: 2701
+        y: 2000
+        width: 183
+        height: 189
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ef2fdfd84a65d45b72b0c10126edb85
+      internalID: 21300124
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0012
+      rect:
+        serializedVersion: 2
+        x: 2890
+        y: 2002
+        width: 181
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6847d4a7837f5b54821b54b6a2da6b52
+      internalID: 21300126
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0014
+      rect:
+        serializedVersion: 2
+        x: 3077
+        y: 2002
+        width: 181
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bfb83e839a85057b2468801de69305b
+      internalID: 21300128
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0016
+      rect:
+        serializedVersion: 2
+        x: 3264
+        y: 2002
+        width: 181
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 292fc7cd30075af18edf90762fc775d6
+      internalID: 21300130
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0024
+      rect:
+        serializedVersion: 2
+        x: 3451
+        y: 2002
+        width: 181
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d2906e9aefa5d4d9e875dd65255bd8b
+      internalID: 21300132
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0026
+      rect:
+        serializedVersion: 2
+        x: 3638
+        y: 2002
+        width: 181
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 081c35fa74a55d19929be2886682bfb2
+      internalID: 21300134
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0084
+      rect:
+        serializedVersion: 2
+        x: 3825
+        y: 2002
+        width: 181
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 459eb5ed1eef57c593fbdddc975ec470
+      internalID: 21300136
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0086
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1800
+        width: 181
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa8a077c86c25dafae96aeec936e22b4
+      internalID: 21300138
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0088
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 1800
+        width: 181
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 234373058ac459b3b2e602f5709bbc07
+      internalID: 21300140
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0090
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 1800
+        width: 181
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a0fd4a279095cf7a4c09143dfb065ce
+      internalID: 21300142
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0092
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 1800
+        width: 181
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11f4ef9f152c5d8fbcf69a021b263304
+      internalID: 21300144
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0094
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 1800
+        width: 202
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87e042490b0354189e1ba507200b4d68
+      internalID: 21300146
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0096
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1800
+        width: 202
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 153c6bd4390b5901abac7a5cd1dbf1de
+      internalID: 21300148
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0098
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 1800
+        width: 199
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 541f1134938955079fab4f84c3637cd2
+      internalID: 21300150
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0100
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 1800
+        width: 194
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 024e38bef0af57bcbee36ace67aecd38
+      internalID: 21300152
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0120
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 1800
+        width: 199
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e475ccd1b9452198063a6221ff2d729
+      internalID: 21300154
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0122
+      rect:
+        serializedVersion: 2
+        x: 1778
+        y: 1800
+        width: 196
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 601a215771fe5edcaea1b489358d7b61
+      internalID: 21300156
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0245
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 1800
+        width: 181
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc6209c675595d54aa2f508717c25351
+      internalID: 21300158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0271
+      rect:
+        serializedVersion: 2
+        x: 2167
+        y: 1800
+        width: 181
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 232509534c8d5da9baa281f20a401400
+      internalID: 21300160
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0329
+      rect:
+        serializedVersion: 2
+        x: 2354
+        y: 1800
+        width: 327
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a89ba9ae0dfe59b191dede5bc1fe7b90
+      internalID: 21300162
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0332
+      rect:
+        serializedVersion: 2
+        x: 2687
+        y: 1800
+        width: 299
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d7c605791ae59b2aac116f68802ff8b
+      internalID: 21300164
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0006
+      rect:
+        serializedVersion: 2
+        x: 2992
+        y: 1802
+        width: 179
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f146375897555221895705c4c9012f14
+      internalID: 21300166
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0010
+      rect:
+        serializedVersion: 2
+        x: 3177
+        y: 1802
+        width: 179
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7163885dc7958b2ae5c3c2bb47fc2ab
+      internalID: 21300168
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0028
+      rect:
+        serializedVersion: 2
+        x: 3362
+        y: 1802
+        width: 179
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08ef57ef8a6a586c9e2373957bbbe0d7
+      internalID: 21300170
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0030
+      rect:
+        serializedVersion: 2
+        x: 3547
+        y: 1802
+        width: 179
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca711e6925af5c359665c3f3297600f1
+      internalID: 21300172
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0032
+      rect:
+        serializedVersion: 2
+        x: 3732
+        y: 1802
+        width: 179
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ec75c33da9250739744ed4b2c816d0f
+      internalID: 21300174
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0080
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1609
+        width: 179
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96138c286c095b03a5b2349acea9df85
+      internalID: 21300176
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0082
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 1609
+        width: 179
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52c541b2602a5008b6e32bfa5684ff83
+      internalID: 21300178
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0102
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 1609
+        width: 189
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01ba0275022959f0bb901ca9f69ee2df
+      internalID: 21300180
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0104
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 1609
+        width: 185
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e944822ba22d5a8bb7fd1c1900df39a2
+      internalID: 21300182
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0448
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 1609
+        width: 449
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d864e30f9aed5ea496fe3e4ec7308b5b
+      internalID: 21300184
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0495
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 1609
+        width: 503
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6adc82bcf8185176be26ee68a3d214c5
+      internalID: 21300186
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0331
+      rect:
+        serializedVersion: 2
+        x: 1724
+        y: 1610
+        width: 311
+        height: 184
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b011305fd87d556986d86227f0b118da
+      internalID: 21300188
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0501
+      rect:
+        serializedVersion: 2
+        x: 2041
+        y: 1610
+        width: 696
+        height: 184
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 212c98a7d3675cdc821ba7bdd4d91f71
+      internalID: 21300190
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0002
+      rect:
+        serializedVersion: 2
+        x: 2743
+        y: 1611
+        width: 177
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6938c4dc23e59febdfba3b8b2d55d06
+      internalID: 21300192
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0008
+      rect:
+        serializedVersion: 2
+        x: 2926
+        y: 1611
+        width: 177
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54244bed11845328a103c731027c5299
+      internalID: 21300194
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0034
+      rect:
+        serializedVersion: 2
+        x: 3109
+        y: 1611
+        width: 177
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90d1bbed64c05e4ebceafa98e2c383c8
+      internalID: 21300196
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0036
+      rect:
+        serializedVersion: 2
+        x: 3292
+        y: 1611
+        width: 177
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 886a7469cea156f4bb66423b780f7f3a
+      internalID: 21300198
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0078
+      rect:
+        serializedVersion: 2
+        x: 3475
+        y: 1611
+        width: 177
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d240ccb9bed52a99275d63ad38c6f4b
+      internalID: 21300200
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0106
+      rect:
+        serializedVersion: 2
+        x: 3658
+        y: 1611
+        width: 180
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51f60dd73c1753d5b796bfa9b14006d5
+      internalID: 21300202
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0108
+      rect:
+        serializedVersion: 2
+        x: 3844
+        y: 1611
+        width: 177
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe802d2d41a75788b5e70f419915e54d
+      internalID: 21300204
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0110
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1420
+        width: 177
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f283537d9c195871a09f8e560e2220cc
+      internalID: 21300206
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0273
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 1420
+        width: 177
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53225f85e79c5a96981efd74628841a9
+      internalID: 21300208
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0275
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 1420
+        width: 177
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd7a93bf93065e289c79d21c2a507436
+      internalID: 21300210
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0330
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 1421
+        width: 321
+        height: 182
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4527ef13f78554499bcb056b46bc1ef2
+      internalID: 21300212
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0496
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 1421
+        width: 535
+        height: 182
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 960b82dfe05c5d82b544d28d8bfdcff0
+      internalID: 21300214
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0004
+      rect:
+        serializedVersion: 2
+        x: 1421
+        y: 1422
+        width: 175
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2b8ec5e583e5d3db412a44a17ca2190
+      internalID: 21300216
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0038
+      rect:
+        serializedVersion: 2
+        x: 1602
+        y: 1422
+        width: 175
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85c8ad16949f5defa09614d6705f51c0
+      internalID: 21300218
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0074
+      rect:
+        serializedVersion: 2
+        x: 1783
+        y: 1422
+        width: 175
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a995987a92575a5ab7aefa34aa231d1d
+      internalID: 21300220
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0076
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 1422
+        width: 175
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edab5b3d73705cbd898ddab6d5adbf38
+      internalID: 21300222
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0243
+      rect:
+        serializedVersion: 2
+        x: 2145
+        y: 1422
+        width: 175
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48f61c5b51d454688fa71d7d2d9a9e69
+      internalID: 21300224
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0277
+      rect:
+        serializedVersion: 2
+        x: 2326
+        y: 1422
+        width: 175
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7bbdbfb0e5e5fc2bcedc7bcd0c104a6
+      internalID: 21300226
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0279
+      rect:
+        serializedVersion: 2
+        x: 2507
+        y: 1422
+        width: 175
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 627df4ca434e5139a7430800188d96eb
+      internalID: 21300228
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0311
+      rect:
+        serializedVersion: 2
+        x: 2688
+        y: 1422
+        width: 175
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd0daa029c00590584902baf7d08566c
+      internalID: 21300230
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0040
+      rect:
+        serializedVersion: 2
+        x: 2869
+        y: 1424
+        width: 173
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8f9af4005e35ab9ba9fd4cec17e06f7
+      internalID: 21300232
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0042
+      rect:
+        serializedVersion: 2
+        x: 3048
+        y: 1424
+        width: 173
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a52846ed8de65cf29315750c4a9da07e
+      internalID: 21300234
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0070
+      rect:
+        serializedVersion: 2
+        x: 3227
+        y: 1424
+        width: 173
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcbea5843c595f1aacffd58f8a2ed7c8
+      internalID: 21300236
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0072
+      rect:
+        serializedVersion: 2
+        x: 3406
+        y: 1424
+        width: 173
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a09e428ae5b35e059bbb156f00824b87
+      internalID: 21300238
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0281
+      rect:
+        serializedVersion: 2
+        x: 3585
+        y: 1424
+        width: 173
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3acc3e5fa3de58a5b5946c8ee1da6e14
+      internalID: 21300240
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0307
+      rect:
+        serializedVersion: 2
+        x: 3764
+        y: 1424
+        width: 173
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a38d2a77ee3157ce965675ec3fcd1e84
+      internalID: 21300242
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0309
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1235
+        width: 173
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fbab270ef5c5ea6a1811ebadadc60c7
+      internalID: 21300244
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0447
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 1235
+        width: 423
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c000c1ba17af5bb29943b1c2ceb79241
+      internalID: 21300246
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0502
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 1235
+        width: 560
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82f57430fa9157d29788825ce3fc6655
+      internalID: 21300248
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0494
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 1236
+        width: 470
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9f9d60877f95d5c94c9bba7f100ae96
+      internalID: 21300250
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0044
+      rect:
+        serializedVersion: 2
+        x: 1654
+        y: 1237
+        width: 171
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e759feecc32655b2b64441a27e91d202
+      internalID: 21300252
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0046
+      rect:
+        serializedVersion: 2
+        x: 1831
+        y: 1237
+        width: 171
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a240080694435706a28380994eac4f77
+      internalID: 21300254
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0066
+      rect:
+        serializedVersion: 2
+        x: 2008
+        y: 1237
+        width: 171
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f14d93a411c455688529d6f41ab2aa9d
+      internalID: 21300256
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0068
+      rect:
+        serializedVersion: 2
+        x: 2185
+        y: 1237
+        width: 171
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ec39094d70850c6b6f1c129ac3d068a
+      internalID: 21300258
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0283
+      rect:
+        serializedVersion: 2
+        x: 2362
+        y: 1237
+        width: 171
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9b32a1a2c095c7e87b3b7734fa24d70
+      internalID: 21300260
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0285
+      rect:
+        serializedVersion: 2
+        x: 2539
+        y: 1237
+        width: 171
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7744658abfc856f283be6f19f8519c13
+      internalID: 21300262
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0287
+      rect:
+        serializedVersion: 2
+        x: 2716
+        y: 1237
+        width: 171
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce7433f8707f569d81611488f993d6e6
+      internalID: 21300264
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0289
+      rect:
+        serializedVersion: 2
+        x: 2893
+        y: 1237
+        width: 171
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fc91f4aafdb5d02a05f6ab8609b79e6
+      internalID: 21300266
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0303
+      rect:
+        serializedVersion: 2
+        x: 3070
+        y: 1237
+        width: 171
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00c10f492335526fa47d482539e77403
+      internalID: 21300268
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0305
+      rect:
+        serializedVersion: 2
+        x: 3247
+        y: 1237
+        width: 171
+        height: 177
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39389fed3b475685bc05c56d37291b3d
+      internalID: 21300270
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0048
+      rect:
+        serializedVersion: 2
+        x: 3424
+        y: 1239
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 083d28a7f204527c82becb0c12c1999c
+      internalID: 21300272
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0050
+      rect:
+        serializedVersion: 2
+        x: 3599
+        y: 1239
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4a30f658d41596c985d7546f9a563d8
+      internalID: 21300274
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0052
+      rect:
+        serializedVersion: 2
+        x: 3774
+        y: 1239
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7abc95ba7c9b59f1869c087f05c15171
+      internalID: 21300276
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0054
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1054
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ca3ff92b82853c397058dcc74c06780
+      internalID: 21300278
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0056
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 1054
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7eaa700670952b4ad9c5377cfd52b4b
+      internalID: 21300280
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0058
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 1054
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d961dc0336b5a9993de567fc04826b1
+      internalID: 21300282
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0060
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 1054
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1d7dad8474e50ad82fc5baa53cc0163
+      internalID: 21300284
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0062
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 1054
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82fe485a241c5fdfb84e208f0eaf8121
+      internalID: 21300286
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0064
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 1054
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad5cc43dd1ff54e3ad277e0907712756
+      internalID: 21300288
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0291
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 1054
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3c9a888cf8c5d1b8eb62d08d3e119d7
+      internalID: 21300290
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0295
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 1054
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 921364f5b648557e97454c96ac54594b
+      internalID: 21300292
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0297
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 1054
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6efdd9a80a775d65984b2630a0ff80ab
+      internalID: 21300294
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0299
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 1054
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fa9b34982205fe5a99904b1fc595b4d
+      internalID: 21300296
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0301
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 1054
+        width: 169
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58c498645e25559793c25f1014b83e4a
+      internalID: 21300298
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0485
+      rect:
+        serializedVersion: 2
+        x: 1929
+        y: 1054
+        width: 347
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15ef85f3633f52c5a065ff961e8b6deb
+      internalID: 21300300
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0493
+      rect:
+        serializedVersion: 2
+        x: 2282
+        y: 1054
+        width: 438
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7129a7940267558da71f5c8f32769363
+      internalID: 21300302
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0499
+      rect:
+        serializedVersion: 2
+        x: 2726
+        y: 1055
+        width: 632
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46c29b22ae5050e39454f429a1fe7275
+      internalID: 21300304
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0500
+      rect:
+        serializedVersion: 2
+        x: 3364
+        y: 1055
+        width: 664
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f620cca2ee0e51718bb8994c26d7cb1b
+      internalID: 21300306
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0241
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 875
+        width: 167
+        height: 173
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e919e296aba957e6a62c0a25803f6a3f
+      internalID: 21300308
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0293
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 875
+        width: 167
+        height: 173
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f470a186e776538ca6723a05b4b3d692
+      internalID: 21300310
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0498
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 877
+        width: 599
+        height: 171
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da3584a0be7a5857bb099775b9828719
+      internalID: 21300312
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0347
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 878
+        width: 329
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8364b4929d0d5c80a63da75ab7c18e72
+      internalID: 21300314
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0348
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 878
+        width: 330
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92300afb456e5e22aa2220ebc0f3340a
+      internalID: 21300316
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0503
+      rect:
+        serializedVersion: 2
+        x: 1626
+        y: 878
+        width: 586
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ce675937788551893ba67f7fca70635
+      internalID: 21300318
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0446
+      rect:
+        serializedVersion: 2
+        x: 2218
+        y: 879
+        width: 395
+        height: 169
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7473cf5c7dc85cad9da199edac81ce97
+      internalID: 21300320
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0486
+      rect:
+        serializedVersion: 2
+        x: 2619
+        y: 880
+        width: 370
+        height: 168
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a707a28465025e5fbcb3e68cf069c684
+      internalID: 21300322
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0491
+      rect:
+        serializedVersion: 2
+        x: 2995
+        y: 880
+        width: 408
+        height: 168
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d13fb283fd115b9eb72f2d0ffc4bef31
+      internalID: 21300324
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0349
+      rect:
+        serializedVersion: 2
+        x: 3409
+        y: 881
+        width: 326
+        height: 167
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e422267533e5eca81b6147290b78fdd
+      internalID: 21300326
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0352
+      rect:
+        serializedVersion: 2
+        x: 3741
+        y: 881
+        width: 318
+        height: 167
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea5429ee569a5ec9877ea1366775b169
+      internalID: 21300328
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0497
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 702
+        width: 567
+        height: 167
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7a2acfe4c3654cb82c655a22b6784d7
+      internalID: 21300330
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0487
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 703
+        width: 404
+        height: 166
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37f50946951c5cc6967128e4f2dd3098
+      internalID: 21300332
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0239
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 704
+        width: 161
+        height: 165
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d2c917f6ef95e4eb417e5ecd2af711f
+      internalID: 21300334
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0350
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 704
+        width: 318
+        height: 165
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d65ee4a25a76560cb9a893fc37f8ac89
+      internalID: 21300336
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0351
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 704
+        width: 315
+        height: 165
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e747008c41b56d99a0bf59f7ac287eb
+      internalID: 21300338
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0504
+      rect:
+        serializedVersion: 2
+        x: 1799
+        y: 707
+        width: 495
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c3304dc940355cbbcc530a473c6ad1c
+      internalID: 21300340
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0488
+      rect:
+        serializedVersion: 2
+        x: 2300
+        y: 709
+        width: 404
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd517681d82750d2b40131029ba68eea
+      internalID: 21300342
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0237
+      rect:
+        serializedVersion: 2
+        x: 2710
+        y: 712
+        width: 153
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4de0fb418c755e7b86de07c6e7e00994
+      internalID: 21300344
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0490
+      rect:
+        serializedVersion: 2
+        x: 2869
+        y: 713
+        width: 384
+        height: 156
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b56e9203a8d5ba3af0afec457afebc9
+      internalID: 21300346
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0445
+      rect:
+        serializedVersion: 2
+        x: 3259
+        y: 715
+        width: 370
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86c7e4db41c1519790d57f1cb9ce8d72
+      internalID: 21300348
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0489
+      rect:
+        serializedVersion: 2
+        x: 3635
+        y: 718
+        width: 360
+        height: 151
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f03b37dc9815fb4b7eed70137a0ee57
+      internalID: 21300350
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0235
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 547
+        width: 145
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 212a5904b38a517c9b829f1fa83a8de7
+      internalID: 21300352
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0339
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 547
+        width: 340
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02d455a42d675b3abfd8a091f9e91f2c
+      internalID: 21300354
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0340
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 547
+        width: 339
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b572e9a72d8f583f8227e139556724d0
+      internalID: 21300356
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0338
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 549
+        width: 341
+        height: 147
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a5f8fae206a53dc93ac0d13ac03654c
+      internalID: 21300358
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0341
+      rect:
+        serializedVersion: 2
+        x: 1193
+        y: 549
+        width: 339
+        height: 147
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0773177464525365a6111763ec0e370f
+      internalID: 21300360
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0337
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 551
+        width: 341
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 517624bf590152c39f9613f343d3c9dd
+      internalID: 21300362
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0342
+      rect:
+        serializedVersion: 2
+        x: 1885
+        y: 551
+        width: 339
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4a7e77b76965f199fcfb2731ce8ef9a
+      internalID: 21300364
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0335
+      rect:
+        serializedVersion: 2
+        x: 2230
+        y: 552
+        width: 339
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 805423d183be54e29d80e085b4f830b0
+      internalID: 21300366
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0336
+      rect:
+        serializedVersion: 2
+        x: 2575
+        y: 552
+        width: 340
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5e0dd2e508656e4884e4a82bf2b27a0
+      internalID: 21300368
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0343
+      rect:
+        serializedVersion: 2
+        x: 2921
+        y: 552
+        width: 340
+        height: 144
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7562656d337a56f28e5eca6e890b85d4
+      internalID: 21300370
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0334
+      rect:
+        serializedVersion: 2
+        x: 3267
+        y: 553
+        width: 339
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f2c78bc608c5beca740d9cd0bb7a17b
+      internalID: 21300372
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0233
+      rect:
+        serializedVersion: 2
+        x: 3612
+        y: 555
+        width: 137
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de0ccbc7aeee553886b0eb199b1cfe72
+      internalID: 21300374
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0333
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 401
+        width: 339
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d74a6692e705ce1a9c0ab4db45bb8c8
+      internalID: 21300376
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0345
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 401
+        width: 313
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07e6108da8745c79b9b92fe55d7125c8
+      internalID: 21300378
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0346
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 401
+        width: 331
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a17b28e5a1a75f9cba59feb4d6c8d3d0
+      internalID: 21300380
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0442
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 401
+        width: 308
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40bacdc36c305b7b99a0fbf02aa79312
+      internalID: 21300382
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0468
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 402
+        width: 339
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5a7c22ed41f54e3a3d36011ddc7f71b
+      internalID: 21300384
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0353
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 403
+        width: 327
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bf69f934a3a51f2a883020c9351cb89
+      internalID: 21300386
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0344
+      rect:
+        serializedVersion: 2
+        x: 1997
+        y: 404
+        width: 331
+        height: 137
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d65b830ad04f5a49a13fdb8c5dc5d7e9
+      internalID: 21300388
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0354
+      rect:
+        serializedVersion: 2
+        x: 2334
+        y: 405
+        width: 329
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 798453981ce6542ca9a91f0df41f1d31
+      internalID: 21300390
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0443
+      rect:
+        serializedVersion: 2
+        x: 2669
+        y: 405
+        width: 335
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8d83542b9c557dba3ff2a3d4b0a51b7
+      internalID: 21300392
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0444
+      rect:
+        serializedVersion: 2
+        x: 3010
+        y: 407
+        width: 349
+        height: 134
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48cd87e9d5635715bfbb06b276cce8b8
+      internalID: 21300394
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0231
+      rect:
+        serializedVersion: 2
+        x: 3365
+        y: 408
+        width: 129
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd699f863e78550c89bb37c81b17ba7a
+      internalID: 21300396
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0355
+      rect:
+        serializedVersion: 2
+        x: 3500
+        y: 408
+        width: 328
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22632122107d514fb80d9ee566eb5fa6
+      internalID: 21300398
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0469
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 262
+        width: 339
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caa6ef7e58e15ddab46330054b526364
+      internalID: 21300400
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0470
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 268
+        width: 336
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 592b075ba11754acba9901fd4d474ad5
+      internalID: 21300402
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0229
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 270
+        width: 121
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edf5492769f85ceca61710c64bcd9cc4
+      internalID: 21300404
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0515
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 271
+        width: 342
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a21ec2a58045a0688e9106e6423635f
+      internalID: 21300406
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0471
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 272
+        width: 343
+        height: 123
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5583c39bb54a5194a0fbf6271ee4b7d5
+      internalID: 21300408
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0513
+      rect:
+        serializedVersion: 2
+        x: 1515
+        y: 275
+        width: 378
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efe95dfd333c51b6a59fa8c71e4fe7e4
+      internalID: 21300410
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0514
+      rect:
+        serializedVersion: 2
+        x: 1899
+        y: 275
+        width: 336
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a52cda392a6e57d19784cd22099e77ef
+      internalID: 21300412
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0227
+      rect:
+        serializedVersion: 2
+        x: 2241
+        y: 278
+        width: 113
+        height: 117
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04a046b0cd1c51ec8be2a87d76433bf8
+      internalID: 21300414
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0492
+      rect:
+        serializedVersion: 2
+        x: 2360
+        y: 284
+        width: 266
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 701a91aa53295c5e9bc620d58365d249
+      internalID: 21300416
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0516
+      rect:
+        serializedVersion: 2
+        x: 2632
+        y: 284
+        width: 346
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6c59bbb6105555a9d8f2087b7de77b0
+      internalID: 21300418
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0225
+      rect:
+        serializedVersion: 2
+        x: 2984
+        y: 286
+        width: 105
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa411d09787855c1872854f96133bbb0
+      internalID: 21300420
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0215
+      rect:
+        serializedVersion: 2
+        x: 3095
+        y: 288
+        width: 103
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efa0788da7ea561db8fe34144f5f3e96
+      internalID: 21300422
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0517
+      rect:
+        serializedVersion: 2
+        x: 3204
+        y: 288
+        width: 352
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f55c141062e5b71a2b295d76e3cf6d3
+      internalID: 21300424
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0217
+      rect:
+        serializedVersion: 2
+        x: 3562
+        y: 290
+        width: 101
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32820fb7a42f5b02af6a3c92d9e62a61
+      internalID: 21300426
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0472
+      rect:
+        serializedVersion: 2
+        x: 3669
+        y: 292
+        width: 352
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30bf973d21305bd0b0adad80040afe41
+      internalID: 21300428
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0518
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 153
+        width: 358
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8c8bafb6607596cb2c7a955d2fc4ba7
+      internalID: 21300430
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0219
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 155
+        width: 97
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17c4093eb08d57cf974eb7d0815a726a
+      internalID: 21300432
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0223
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 155
+        width: 97
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d31c68fcc0b55c888f6fcd3af2003708
+      internalID: 21300434
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0519
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 157
+        width: 364
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef089039ad81562aa6ee37cb84e9d04f
+      internalID: 21300436
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0221
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 159
+        width: 95
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1beddd260941500abe29ae5d3ffbd217
+      internalID: 21300438
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0474
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 160
+        width: 356
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9c1be1bb377522c9339b00ff612baf7
+      internalID: 21300440
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0520
+      rect:
+        serializedVersion: 2
+        x: 1407
+        y: 161
+        width: 368
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6938a7c47c7255e883de9c66a4065b21
+      internalID: 21300442
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0475
+      rect:
+        serializedVersion: 2
+        x: 1781
+        y: 162
+        width: 31
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f133e0e8ea225bcea8e03771214591c7
+      internalID: 21300444
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0473
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 164
+        width: 347
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b909793ef1f252b2af03286720856e03
+      internalID: 21300446
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0522
+      rect:
+        serializedVersion: 2
+        x: 2171
+        y: 174
+        width: 376
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a69138116df45164a94c590ec021d9c5
+      internalID: 21300448
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0521
+      rect:
+        serializedVersion: 2
+        x: 2553
+        y: 176
+        width: 372
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a909b2e8a928583999d52126a713e059
+      internalID: 21300450
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0209
+      rect:
+        serializedVersion: 2
+        x: 2931
+        y: 179
+        width: 75
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e67d5052e8ba5ac2959849f068b4b741
+      internalID: 21300452
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0211
+      rect:
+        serializedVersion: 2
+        x: 3012
+        y: 179
+        width: 75
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e39ba435c0e5510b9c28bc5a35609352
+      internalID: 21300454
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0213
+      rect:
+        serializedVersion: 2
+        x: 3093
+        y: 179
+        width: 75
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7afdced7f56595a87b2cbb604bad77a
+      internalID: 21300456
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0523
+      rect:
+        serializedVersion: 2
+        x: 3174
+        y: 182
+        width: 380
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46d03a64f7b85b94aad29c4858e2785f
+      internalID: 21300458
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0524
+      rect:
+        serializedVersion: 2
+        x: 3560
+        y: 182
+        width: 382
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6236381fcef45f1288fb7302bf61f02d
+      internalID: 21300460
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0525
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 74
+        width: 381
+        height: 73
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00e240bee8a1511dbc5a36d62f4cd3d1
+      internalID: 21300462
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0476
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 75
+        width: 354
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d822271f74a5ad2b2fbcee62a55711c
+      internalID: 21300464
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0526
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 78
+        width: 383
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a90a301dc825b4c9d0eda78f868ffba
+      internalID: 21300466
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0527
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 81
+        width: 281
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 063cce141e5857b1a39d688fe80495cd
+      internalID: 21300468
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0480
+      rect:
+        serializedVersion: 2
+        x: 1427
+        y: 88
+        width: 206
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4356f2ec16350b596c7ada31272a202
+      internalID: 21300470
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0203
+      rect:
+        serializedVersion: 2
+        x: 1639
+        y: 95
+        width: 75
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe6f970898bd5c86a1e8fcf345b7b7bf
+      internalID: 21300472
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0205
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 96
+        width: 74
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d53b9dba659500ea084b52e1ea36e7d
+      internalID: 21300474
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0207
+      rect:
+        serializedVersion: 2
+        x: 1800
+        y: 97
+        width: 95
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20e6d100c7905475ba31dd828c4ff9cd
+      internalID: 21300476
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0477
+      rect:
+        serializedVersion: 2
+        x: 1901
+        y: 101
+        width: 283
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e62f777ff6ef59cea73a5a0d94e26dde
+      internalID: 21300478
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0481
+      rect:
+        serializedVersion: 2
+        x: 2190
+        y: 113
+        width: 205
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57c4c16bec33509dba84333de060c429
+      internalID: 21300480
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0528
+      rect:
+        serializedVersion: 2
+        x: 2401
+        y: 115
+        width: 105
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c391fa29b9c55513b51699599962ef0d
+      internalID: 21300482
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0370
+      rect:
+        serializedVersion: 2
+        x: 2512
+        y: 119
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 141494661e2356c490c7715a77ad59a4
+      internalID: 21300484
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0371
+      rect:
+        serializedVersion: 2
+        x: 2751
+        y: 119
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b8993e50e93521caf0fbd31ef8d293e
+      internalID: 21300486
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0372
+      rect:
+        serializedVersion: 2
+        x: 2990
+        y: 119
+        width: 234
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15024f360a3d50eebdc893b000cd7b8a
+      internalID: 21300488
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0373
+      rect:
+        serializedVersion: 2
+        x: 3230
+        y: 119
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7af844689d0e5945a8807f5905f0d919
+      internalID: 21300490
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0374
+      rect:
+        serializedVersion: 2
+        x: 3469
+        y: 119
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ad23db6427553a5af0c7b251abd65a7
+      internalID: 21300492
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0375
+      rect:
+        serializedVersion: 2
+        x: 3708
+        y: 119
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f08f1485479c566e9ae3d547340f63d0
+      internalID: 21300494
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0376
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 40
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dcba6851f89529a9098bbac40ca9e68
+      internalID: 21300496
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0377
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 40
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d52875c3b49575092f158d7684744d7
+      internalID: 21300498
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0378
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 40
+        width: 234
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3d9c94042c8592788a57777f430f389
+      internalID: 21300500
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0379
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 40
+        width: 234
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 282283996237589194b73bcd2556c468
+      internalID: 21300502
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0380
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 40
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0aa4f56eb92b52aca023632097d3901f
+      internalID: 21300504
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0381
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 40
+        width: 234
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5551b2bddb325c6a98d8f7c86b3ff61f
+      internalID: 21300506
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0382
+      rect:
+        serializedVersion: 2
+        x: 1441
+        y: 40
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 511229b1f9795027876f006ca02f0087
+      internalID: 21300508
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0383
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 40
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5edde46aa0b5994ae328df5146abaa7
+      internalID: 21300510
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0384
+      rect:
+        serializedVersion: 2
+        x: 1919
+        y: 40
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0ff63a238c55b6ba87223e6ac701f12
+      internalID: 21300512
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0385
+      rect:
+        serializedVersion: 2
+        x: 2158
+        y: 40
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d3706bcb0ff5723be58500f1fe87cab
+      internalID: 21300514
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0386
+      rect:
+        serializedVersion: 2
+        x: 2397
+        y: 40
+        width: 234
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b7a455ac3c25819bc555ce8c2edbdb0
+      internalID: 21300516
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0387
+      rect:
+        serializedVersion: 2
+        x: 2637
+        y: 40
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c4cc65de24253458cfed3dd3e167b39
+      internalID: 21300518
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0388
+      rect:
+        serializedVersion: 2
+        x: 2876
+        y: 40
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94a78c1a98e55640b5bdb335629d2943
+      internalID: 21300520
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0389
+      rect:
+        serializedVersion: 2
+        x: 3115
+        y: 40
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e49c3b295b45703a5b6c183f7021723
+      internalID: 21300522
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0390
+      rect:
+        serializedVersion: 2
+        x: 3354
+        y: 40
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f9b569127d35b1aaed8858885e0b05b
+      internalID: 21300524
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0391
+      rect:
+        serializedVersion: 2
+        x: 3593
+        y: 40
+        width: 234
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e46224b9cbc05421bc936f8c9c2f22f9
+      internalID: 21300526
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0392
+      rect:
+        serializedVersion: 2
+        x: 3833
+        y: 40
+        width: 234
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20a6129db8e65419a3bd67dd602007ec
+      internalID: 21300528
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0393
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 6
+        width: 234
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e299766390de57ce838ed93cf94dd759
+      internalID: 21300530
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0394
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 6
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcdf85dc6d815de8a1b4e765cefb7da2
+      internalID: 21300532
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0395
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 6
+        width: 234
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d047df025e2d57778fbecc7287ae5948
+      internalID: 21300534
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0396
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 6
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 318af80d3d8a529c9ff7e90ec8f66c4f
+      internalID: 21300536
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0397
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 6
+        width: 234
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e1ca1cb41aa5ca6b238aae97746ec42
+      internalID: 21300538
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0398
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 6
+        width: 234
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e610dcaa765a5f4e93f7092941c0b141
+      internalID: 21300540
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0399
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 6
+        width: 233
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26784bf0c627527f87ae5a050d841465
+      internalID: 21300542
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0400
+      rect:
+        serializedVersion: 2
+        x: 1681
+        y: 6
+        width: 234
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c9f1a47937c59eeba9a7b9e42f21c2e
+      internalID: 21300544
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0478
+      rect:
+        serializedVersion: 2
+        x: 1921
+        y: 33
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3186823e3db5dd4af9b189696ebadb2
+      internalID: 21300546
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0479
+      rect:
+        serializedVersion: 2
+        x: 1928
+        y: 33
+        width: 6
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f910fbef8256501f996e20a2b5949a0f
+      internalID: 21300548
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Firefly0482
+      rect:
+        serializedVersion: 2
+        x: 1940
+        y: 33
+        width: 1
+        height: 1
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c572b457a4d358c4bf011d27d140fef1
+      internalID: 21300550
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Firefly0483: 21300000
+      Firefly0150: 21300002
+      Firefly0459: 21300004
+      Firefly0506: 21300006
+      Firefly0461: 21300008
+      Firefly0148: 21300010
+      Firefly0144: 21300012
+      Firefly0146: 21300014
+      Firefly0453: 21300016
+      Firefly0507: 21300018
+      Firefly0463: 21300020
+      Firefly0484: 21300022
+      Firefly0142: 21300024
+      Firefly0452: 21300026
+      Firefly0401: 21300028
+      Firefly0402: 21300030
+      Firefly0403: 21300032
+      Firefly0404: 21300034
+      Firefly0405: 21300036
+      Firefly0406: 21300038
+      Firefly0407: 21300040
+      Firefly0408: 21300042
+      Firefly0409: 21300044
+      Firefly0410: 21300046
+      Firefly0411: 21300048
+      Firefly0412: 21300050
+      Firefly0413: 21300052
+      Firefly0414: 21300054
+      Firefly0140: 21300056
+      Firefly0511: 21300058
+      Firefly0138: 21300060
+      Firefly0126: 21300062
+      Firefly0253: 21300064
+      Firefly0255: 21300066
+      Firefly0257: 21300068
+      Firefly0259: 21300070
+      Firefly0466: 21300072
+      Firefly0112: 21300074
+      Firefly0128: 21300076
+      Firefly0134: 21300078
+      Firefly0136: 21300080
+      Firefly0251: 21300082
+      Firefly0261: 21300084
+      Firefly0114: 21300086
+      Firefly0130: 21300088
+      Firefly0132: 21300090
+      Firefly0249: 21300092
+      Firefly0263: 21300094
+      Firefly0512: 21300096
+      Firefly0451: 21300098
+      Firefly0116: 21300100
+      Firefly0265: 21300102
+      Firefly0467: 21300104
+      Firefly0247: 21300106
+      Firefly0450: 21300108
+      Firefly0118: 21300110
+      Firefly0267: 21300112
+      Firefly0449: 21300114
+      Firefly0018: 21300116
+      Firefly0020: 21300118
+      Firefly0022: 21300120
+      Firefly0124: 21300122
+      Firefly0269: 21300124
+      Firefly0012: 21300126
+      Firefly0014: 21300128
+      Firefly0016: 21300130
+      Firefly0024: 21300132
+      Firefly0026: 21300134
+      Firefly0084: 21300136
+      Firefly0086: 21300138
+      Firefly0088: 21300140
+      Firefly0090: 21300142
+      Firefly0092: 21300144
+      Firefly0094: 21300146
+      Firefly0096: 21300148
+      Firefly0098: 21300150
+      Firefly0100: 21300152
+      Firefly0120: 21300154
+      Firefly0122: 21300156
+      Firefly0245: 21300158
+      Firefly0271: 21300160
+      Firefly0329: 21300162
+      Firefly0332: 21300164
+      Firefly0006: 21300166
+      Firefly0010: 21300168
+      Firefly0028: 21300170
+      Firefly0030: 21300172
+      Firefly0032: 21300174
+      Firefly0080: 21300176
+      Firefly0082: 21300178
+      Firefly0102: 21300180
+      Firefly0104: 21300182
+      Firefly0448: 21300184
+      Firefly0495: 21300186
+      Firefly0331: 21300188
+      Firefly0501: 21300190
+      Firefly0002: 21300192
+      Firefly0008: 21300194
+      Firefly0034: 21300196
+      Firefly0036: 21300198
+      Firefly0078: 21300200
+      Firefly0106: 21300202
+      Firefly0108: 21300204
+      Firefly0110: 21300206
+      Firefly0273: 21300208
+      Firefly0275: 21300210
+      Firefly0330: 21300212
+      Firefly0496: 21300214
+      Firefly0004: 21300216
+      Firefly0038: 21300218
+      Firefly0074: 21300220
+      Firefly0076: 21300222
+      Firefly0243: 21300224
+      Firefly0277: 21300226
+      Firefly0279: 21300228
+      Firefly0311: 21300230
+      Firefly0040: 21300232
+      Firefly0042: 21300234
+      Firefly0070: 21300236
+      Firefly0072: 21300238
+      Firefly0281: 21300240
+      Firefly0307: 21300242
+      Firefly0309: 21300244
+      Firefly0447: 21300246
+      Firefly0502: 21300248
+      Firefly0494: 21300250
+      Firefly0044: 21300252
+      Firefly0046: 21300254
+      Firefly0066: 21300256
+      Firefly0068: 21300258
+      Firefly0283: 21300260
+      Firefly0285: 21300262
+      Firefly0287: 21300264
+      Firefly0289: 21300266
+      Firefly0303: 21300268
+      Firefly0305: 21300270
+      Firefly0048: 21300272
+      Firefly0050: 21300274
+      Firefly0052: 21300276
+      Firefly0054: 21300278
+      Firefly0056: 21300280
+      Firefly0058: 21300282
+      Firefly0060: 21300284
+      Firefly0062: 21300286
+      Firefly0064: 21300288
+      Firefly0291: 21300290
+      Firefly0295: 21300292
+      Firefly0297: 21300294
+      Firefly0299: 21300296
+      Firefly0301: 21300298
+      Firefly0485: 21300300
+      Firefly0493: 21300302
+      Firefly0499: 21300304
+      Firefly0500: 21300306
+      Firefly0241: 21300308
+      Firefly0293: 21300310
+      Firefly0498: 21300312
+      Firefly0347: 21300314
+      Firefly0348: 21300316
+      Firefly0503: 21300318
+      Firefly0446: 21300320
+      Firefly0486: 21300322
+      Firefly0491: 21300324
+      Firefly0349: 21300326
+      Firefly0352: 21300328
+      Firefly0497: 21300330
+      Firefly0487: 21300332
+      Firefly0239: 21300334
+      Firefly0350: 21300336
+      Firefly0351: 21300338
+      Firefly0504: 21300340
+      Firefly0488: 21300342
+      Firefly0237: 21300344
+      Firefly0490: 21300346
+      Firefly0445: 21300348
+      Firefly0489: 21300350
+      Firefly0235: 21300352
+      Firefly0339: 21300354
+      Firefly0340: 21300356
+      Firefly0338: 21300358
+      Firefly0341: 21300360
+      Firefly0337: 21300362
+      Firefly0342: 21300364
+      Firefly0335: 21300366
+      Firefly0336: 21300368
+      Firefly0343: 21300370
+      Firefly0334: 21300372
+      Firefly0233: 21300374
+      Firefly0333: 21300376
+      Firefly0345: 21300378
+      Firefly0346: 21300380
+      Firefly0442: 21300382
+      Firefly0468: 21300384
+      Firefly0353: 21300386
+      Firefly0344: 21300388
+      Firefly0354: 21300390
+      Firefly0443: 21300392
+      Firefly0444: 21300394
+      Firefly0231: 21300396
+      Firefly0355: 21300398
+      Firefly0469: 21300400
+      Firefly0470: 21300402
+      Firefly0229: 21300404
+      Firefly0515: 21300406
+      Firefly0471: 21300408
+      Firefly0513: 21300410
+      Firefly0514: 21300412
+      Firefly0227: 21300414
+      Firefly0492: 21300416
+      Firefly0516: 21300418
+      Firefly0225: 21300420
+      Firefly0215: 21300422
+      Firefly0517: 21300424
+      Firefly0217: 21300426
+      Firefly0472: 21300428
+      Firefly0518: 21300430
+      Firefly0219: 21300432
+      Firefly0223: 21300434
+      Firefly0519: 21300436
+      Firefly0221: 21300438
+      Firefly0474: 21300440
+      Firefly0520: 21300442
+      Firefly0475: 21300444
+      Firefly0473: 21300446
+      Firefly0522: 21300448
+      Firefly0521: 21300450
+      Firefly0209: 21300452
+      Firefly0211: 21300454
+      Firefly0213: 21300456
+      Firefly0523: 21300458
+      Firefly0524: 21300460
+      Firefly0525: 21300462
+      Firefly0476: 21300464
+      Firefly0526: 21300466
+      Firefly0527: 21300468
+      Firefly0480: 21300470
+      Firefly0203: 21300472
+      Firefly0205: 21300474
+      Firefly0207: 21300476
+      Firefly0477: 21300478
+      Firefly0481: 21300480
+      Firefly0528: 21300482
+      Firefly0370: 21300484
+      Firefly0371: 21300486
+      Firefly0372: 21300488
+      Firefly0373: 21300490
+      Firefly0374: 21300492
+      Firefly0375: 21300494
+      Firefly0376: 21300496
+      Firefly0377: 21300498
+      Firefly0378: 21300500
+      Firefly0379: 21300502
+      Firefly0380: 21300504
+      Firefly0381: 21300506
+      Firefly0382: 21300508
+      Firefly0383: 21300510
+      Firefly0384: 21300512
+      Firefly0385: 21300514
+      Firefly0386: 21300516
+      Firefly0387: 21300518
+      Firefly0388: 21300520
+      Firefly0389: 21300522
+      Firefly0390: 21300524
+      Firefly0391: 21300526
+      Firefly0392: 21300528
+      Firefly0393: 21300530
+      Firefly0394: 21300532
+      Firefly0395: 21300534
+      Firefly0396: 21300536
+      Firefly0397: 21300538
+      Firefly0398: 21300540
+      Firefly0399: 21300542
+      Firefly0400: 21300544
+      Firefly0478: 21300546
+      Firefly0479: 21300548
+      Firefly0482: 21300550
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

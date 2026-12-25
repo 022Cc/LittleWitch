@@ -23,6 +23,50 @@ namespace LittleWitch.Tests
             public string Error { get; set; }
         }
 
+        [TestCase(false, false)]
+        [TestCase(true, false)]
+        [TestCase(true, true)]
+        public void DepartureWaitsForPreparationAndBlackFrameOnce(bool hasSave, bool resume)
+        {
+            using var procedure = new Procedure();
+            int preparations = 0, loads = 0;
+            bool black = false;
+            bool Prepare(CoreSession session, bool continuing, out string error)
+            {
+                Assert.AreEqual(resume, continuing);
+                preparations++;
+                error = preparations == 1 ? "暂时无法读取" : null;
+                return error == null;
+            }
+            using var loader = new SceneLoader(path => { loads++; return new Operation { Done = true }; });
+            var flow = new CoreGameFlow(procedure, loader, new CoreSession(), _ => { }, () => true,
+                inspect: () => (hasSave, hasSave ? null : "存档损坏"), prepare: Prepare, readyToLoad: () => black);
+            if (!resume)
+            {
+                Assert.IsTrue(flow.StartGame());
+                Assert.AreEqual(Page.Confirm, flow.Current);
+                Assert.IsTrue(flow.CancelNew());
+                Assert.AreEqual(0, preparations);
+            }
+            bool Begin() => resume ? flow.StartGame(true) : flow.StartGame() && flow.ConfirmNew();
+            Assert.IsFalse(Begin());
+            Assert.AreEqual(Page.Menu, flow.Current);
+            Assert.IsTrue(Begin());
+            procedure.Tick(5, 5);
+            Assert.AreEqual(Page.Starting, flow.Current);
+            Assert.IsFalse(flow.StartGame());
+            Assert.IsFalse(flow.ConfirmNew());
+            Assert.IsFalse(flow.CancelNew());
+            Assert.AreEqual(2, preparations);
+            Assert.AreEqual(0, loads);
+            black = true;
+            procedure.Tick(0, .02f);
+            Assert.AreEqual(Page.Loading, flow.Current);
+            procedure.Tick(0, 1);
+            Assert.AreEqual(Page.Playing, flow.Current);
+            Assert.AreEqual(1, loads);
+        }
+
         [Test]
         public void CorrectedMapPathIsReadAgainAndFailureDoesNotSave()
         {
@@ -301,14 +345,16 @@ namespace LittleWitch.Tests
 
         [TestCase(1280, 720)]
         [TestCase(1920, 1080)]
+        [TestCase(1440, 900)]
         [TestCase(2560, 1080)]
         [TestCase(1024, 768)]
         public void MouseOnlyHitsTheVisiblePanel(int width, int height)
         {
             using var procedure = new Procedure();
             using var loader = new SceneLoader(_ => new Operation { Done = true });
+            bool hasSave = false;
             var flow = new CoreGameFlow(procedure, loader, new CoreSession(), _ => { }, () => true,
-                inspect: () => (true, null));
+                inspect: () => (hasSave, null));
             int side = 0;
             int Hit(float x, float y, bool settings = false)
             {
@@ -316,15 +362,31 @@ namespace LittleWitch.Tests
                 var cursor = new UnityEngine.Vector2(width / 2f + (x - 640) * scale, height / 2f - (y - 360) * scale);
                 return MainView.Hit(flow, settings, cursor, width, height, out side);
             }
-            Assert.AreEqual(0, Hit(385, 431));
-            Assert.AreEqual(1, Hit(385, 501));
-            Assert.AreEqual(2, Hit(385, 571));
+            float menu = 640 + .24f * width / Math.Min(width / 1280f, height / 720f);
+            Assert.AreEqual(3, MainView.Count(flow, false));
+            Assert.AreEqual(-1, Hit(385, 325));
+            Assert.AreEqual(0, Hit(menu - 135, 370));
+            Assert.AreEqual(1, Hit(menu, 440));
+            Assert.AreEqual(2, Hit(menu + 135, 510));
+            Assert.AreEqual(-1, Hit(menu, 580));
+
+            hasSave = true;
+            flow.RefreshSave();
+            Assert.AreEqual(4, MainView.Count(flow, false));
+            Assert.AreEqual(-1, Hit(385, 335));
+            Assert.AreEqual(0, Hit(menu, 335));
+            Assert.AreEqual(1, Hit(menu, 405));
+            Assert.AreEqual(2, Hit(menu, 475));
+            Assert.AreEqual(3, Hit(menu, 545));
+            Assert.AreEqual(-1, Hit(menu, 615));
+            Assert.AreEqual(-1, Hit(720, 405));
             Assert.AreEqual(-1, Hit(385, 501, true));
-            Assert.AreEqual(0, Hit(600, 218, true));
+            Assert.AreEqual(0, Hit(600, 292, true));
             Assert.AreEqual(-1, side);
-            Assert.AreEqual(1, Hit(840, 277, true));
+            Assert.AreEqual(1, Hit(840, 360, true));
             Assert.AreEqual(1, side);
-            Assert.AreEqual((int)SettingsStore.Item.Count, Hit(640, 530, true));
+            Assert.AreEqual(2, Hit(721, 428, true));
+            Assert.AreEqual(MainView.Options.Length, Hit(640, 542, true));
             flow.StartGame();
             Assert.AreEqual(-1, Hit(385, 501));
             Assert.AreEqual(0, Hit(640, 370));
@@ -336,6 +398,27 @@ namespace LittleWitch.Tests
             Assert.AreEqual(0, Hit(640, 302));
             Assert.AreEqual(1, Hit(640, 378));
             Assert.AreEqual(2, Hit(640, 453));
+        }
+
+        [TestCase(1280, 720)]
+        [TestCase(1920, 1080)]
+        [TestCase(2560, 1080)]
+        public void SettingsSliderMapsCursorAcrossResolutions(int width, int height)
+        {
+            UnityEngine.Vector2 Cursor(float x, float y)
+            {
+                float scale = Math.Min(width / 1280f, height / 720f);
+                return new UnityEngine.Vector2(width / 2f + (x - 640f) * scale, height / 2f - (y - 360f) * scale);
+            }
+            Assert.IsFalse(MainView.TryHitSlider(Cursor(600f, 292f), width, height, 0, false, out _));
+            Assert.IsFalse(MainView.TryHitSlider(Cursor(840f, 292f), width, height, 0, false, out _));
+            Assert.IsTrue(MainView.TryHitSlider(Cursor(MainView.SliderMinX, 292f), width, height, 0, false, out int zero));
+            Assert.AreEqual(0, zero);
+            Assert.IsTrue(MainView.TryHitSlider(Cursor((MainView.SliderMinX + MainView.SliderMaxX) * .5f, 292f), width, height, 0, false, out int mid));
+            Assert.AreEqual(50, mid);
+            Assert.IsTrue(MainView.TryHitSlider(Cursor(MainView.SliderMaxX, 292f), width, height, 0, false, out int full));
+            Assert.AreEqual(100, full);
+            Assert.IsFalse(MainView.TryHitSlider(Cursor(720f, 542f), width, height, 3, false, out _));
         }
 
         [Test]

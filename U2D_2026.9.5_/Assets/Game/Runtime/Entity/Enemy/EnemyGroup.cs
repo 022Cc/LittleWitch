@@ -3,6 +3,7 @@ using LittleWitch.Game.Data.Config;
 using LittleWitch.Game.Entity.Player;
 using LittleWitch.Game.UI.HUD;
 using LittleWitch.Game.World;
+using LittleWitch.Game.World.Room;
 using UnityEngine;
 using System.Collections.Generic;
 using static LittleWitch.Game.World.Room.RoomTracker;
@@ -14,29 +15,100 @@ namespace LittleWitch.Game.Entity.Enemy
         readonly ConfigEnemy.Values settings = ConfigEnemy.Load();
         readonly ConfigCombat.Values staff = ConfigCombat.Load();
         readonly List<ForestTarget> targets = new();
+        EnemySnail snail;
+        EnemyFirefly firefly;
+        const int FireflyIndex = -2;
+        const int SnailIndex = -1; // 独立于场景内从零开始的白盒下标。
         readonly RaycastHit2D[] obstacles = new RaycastHit2D[16];
         double immuneUntil;
 
-        public IMeleeTarget[] Targets => targets.ToArray();
-        internal Transform[] Enemies => targets.ConvertAll(t => t.Enemy).ToArray();
+        public IMeleeTarget[] Targets
+        {
+            get
+            {
+                var list = new List<IMeleeTarget>(targets);
+                if (snail) { list.Add(snail.Body); list.Add(snail.Shell); }
+                if (firefly) list.Add(firefly);
+                return list.ToArray();
+            }
+        }
+        internal Transform[] Enemies
+        {
+            get
+            {
+                var list = targets.ConvertAll(t => t.Enemy);
+                if (snail) { list.Add(snail.Body.Aim); list.Add(snail.Shell.Aim); }
+                if (firefly) list.Add(firefly.aim);
+                return list.ToArray();
+            }
+        }
         internal int FirstDamage => staff.FirstDamage;
         // 跨卸载保留本轮击杀，用场景路径和本地出生序号区分不同区域的同号敌人。
         readonly HashSet<(string, int)> defeated = new();
 
-        internal void Attach(WorldAreaData source)
+        internal void Attach(WorldAreaData source, RoomTracker rooms)
         {
+            GameObject room = null, upper = null;
+            var scene = source.gameObject.scene;
+            if (source.pickup)
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    if (root.name == "F05") room = root;
+                    if (root.name == "F06") upper = root;
+                }
+            if (upper && !firefly)
+            {
+                var id = (scene.path, FireflyIndex);
+                firefly = EnemySpawn.Firefly(upper);
+                firefly.Bind(settings, staff, rooms, () => defeated.Add(id));
+                if (defeated.Contains(id)) firefly.gameObject.SetActive(false);
+            }
+            Vector2 home = rooms.Point(settings.SnailHome.x, settings.SnailHome.y);
             var enemies = source.enemies;
             for (int i = 0; i < (enemies?.Length ?? 0); i++)
             {
                 var enemy = enemies[i];
                 if (!enemy) continue;
+                // F05 两个旧白盒正好处在扑咬轨迹上。只调整本次生成位置，保留场景登记与击杀编号。
+                if (room && enemy.parent == room.transform && enemy.name == "Enemy" &&
+                    enemy != source.guard && enemy != source.eastGuard && !enemy.GetComponent<EnemySpawn>())
+                {
+                    var point = enemy.position;
+                    float distance = settings.SnailPatrolGap * H;
+                    if (Mathf.Abs(point.x - home.x) < distance && Mathf.Abs(point.y - home.y) < H)
+                    {
+                        point.x = home.x + Mathf.Sign(point.x - home.x) * distance;
+                        enemy.position = point;
+                    }
+                }
                 targets.Add(new ForestTarget(this, enemy, i, enemy == source.guard || enemy == source.eastGuard));
                 if (defeated.Contains((enemy.gameObject.scene.path, i))) enemy.gameObject.SetActive(false);
             }
+            if (!room || snail) return;
+            var key = (scene.path, SnailIndex);
+            snail = EnemySpawn.Snail(room, home);
+            snail.Bind(settings, staff, () => defeated.Add(key));
+            if (defeated.Contains(key)) snail.gameObject.SetActive(false);
         }
 
-        internal void Detach(WorldAreaData source) =>
+        internal void Detach(WorldAreaData source)
+        {
+            if (firefly && firefly.gameObject.scene == source.gameObject.scene)
+            {
+                firefly.gameObject.SetActive(false);
+                firefly = null;
+            }
+            if (snail && snail.gameObject.scene == source.gameObject.scene)
+            {
+                snail.gameObject.SetActive(false);
+                snail = null;
+            }
             targets.RemoveAll(t => !t.Enemy || t.Enemy.gameObject.scene == source.gameObject.scene);
+        }
+
+        internal bool Slam(Vector2 point) =>
+            (snail && snail.Slam(point, settings.SlamRadius * H)) |
+            (firefly && firefly.Slam(point, settings.SlamRadius * H));
 
         // 机关与敌人共用射击列表。只接受本关注册的敌人，短暂无敌仍允许瞄准。
         ForestTarget Find(Transform enemy)
@@ -47,10 +119,16 @@ namespace LittleWitch.Game.Entity.Enemy
             return null;
         }
 
-        internal bool CanTarget(Transform enemy) => Find(enemy)?.Alive == true;
+        internal bool CanTarget(Transform enemy) =>
+            firefly && firefly.aim == enemy ? firefly.Visible :
+            snail && snail.PartAt(enemy) is EnemySnail.Part part ? part.Visible : Find(enemy)?.Alive == true;
 
-        internal bool TryHit(Transform enemy, int damage, int facing, float knockbackH = 0f, int armorBreak = 0)
+        internal bool TryHit(Transform enemy, int damage, int facing, float knockbackH = 0f, int armorBreak = 0,
+            bool punch = false)
         {
+            if (firefly && firefly.aim == enemy) return firefly.Strike(damage, facing).Hit;
+            if (snail && snail.PartAt(enemy) is EnemySnail.Part part)
+                return part.Strike(damage, facing, punch).Hit;
             var target = Find(enemy);
             return target != null && target.Hit(damage, facing, knockbackH, armorBreak).Hit;
         }
@@ -60,11 +138,25 @@ namespace LittleWitch.Game.Entity.Enemy
             defeated.Clear();
             immuneUntil = Time.timeAsDouble + settings.RespawnProtection;
             foreach (var target in targets) target?.Respawn();
+            if (snail) snail.Restart();
+            if (firefly) firefly.Restart();
         }
 
         public bool HitPlayer(PlayerController player, HUDController hud)
         {
             double now = Time.timeAsDouble;
+            if (firefly && firefly.isActiveAndEnabled &&
+                firefly.Advance(firefly.FrameDelta, player.HitBounds, now >= immuneUntil && !player.DodgeInvulnerable))
+            {
+                immuneUntil = now + settings.ContactProtection;
+                if (player.ApplyDamage(immuneUntil)) return true;
+            }
+            if (snail && snail.isActiveAndEnabled &&
+                snail.Advance(Time.deltaTime, player.HitBounds, now >= immuneUntil && !player.DodgeInvulnerable))
+            {
+                immuneUntil = now + settings.ContactProtection;
+                if (player.ApplyDamage(immuneUntil)) return true;
+            }
             foreach (var target in targets)
             {
                 if (target == null || !target.Enemy || !target.Enemy.gameObject.activeInHierarchy) continue;
@@ -72,7 +164,7 @@ namespace LittleWitch.Game.Entity.Enemy
                 var hit = target.Advance(now, player.HitBounds, canHurt);
                 if (hit == PlayerHit.None) continue;
                 immuneUntil = now + settings.ContactProtection;
-                if (player.ApplyDamage()) return true;
+                if (player.ApplyDamage(immuneUntil)) return true;
                 if (hit == PlayerHit.Contact)
                     hud.Tell($"碰到小怪    {player.Input.AttackHint} 普攻", .9f);
             }

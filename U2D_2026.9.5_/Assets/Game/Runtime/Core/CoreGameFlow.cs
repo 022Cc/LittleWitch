@@ -7,7 +7,7 @@ namespace LittleWitch.Game.Core
     // 由 CoreServices 的 Procedure 驱动。切换只在当前步骤允许的边界发生。
     internal sealed class CoreGameFlow
     {
-        internal enum Page { Menu, Confirm, Loading, Playing, Paused, Returning, RetryUnload }
+        internal enum Page { Menu, Confirm, Starting, Loading, Playing, Paused, Returning, RetryUnload }
         internal delegate bool Prepare(CoreSession session, bool resume, out string error);
         internal delegate bool Save(CoreSession session, out string error);
 
@@ -36,6 +36,7 @@ namespace LittleWitch.Game.Core
         readonly Prepare prepare;
         readonly Save save;
         readonly Func<string> areaPath;
+        readonly Func<bool> readyToLoad;
         float elapsed;
         bool accepted;
         const float MinimumDisplay = .85f;
@@ -46,10 +47,12 @@ namespace LittleWitch.Game.Core
         internal string SaveWarning { get; private set; }
         internal bool LoadFailed { get; private set; }
         internal float Progress => Math.Min(loader.Progress, elapsed / MinimumDisplay);
+        internal bool MapReady => accepted && !loader.Loading && loader.Error == null;
 
         internal CoreGameFlow(Procedure procedure, SceneLoader loader, CoreSession session,
             Action<Page> changed, Func<bool> unloaded, Func<string> areaPath = null,
-            Func<(bool, string)> inspect = null, Prepare prepare = null, Save save = null)
+            Func<(bool, string)> inspect = null, Prepare prepare = null, Save save = null,
+            Func<bool> readyToLoad = null)
         {
             this.procedure = procedure;
             this.loader = loader;
@@ -60,8 +63,13 @@ namespace LittleWitch.Game.Core
             this.inspect = inspect;
             this.prepare = prepare;
             this.save = save;
+            this.readyToLoad = readyToLoad;
             Add(Page.Menu);
             Add(Page.Confirm);
+            Add(Page.Starting, _ =>
+            {
+                if (readyToLoad()) Go(Page.Loading);
+            });
             Add(Page.Loading, Load);
             Add(Page.Playing);
             Add(Page.Paused);
@@ -105,7 +113,7 @@ namespace LittleWitch.Game.Core
             elapsed += dt;
             if (accepted) loader.Poll();
             if (accepted && loader.Loading || elapsed < MinimumDisplay) return;
-            if (accepted && loader.Error == null) Go(Page.Playing);
+            if (MapReady) Go(Page.Playing);
             else
             {
                 LoadFailed = true;
@@ -168,7 +176,8 @@ namespace LittleWitch.Game.Core
                 else RefreshSave();
                 return false;
             }
-            return Go(Page.Loading);
+            // 准备成功后即锁定本次选择。等主页提交全黑画面，再启动可能同步阻塞的地图加载。
+            return Go(readyToLoad == null ? Page.Loading : Page.Starting);
         }
 
         internal bool Pause(bool readingMap) => Current == Page.Playing && !readingMap && Go(Page.Paused);

@@ -52,7 +52,7 @@ namespace LittleWitch.Game.Editor
             art.runFront = AssetDatabase.LoadAssetAtPath<Sprite>(run + "00.png");
             art.runBack = AssetDatabase.LoadAssetAtPath<Sprite>(run + "08.png");
             if (!art.runFront || !art.runBack) throw new InvalidDataException("Missing running waist references");
-            art.flashShader = AssetDatabase.LoadAssetAtPath<Shader>(Root + "QueenFlash.shader");
+            art.flashShader = AssetDatabase.LoadAssetAtPath<Shader>("Assets/Shaders/Characters/QueenFlash.shader");
             if (!art.flashShader) throw new InvalidDataException("Missing flash shader");
             art.startsMs = new int[37];
             for (int b=0; b<Beat.Length-1; b++)

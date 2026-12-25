@@ -19,6 +19,8 @@ namespace LittleWitch.Game.Entity.Player
         private Gamepad activePad;
 
         public int Move { get; private set; }
+        int moveFrame = -1;
+        internal bool WantsMove => Move != 0 || moveFrame == UnityEngine.Time.frameCount;
         public bool JumpPressed => jump.WasPressedThisFrame();
         public bool JumpHeld => jump.IsPressed();
         public bool JumpReleased => jump.WasReleasedThisFrame();
@@ -26,6 +28,10 @@ namespace LittleWitch.Game.Entity.Player
         public bool AttackHeld => attack.IsPressed();
         public bool DodgePressed => dodge.WasPressedThisFrame();
         public bool GuardHeld => guard.IsPressed();
+        public bool UpPressed => up.WasPressedThisFrame();
+        public bool DownPressed => down.WasPressedThisFrame();
+        // 乘梯保留摇杆 0.6 阈值与按住走入的习惯。松开前的短按仍可送至下个物理步。
+        internal bool RideUp => up.ReadValue<float>() > .6f || (UpPressed && !up.IsPressed());
         public bool Down => down.IsPressed() || down.WasPressedThisFrame();
         public int LookY => (up.IsPressed() ? 1 : 0) - (down.IsPressed() ? 1 : 0);
         public bool CastPressed => cast.WasPressedThisFrame();
@@ -112,6 +118,8 @@ namespace LittleWitch.Game.Entity.Player
                 if (directions.ContainsKey(control))
                     return;
                 directions.Add(control, isLeft ? -(eventOrder + 1) : eventOrder + 1);
+                // 同一渲染帧内按下又松开也能触发起身，沿用摇杆去抖阈值。
+                moveFrame = UnityEngine.Time.frameCount;
                 activePad = control.device as Gamepad;
             }
             else if (value > 0.25f || !directions.Remove(control))

@@ -12,8 +12,8 @@ namespace LittleWitch.Tests
         CameraMotion motion;
         float dt;
 
-        Vector2 Frame(float x,float y,int move=0,bool ground=true,bool snap=false,int look=0) =>
-            motion.Follow(new Vector2(x,y),new Vector2Int(move,look),ground,dt,snap);
+        Vector2 Frame(float x,float y,int move=0,bool ground=true,bool snap=false,int look=0,bool dropping=false) =>
+            motion.Follow(new Vector2(x,y),new Vector2Int(move,look),ground,dt,snap,dropping);
 
         void StartAt(int rate,float x=0,float y=0,ConfigCamera.Values? settings=null)
         {
@@ -198,6 +198,62 @@ namespace LittleWitch.Tests
             Assert.AreEqual(baseline,view.y,.002f);
         }
 
+        [TestCase(50)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void DroppingThroughStepsHoldsOnePreviewThenReturnsSmoothly(int rate)
+        {
+            const float step = 1.2f;
+            foreach (float hold in new[] {0f,.08f,.5f,1.5f})
+            foreach (bool keepDown in new[] {false,true})
+            {
+                StartAt(rate);
+                float floor = Frame(0,0).y;
+                float previous = floor;
+                for (int i=0;i<(int)(rate*hold);i++)
+                    previous = Frame(0,0,look:-1).y;
+                float target = floor+step+ConfigCamera.Values.Defaults.DescentLead;
+                for (int i=0;i<rate*3/2;i++)
+                {
+                    float t = i*dt;
+                    float y = Mathf.Min(step,11.02f*t*t);
+                    bool landed = y >= step;
+                    // 第一帧可能仍报告接地。落地后再保持一段时间的下方向。
+                    int look = keepDown && t<.7f ? -1 : 0;
+                    float current = Frame(0,y,ground:i==0 || landed,look:look,dropping:!landed).y;
+                    Assert.That(current-previous,Is.InRange(-.00001f,4f*dt));
+                    Assert.LessOrEqual(current,target+.00001f);
+                    previous = current;
+                }
+                Assert.AreEqual(target,previous,.01f);
+                for (int i=0;i<rate*3;i++)
+                {
+                    float current = Frame(0,step).y;
+                    Assert.That(current-previous,Is.InRange(-1.61f*dt,.001f));
+                    previous = current;
+                }
+                Assert.AreEqual(floor+step,previous,.001f);
+                Assert.Greater(Frame(0,step,look:-1).y,previous);
+            }
+        }
+
+        [Test]
+        public void RepressingDownWhileLandingContinuesFromCurrentHeight()
+        {
+            StartAt(60);
+            Frame(0,0,look:-1,dropping:true);
+            Frame(0,.85f,ground:false,look:-1,dropping:true);
+            Frame(0,1.05f,look:-1);
+            float previous = Frame(0,1.05f).y;
+            float next = Frame(0,1.05f,look:-1).y;
+            Assert.That(next-previous,Is.InRange(0f,4f*dt));
+            // 连续下穿不应把上次的观察状态带到下一层。
+            float second = Frame(0,1.05f,look:-1,dropping:true).y;
+            Assert.That(second-next,Is.InRange(0f,4f*dt));
+            var snap = Frame(0,0,snap:true);
+            Assert.Greater(Frame(0,0,look:-1).y,snap.y);
+        }
+
         [Test]
         public void LandingInsideFocusAreaDoesNotPullTheCameraToTheNewFloor()
         {
@@ -217,9 +273,9 @@ namespace LittleWitch.Tests
                 expected = Mathf.SmoothDamp(expected,baseline-.4f,ref velocity,.2f,Mathf.Infinity,dt);
                 Assert.AreEqual(expected,Frame(0,-c.RiseDead-.4f,ground:false).y,.0001f);
             }
-            // 回到原来的落脚点时，脚底正好把下沿推回去。
-            expected = Mathf.SmoothDamp(expected,baseline,ref velocity,.2f,Mathf.Infinity,dt);
-            Assert.AreEqual(expected,Frame(0,0).y,.0001f);
+            // 回到刚才的高台，不低于起跳点，不应启动下降前瞻。
+            expected = Mathf.SmoothDamp(expected,baseline-.4f,ref velocity,.2f,Mathf.Infinity,dt);
+            Assert.AreEqual(expected,Frame(0,-1.05f).y,.0001f);
         }
 
         [TestCase(50)]
@@ -283,9 +339,97 @@ namespace LittleWitch.Tests
         [TestCase(50)]
         [TestCase(60)]
         [TestCase(120)]
-        public void ShortHopKeepsBaselineAndLongFallUsesTheSameVerticalDamping(int rate)
+        public void WalkingOffLedgeInsideDeadZoneRevealsLowerPlatform(int rate)
+        {
+            // 从下层跳到高 1.2 H 的实心台阶。跟随区仍留在下层，再从边缘走下。
+            StartAt(rate);
+            const float step = 1.2f;
+            float start = Frame(0,0).y;
+            Frame(0,-1.35f,ground:false);
+            for (int i=0;i<rate;i++) Assert.AreEqual(start,Frame(0,-step).y,.0001f);
+            float previous = start;
+            for (int i=1;i<=rate*3;i++)
+            {
+                float t = i*dt;
+                float feet = Mathf.Min(0,11.02f*t*t-step);
+                float view = Frame(0,feet,ground:feet>=0,look:t>.8f ? -1 : 0).y;
+                Assert.That(view-previous,Is.InRange(-.00001f,4f*dt));
+                if (t>=1.2f)
+                {
+                    float feetFraction = .5f+(feet-view)*RoomTracker.H/10;
+                    Assert.That(feetFraction,Is.InRange(.46f,.48f));
+                }
+                previous = view;
+            }
+            Assert.AreEqual(start+ConfigCamera.Values.Defaults.DescentLead,previous,.001f);
+            for (int i=0;i<rate;i++) Assert.AreEqual(previous,Frame(0,0).y,.001f);
+            for (int i=0;i<rate*3;i++) previous = Frame(0,0).y;
+            Assert.AreEqual(start,previous,.001f);
+        }
+
+        [TestCase(0f)]
+        [TestCase(1.2f)]
+        public void JumpOnlyLooksAheadWhenLandingLowerThanTakeoff(float step)
+        {
+            StartAt(60);
+            float baseline = Frame(0,0).y;
+            float view = baseline;
+            for (int i=1;i<=120;i++)
+            {
+                float t = i*dt;
+                float feet = Mathf.Min(step,11.02f*t*(t-.7f));
+                view = Frame(0,feet,ground:feet>=step).y;
+                if (feet<=0) Assert.AreEqual(baseline,view,.0001f);
+            }
+            float lead = step>0 ? ConfigCamera.Values.Defaults.DescentLead : 0;
+            Assert.AreEqual(baseline+step+lead,view,.01f);
+        }
+
+        [Test]
+        public void SuccessiveDropsKeepTheViewAheadWithoutStackingOffsets()
+        {
+            StartAt(60);
+            float baseline = Frame(0,0).y, previous = baseline;
+            for (int level=0;level<3;level++)
+            {
+                for (int i=0;i<60;i++)
+                {
+                    float t = i*dt;
+                    float y = Mathf.Min(1.05f,11.02f*t*t);
+                    float view = Frame(0,level*1.05f+y,ground:y>=1.05f).y;
+                    Assert.That(view-previous,Is.InRange(-.00001f,4f*dt));
+                    previous = view;
+                }
+            }
+            Assert.AreEqual(baseline+3*1.05f+ConfigCamera.Values.Defaults.DescentLead,previous,.02f);
+        }
+
+        [TestCase(50)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void LongFallKeepsFeetInFrameAndResetsAtRespawn(int rate)
         {
             StartAt(rate);
+            for (int i=1;i<=rate;i++)
+            {
+                float t = i*dt;
+                float y = Mathf.Min(6,11.02f*t*t);
+                var view = Frame(0,y,ground:y>=6);
+                Assert.Less((y-view.y)*RoomTracker.H,4f);
+            }
+            var reset = Frame(0,0,snap:true);
+            Assert.AreEqual(-ConfigCamera.Values.Defaults.GroundHeight,reset.y,.0001f);
+            Assert.AreEqual(reset,Frame(0,0));
+        }
+
+        [TestCase(50)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void DisablingDescentLeadPreservesDeadCellVerticalDamping(int rate)
+        {
+            var settings = ConfigCamera.Values.Defaults;
+            settings.DescentLead = 0;
+            StartAt(rate,settings:settings);
             var start = Frame(0,0);
             for (int i=1;i<=rate/2;i++)
             {
@@ -448,6 +592,8 @@ namespace LittleWitch.Tests
             c.DeadWidth = -10;
             c.LookDistance = float.NaN;
             c.LookTime = 0;
+            c.DescentLead = float.NaN;
+            c.DescentHold = -1;
             var clean = ConfigCamera.Values.Validate(c);
             Assert.Greater(clean.TurnTime,0);
             Assert.AreEqual(ConfigCamera.Values.Defaults.RunLead,clean.RunLead);
@@ -455,6 +601,8 @@ namespace LittleWitch.Tests
             Assert.AreEqual(0,clean.DeadWidth);
             Assert.AreEqual(ConfigCamera.Values.Defaults.LookDistance,clean.LookDistance);
             Assert.Greater(clean.LookTime,0);
+            Assert.AreEqual(ConfigCamera.Values.Defaults.DescentLead,clean.DescentLead);
+            Assert.AreEqual(0,clean.DescentHold);
         }
     }
 }

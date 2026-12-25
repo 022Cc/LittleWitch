@@ -2,11 +2,34 @@ using UnityEngine;
 
 namespace LittleWitch.Game.Entity.Enemy
 {
-    // 仅给替换的白盒靶位挂此组件，保留原 Transform、登记下标和原有射击目标。
+    // 原白盒靶位保留序号。新增怪物挂在对应房间下，跟随区域一起卸载。
     internal sealed class EnemySpawn : MonoBehaviour
     {
         [SerializeField] internal EnemyHedgehog prefab;
         EnemyHedgehog instance;
+
+        internal static EnemySnail Snail(GameObject room, Vector2 feet)
+        {
+            var snail = room.GetComponentInChildren<EnemySnail>(true);
+            if (!snail)
+            {
+                var asset = Resources.Load<GameObject>("Enemies/Snail");
+                snail = Instantiate(asset, room.transform, false).GetComponent<EnemySnail>();
+                snail.name = "Snail";
+            }
+            snail.transform.position = feet;
+            return snail;
+        }
+
+        internal static EnemyFirefly Firefly(GameObject room)
+        {
+            var fly = room.GetComponentInChildren<EnemyFirefly>(true);
+            if (fly) return fly;
+            var asset = Resources.Load<GameObject>("Enemies/Firefly");
+            fly = Instantiate(asset, room.transform, false).GetComponent<EnemyFirefly>();
+            fly.name = "Firefly";
+            return fly;
+        }
 
         internal EnemyHedgehog Create()
         {

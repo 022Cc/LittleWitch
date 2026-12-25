@@ -1,3 +1,5 @@
+using LittleWitch.Game.Core;
+using LittleWitch.Game.Manager.Audio;
 using LittleWitch.Game.Data.Model;
 using LittleWitch.Game.Entity.Player;
 using LittleWitch.Game.UI.HUD;
@@ -90,14 +92,10 @@ namespace LittleWitch.Game.World.Region.Desert
 
         public void Tick(int room, Vector2 p)
         {
-            if (room == First && checkpoint.Position != Save && (p-Save).sqrMagnitude < .64f)
-            {
-                checkpoint.Set("D01","Rest",Save,true);
-                hud.Tell("已在 D01 存档");
-            }
             if (room != Bottom || Learned || !WellOpen || Mathf.Abs(p.x-Skill.x) > .6f ||
                 Mathf.Abs(p.y-Skill.y) > 1.2f) return;
             abilities.LearnSlam();
+            CoreEntry.Audio?.Play(AudioCue.Ability);
             ApplyProgress();
             checkpoint.Set("D21","Slam",Skill,true);
             hud.Tell("学会空中下砸    跳到裂纹上方，按住下再普攻",2.1f);
@@ -116,9 +114,13 @@ namespace LittleWitch.Game.World.Region.Desert
         public bool IsGate(GameObject go) => go == lid || go == exitCover ||
             go == bottomPlate?.gameObject || go == sidePlate?.gameObject;
 
+        internal System.Func<Vector2, bool> SlamEnemies;
+
         public bool ResolveSlam(Vector2 point, Collider2D surface)
         {
-            if (!Learned || !IsCrackedFloor(surface)) return false;
+            if (!Learned) return false;
+            bool hit = SlamEnemies?.Invoke(point) == true;
+            if (!IsCrackedFloor(surface)) return hit;
             if (surface == desertSide?.support || surface == forestSide?.bridgeFloor)
             {
                 if (forestSide == null || desertSide == null)
@@ -127,7 +129,7 @@ namespace LittleWitch.Game.World.Region.Desert
                     return false;
                 }
                 world.Set(Flag.D04Shortcut);
-                hud.Tell(surface == desertSide.support ? "近路已打开    沿右边的梯子跳回 F04" : "近路已打开    沿台阶向右下走到 D04");
+                hud.Tell(surface == desertSide.support ? "近路已打开    沿右边的梯子跳回 F04" : "近路已打开    从两块草台之间落下，往右去 D04");
             }
             else
             {

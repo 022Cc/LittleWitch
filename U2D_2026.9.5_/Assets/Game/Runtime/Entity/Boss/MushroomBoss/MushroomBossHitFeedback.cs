@@ -7,8 +7,6 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
 {
     internal sealed class MushroomBossHitFeedback
     {
-        readonly AudioSource audioPlayer;
-        readonly AudioClip swish;
         public bool Flashing => flash.enabled;
         float contactAge, flashLife;
         bool downward;
@@ -16,16 +14,9 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
         Material flashMaterial;
         Transform burst;
         readonly Transform[] sparks = new Transform[16];
-        AudioClip heavySwing, lightHit, heavyHit;
 
-        public MushroomBossHitFeedback(Transform transform, SpriteRenderer queen, PlayerComboAnimation melee, Sprite markerSprite,
-            AudioSource audioPlayer, AudioClip swish)
+        public MushroomBossHitFeedback(Transform transform, SpriteRenderer queen, PlayerComboAnimation melee, Sprite markerSprite)
         {
-            this.audioPlayer = audioPlayer;
-            this.swish = swish;
-            heavySwing = Sound("Downstroke", .29f, 190, -480, .49f);
-            lightHit = Sound("Staff tap", .15f, 520, -2300, .19f);
-            heavyHit = Sound("Staff slam", .23f, 164, -600, .32f);
             flash = new GameObject("Boss hit silhouette").AddComponent<SpriteRenderer>();
             flash.transform.SetParent(queen.transform, false);
             flash.sharedMaterial = flashMaterial = new Material(melee.flashShader);
@@ -46,14 +37,8 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
 
         public void Dispose()
         {
-            Destroy(heavySwing);
-            Destroy(lightHit);
-            Destroy(heavyHit);
             Destroy(flashMaterial);
         }
-
-        public void PlaySwing(bool heavy) =>
-            audioPlayer.PlayOneShot(heavy ? heavySwing : swish, heavy ? .22f : .16f);
 
         public void SyncFlash(SpriteRenderer queen)
         {
@@ -76,7 +61,6 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
             flashLife = heavy ? .08f : .05f;
             burst.position = point;
             burst.gameObject.SetActive(true);
-            audioPlayer.PlayOneShot(heavy ? heavyHit : lightHit, heavy ? .63f : .41f);
             UpdateContact(0);
         }
 

@@ -1,11 +1,15 @@
+using LittleWitch.Game.Manager.Audio;
 using LittleWitch.Game.Core;
 using LittleWitch.Game.Data.Config;
 using LittleWitch.Game.Data.Save;
 using LittleWitch.Game.Entity.Boss.MushroomBoss;
 using LittleWitch.Game.Entity.Enemy;
+using LittleWitch.Game.Entity.Interaction;
 using LittleWitch.Game.Entity.Player;
 using LittleWitch.Game.Manager.Camera;
+using LittleWitch.Game.Manager.Event;
 using LittleWitch.Game.Manager.Resource;
+using LittleWitch.Game.Manager.UI;
 using LittleWitch.Game.UI;
 using LittleWitch.Game.UI.HUD;
 using LittleWitch.Game.UI.Map;
@@ -46,12 +50,21 @@ namespace LittleWitch.Game.World
         StreamingController streaming;
 
         readonly UIOverlay overlay = new();
+        readonly InteractionController choices = new();
+        InteractionPrompt prompt;
+        int promptFrame = -1;
         CoreSession session;
         CheckpointController checkpoint;
+        CheckpointController.Interaction interaction;
+        CheckpointSite restSite;
+        int restRoom, restGeneration;
+        int musicRoom;
         PlayerController player;
         Rigidbody2D body;
         RoomTracker rooms;
         HUDController hud;
+        EventManager events;
+        UIManager panels;
         CameraManager cameraManager;
         MapController map;
         MapView mapView;
@@ -79,11 +92,12 @@ namespace LittleWitch.Game.World
         public bool Finished { get; private set; }
         public bool Saved => session?.World.Has(Flag.F02Saved) == true;
         public int Room => rooms?.Room ?? 0;
-        internal bool Riding => areas?.Upper?.Riding == true || City?.Lift.Riding == true;
+        internal bool Riding => player && player.Lift.Active;
         internal bool InBattle => areas?.Forest && areas.Forest.battle && areas.Forest.battle.gameObject.activeSelf;
         internal float FallLimit => Room >= DesertRoute.First ? rooms.Point(0,62).y : worldShift.y - 2.65f;
         internal bool ReadingMap => map?.ReadingMap == true;
-        internal bool GameplayBlocked => respawn?.Waiting == true || session?.GameplayBlocked == true;
+        internal bool ModalBlocked => panels?.Blocking == true;
+        internal bool GameplayBlocked => ModalBlocked || respawn?.Waiting == true || session?.GameplayBlocked == true;
 
         internal static readonly Vector2[] Starts = {
             new(3.2f,10.9f),new(26,10.4f),new(53.3f,10.4f),new(44.57f,27.1f),
@@ -104,6 +118,9 @@ namespace LittleWitch.Game.World
             if (started) throw new System.InvalidOperationException("World 已启动");
             bool split = spawn != null;
             session = CoreEntry.Current.Session;
+            var services = CoreEntry.Current.Services;
+            events = services.Events;
+            panels = services.Panels;
             player = GetComponent<PlayerController>();
             body = GetComponent<Rigidbody2D>();
             rooms = new RoomTracker(worldShift, bounds, split || townCar, player, session.World, Regions?.Layout);
@@ -156,7 +173,11 @@ namespace LittleWitch.Game.World
                 mapView = new MapView(map, overlay);
             }
             areas.Connect(map?.Terrain);
-            respawn = new CheckpointRespawn(streaming, body, player, rooms, areas, cameraManager, () => Finished = false);
+            respawn = new CheckpointRespawn(streaming, body, player, rooms, areas, cameraManager, () =>
+            {
+                ResetInteraction();
+                Finished = false;
+            });
             debug = new WorldDebug(session, rooms, areas, checkpoint, respawn, hud, map);
             if (split) streaming.Attach(spawn);
             else areas.Bind(this);
@@ -178,6 +199,7 @@ namespace LittleWitch.Game.World
 
         internal void Detach(WorldArea source)
         {
+            ResetInteraction();
             checkpoint.Detach(source.gameObject.scene);
             areas.Detach(source);
         }
@@ -222,6 +244,8 @@ namespace LittleWitch.Game.World
 
         public void ReturnToCheckpoint()
         {
+            ResetInteraction();
+            player.CancelRest();
             if (respawn.AwaitArea(Regions?.Index(session.Checkpoint.RoomId) + 1 ?? 1, ReturnToCheckpoint)) return;
             if (streaming != null) checkpoint.Align(rooms);
             respawn.Place(RespawnPoint);
@@ -243,15 +267,112 @@ namespace LittleWitch.Game.World
 
         void FixedUpdate()
         {
-            if (!started || !player || InBattle || respawn?.Waiting == true) return;
+            var request = choices.TakeLift();
+            if (!started || !player || !player.isActiveAndEnabled || player.Resting || InBattle ||
+                GameplayBlocked || ReadingMap || Time.timeScale <= 0)
+            {
+                // 打开地图的输入可能先于暂停生效，不能让乘客沿上一步速度继续走。
+                if (Riding && body.simulated) body.velocity = Vector2.zero;
+                return;
+            }
             var p = rooms.MapPosition;
-            if (City != null && City.Lift.StepCityLift(p)) return;
+            if (request.Lift && (!player.CanStartInteraction || request.Room != rooms.RoomAt(p))) request = default;
+            if (City != null && City.Lift.StepCityLift(p, request)) return;
             areas.Upper?.StepLift(p);
+        }
+
+        void ResetInteraction()
+        {
+            choices.Clear();
+            prompt = default;
+            panels?.HidePrompt();
+        }
+
+        bool UpdateInteraction(Vector2 p)
+        {
+            var input = player.Input;
+            if (Riding || ReadingMap || GameplayBlocked || input.RestartPressed || Time.timeScale <= 0)
+            {
+                choices.Clear();
+                return player.Resting;
+            }
+            if (Room == 0 || rooms.RoomAt(p) != Room)
+            {
+                ResetInteraction();
+                player.CancelRest();
+                return false;
+            }
+
+            bool entering = !player.Resting;
+            if (entering)
+            {
+                choices.Begin(Room, rooms.PlayerFeet);
+                if (checkpoint.Collect(choices, rooms, Room, p, player.CanRest))
+                    interaction = CheckpointController.Interaction.Prompt;
+                if (player.CanStartInteraction)
+                {
+                    InteractionTarget.Collect(choices, this, rooms, player);
+                    if (City != null) choices.Offer(City.Lift.Prompt(p));
+                }
+
+                // 屏外锚点不接收按键。淡入进度不参与可用性判断。
+                if (choices.Current.Source != null && !InteractionView.Visible(sceneCamera, choices.Current))
+                {
+                    ResetInteraction();
+                    return false;
+                }
+                promptFrame = Time.frameCount;
+                if (!choices.TryUse(promptFrame, input.UpPressed, input.DownPressed, input.RideUp, input.Down))
+                    return false;
+                var selected = choices.Current;
+                if (selected.Lift) return false; // 已锁定目标，下一物理步复核并乘坐。
+                choices.Clear();
+                if (selected.Source is InteractionTarget target)
+                {
+                    target.Execute();
+                    return true;
+                }
+                if (!player.BeginRest()) return false;
+                restRoom = Room;
+                restGeneration = session.Generation;
+                restSite = selected.Source as CheckpointSite;
+                areas.Party?.Cancel();
+                interaction = CheckpointController.Interaction.None;
+            }
+            // 入座后只复核原来的范围。相邻目标可能移动或卸载，不重新选择。
+            else if (Room != restRoom || session.Generation != restGeneration ||
+                !body.simulated || player.Health <= 0 ||
+                checkpoint.Interact(rooms, Room, p, false, restSite) != CheckpointController.Interaction.Prompt)
+            {
+                player.CancelRest();
+                return true;
+            }
+            // 保留原区域的敌人判伤。落座同帧受击也要先打断，再决定是否恢复和存档。
+            if (Room < DesertRoute.First && areas.Enemies.HitPlayer(player, hud))
+            {
+                ReturnToCheckpoint();
+                return true;
+            }
+            if (!entering && player.Resting && player.AdvanceRest())
+            {
+                interaction = checkpoint.Interact(rooms, Room, p, true, restSite);
+                if (interaction == CheckpointController.Interaction.Rested)
+                {
+                    CoreEntry.Audio?.Play(AudioCue.Save);
+                    SaveProgress(true);
+                }
+            }
+            return true;
         }
 
         void Update()
         {
-            if (!started) return;
+            interaction = CheckpointController.Interaction.None;
+            if (ModalBlocked) return;
+            if (!started || !player.isActiveAndEnabled || GameplayBlocked || ReadingMap || InBattle)
+                choices.Clear();
+            if (!started || !player.isActiveAndEnabled) return;
+            if (player.Resting && (InBattle || Riding || session.Generation != restGeneration)) player.CancelRest();
             if (session.GameplayBlocked) return;
             streaming?.Tick(areas.Party.Busy || Riding || player.Slamming || ReadingMap || InBattle);
             if (respawn.Poll()) return;
@@ -272,14 +393,17 @@ namespace LittleWitch.Game.World
             }
             rooms.UpdateRoom();
             Vector2 p = rooms.MapPosition;
-            if (streaming != null ? checkpoint.EnterSite(rooms, rooms.PlayerFeet) : checkpoint.EnterLegacyRest(rooms, p.x))
-                hud.Tell($"已在 {session.Checkpoint.RoomId} 存档");
+            if (UpdateInteraction(p)) return;
             if (Room == 6 && !HasDash && Mathf.Abs(player.Position.x - areas.Forest.pickup.transform.position.x) < 0.8f * H && p.y < 19.1f && p.y > 16.2f)
             {
                 session.Player.LearnDash();
                 areas.Forest.pickup.SetActive(false);
                 SetDashPoint();
-                hud.Tell("获得冲刺    按左 Shift 向前冲", 2.1f);
+                // 弹窗会阻止本帧 LateUpdate，先沿用原自动保存路径写入 F06.Dash。
+                SaveProgress(false);
+                events.Publish(new AbilityAcquired(AbilityId.Dash));
+                CoreEntry.Audio?.Play(AudioCue.Ability);
+                return;
             }
             if (Riding) return;
             if (areas.Upper != null && areas.Upper.UpdateUpper(p))
@@ -311,17 +435,66 @@ namespace LittleWitch.Game.World
 
         void LateUpdate()
         {
-            if (!started || GameplayBlocked || map?.IsOpen == true) return;
-            if (!SaveGame.AutoSave(session, out var error))
+            if (!started || GameplayBlocked || map?.IsOpen == true)
+            {
+                panels?.HideHealth();
+                ResetInteraction();
+                return;
+            }
+            // 只看真正落脚的房间，邻区预载和卸载不参与切曲。
+            if (Room > 0 && musicRoom != Room)
+            {
+                musicRoom = Room;
+                bool forest = rooms.Layout == null ? rooms.Id(Room)[0] == 'F' :
+                    rooms.Layout.SceneRooms[Room - 1].Region == "森林";
+                CoreEntry.Audio?.EnterRoom(forest);
+            }
+            panels.PresentHealth(player.Health, player.MaxHealth);
+            if (interaction != CheckpointController.Interaction.Rested) SaveProgress(false);
+            var queen = InBattle ? areas.Forest.battle : null;
+            cameraManager.Tick(queenRoom: queen && !queen.UsesBlockView ? queen.transform : null);
+            areas.Bridge?.GuideCamera(sceneCamera, rooms, Room == 14 && player.Standing, Riding);
+
+            // 相机跟随完成后再确认锚点。每帧只走一次时钟，重绘不推进动画。
+            if (!CanShowPrompt || (choices.Current.Source != null &&
+                !InteractionView.Visible(sceneCamera, choices.Current)))
+            {
+                ResetInteraction();
+                return;
+            }
+            var option = promptFrame == Time.frameCount && !Riding && player.CanStartInteraction
+                ? choices.Current : default;
+            prompt.Tick(Room, option, player.Input.Device, Time.unscaledDeltaTime);
+            panels.PresentPrompt(prompt);
+        }
+
+        bool CanShowPrompt => started && Room > 0 && !GameplayBlocked && !ReadingMap && !InBattle &&
+            player && player.isActiveAndEnabled && player.Health > 0 && Time.timeScale > 0;
+
+        void SaveProgress(bool rested)
+        {
+            if (!SaveGame.AutoSave(session, out var error, rested))
             {
                 Debug.LogWarning(error);
                 hud.Tell(error);
             }
-            cameraManager.Tick();
+            else if (rested)
+            {
+                string room = session.Checkpoint.RoomId;
+                hud.Tell(!SaveGame.CanSave(session) ? $"已在 {room} 休息（仅本局有效）" :
+                    SaveGame.UsingTestSlot ? $"已在 {room} 存档（验证槽）" : $"已在 {room} 存档");
+            }
         }
 
         void OnGUI()
         {
+            // IMGUI 在 Overlay Canvas 之后渲染，地图提前就绪时也不能盖住画花层。
+            if (ModalBlocked) return;
+            if (panels?.LoadingVisible == true)
+            {
+                if (started && Room > 0 && Event.current.type == EventType.Repaint) hud.PrepareEntry(HasDash);
+                return;
+            }
             bool open = map?.IsOpen == true;
             if (!player || (InBattle && !open) || Room == 0 || Event.current.type != EventType.Repaint) return;
             overlay.Prepare();
@@ -333,12 +506,28 @@ namespace LittleWitch.Game.World
             try
             {
                 if (open) mapView.DrawMap(w, h);
-                else hud.Draw(w, h, scale, HasDash, Finished);
+                else
+                    hud.Draw(w, h, scale, HasDash, Finished, interaction == CheckpointController.Interaction.Prompt);
             }
             finally { GUI.matrix = previous; }
         }
 
-        void OnDisable() => map?.CloseMap();
-        void OnDestroy() => overlay.Dispose();
+        void OnDisable()
+        {
+            panels?.HideHealth();
+            panels?.CloseModal();
+            ResetInteraction();
+            if (player)
+            {
+                player.Lift?.Cancel();
+                player.CancelRest();
+            }
+            map?.CloseMap();
+        }
+        void OnDestroy()
+        {
+            if (started) CoreEntry.Audio?.EnterRoom(false);
+            overlay.Dispose();
+        }
     }
 }

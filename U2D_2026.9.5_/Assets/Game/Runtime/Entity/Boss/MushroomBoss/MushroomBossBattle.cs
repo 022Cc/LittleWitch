@@ -1,6 +1,7 @@
 using LittleWitch.Game.Combat;
 using LittleWitch.Game.Data.Config;
 using LittleWitch.Game.Entity.Player;
+using LittleWitch.Game.Manager.UI;
 using UnityEngine;
 
 namespace LittleWitch.Game.Entity.Boss.MushroomBoss
@@ -52,9 +53,14 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
         MushroomBossAttacks attacks;
         MushroomBossPresentation view;
         MushroomBossBlockView forestView;
+        UIManager standalonePanels;
         bool pendingOpening;
 
+        internal bool UsesBlockView => forestBody;
+        internal MushroomBossArena Arena => player.InForest && !UsesBlockView
+            ? new MushroomBossArena(transform.position.y) : default;
         internal bool Ready => sequence == null || sequence.Waiting;
+        internal bool HitProtected => isActiveAndEnabled && attacks != null && attacks.SafeTime > 0 && !sequence.Ended;
         internal bool DebugFrozen { get; set; }
         bool Frozen => DebugFrozen && Application.isEditor && !InFinale;
         public bool ControlsEnabled => sequence != null && (!Ready || Frozen) && !sequence.Ended;
@@ -70,14 +76,15 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
             if (view != null) ResetEncounter(true);
         }
 
-        void OnEnable() => player.BindMelee(new IMeleeTarget[] { this }, melee, PlaySwing);
-        void PlaySwing(bool heavy) => view.Contact.PlaySwing(heavy);
+        void OnEnable() => player.BindMelee(new IMeleeTarget[] { this }, melee);
 
         void Start()
         {
+            // F13 的生命由 WorldController 继续显示。仅独立战斗需要自己接入。
+            if (!player.InForest) standalonePanels = Core.CoreEntry.Current.Services.Panels;
             ApplySettings(ConfigMushroomBoss.Load(), ConfigCombat.Load());
-            view = new MushroomBossPresentation(this, forestBody != null);
-            attacks = new MushroomBossAttacks(player, dance, wave, view);
+            view = new MushroomBossPresentation(this, player.InForest);
+            attacks = new MushroomBossAttacks(player, dance, wave, view, Arena);
             sequence = new MushroomBossChoreography(player, dance, receiver, attacks, view);
             if (forestBody) forestView = new MushroomBossBlockView(forestBody, forestLeftWave, forestRightWave, forestStrike);
             ResetEncounter(player.InForest);
@@ -113,6 +120,7 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
 
         void OnDisable()
         {
+            standalonePanels?.HideHealth();
             if (player != null) player.CancelMelee();
         }
 
@@ -122,7 +130,11 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
             view?.Dispose();
         }
         void OnGUI() => view?.Draw(sequence, attacks, receiver, Frozen);
-        void LateUpdate() => forestView?.Draw(sequence, attacks, view.Contact);
+        void LateUpdate()
+        {
+            standalonePanels?.PresentHealth(player.Health, player.MaxHealth);
+            forestView?.Draw(sequence, attacks, view.Contact);
+        }
 
         public void Restart() => ResetEncounter(false);
 

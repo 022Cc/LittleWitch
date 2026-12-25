@@ -1,3 +1,5 @@
+using LittleWitch.Game.Core;
+using LittleWitch.Game.Manager.Audio;
 using LittleWitch.Game.Data.Model;
 using LittleWitch.Game.Entity.Player;
 using LittleWitch.Game.UI.HUD;
@@ -99,14 +101,10 @@ namespace LittleWitch.Game.World.Region.Rock
 
         public void Tick(int room, Vector2 p)
         {
-            if (room == First && Mathf.Abs(p.x-Save.x)<.82f && p.y > 11.25f && checkpoint.Position != Save)
-            {
-                checkpoint.Set("R01", "Rest", Save, true);
-                hud.Tell("已在 R01 存档    向右去竖井");
-            }
             if (!Unlocked && room == Bottom && Mathf.Abs(p.x-Skill.x)<.60f && p.y > 24.5f)
             {
                 LearnWallJump();
+                CoreEntry.Audio?.Play(AudioCue.Ability);
                 checkpoint.Set("R20", "Skill", Skill, true);
                 hud.Tell("学会抓墙和蹬墙跳    左右两面黄墙交替跳",2.3f);
             }

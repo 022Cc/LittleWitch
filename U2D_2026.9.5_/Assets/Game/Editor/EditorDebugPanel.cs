@@ -159,7 +159,9 @@ namespace LittleWitch.Game.Editor
         {
             bool blocked = EditorDebugTime.Blocked(player);
             string location = route && route.Room > 0 ? route.DebugRoomId(route.Room) : player.gameObject.scene.name;
-            EditorGUILayout.LabelField($"{location}    生命 {player.Health}/{player.MaxHealth}    法力 {player.Mana:0.#}/{player.MaxMana:0.#}");
+            string status = $"{location}    生命 {player.Health}/{player.MaxHealth}";
+            if (vitals.UsesMana) status += $"    法力 {player.Mana:0.#}/{player.MaxMana:0.#}";
+            EditorGUILayout.LabelField(status);
             if (!active)
             {
                 EditorGUILayout.HelpBox("启用后本局停止存档。退出调试会关闭开关，保留本局进度。重新开局或读档后恢复正常存档。", MessageType.Info);
@@ -186,7 +188,7 @@ namespace LittleWitch.Game.Editor
                 bool invincible = EditorGUILayout.Toggle("无敌", player.DebugInvincible);
                 if (invincible != player.DebugInvincible) player.DebugInvincible = invincible;
                 bool health = EditorGUILayout.Toggle("无限生命", vitals.DebugHealth);
-                bool mana = EditorGUILayout.Toggle("无限法力", vitals.DebugMana);
+                bool mana = vitals.UsesMana && EditorGUILayout.Toggle("无限法力", vitals.DebugMana);
                 if (health != vitals.DebugHealth)
                 {
                     if (health) vitals.Heal();

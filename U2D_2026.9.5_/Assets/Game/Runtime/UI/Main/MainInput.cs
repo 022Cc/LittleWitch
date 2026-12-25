@@ -19,6 +19,7 @@ namespace LittleWitch.Game.UI.Main
         public bool Back { get; private set; }
         public bool Pause { get; private set; }
         public bool Click { get; private set; }
+        public bool Drag { get; private set; }
         public bool Pointing { get; private set; }
         public Vector2 Cursor => lastMouse;
 
@@ -67,6 +68,7 @@ namespace LittleWitch.Game.UI.Main
                 if (kb.rightArrowKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame) Adjust = 1;
             }
             Click = mouse?.leftButton.wasPressedThisFrame == true;
+            Drag = mouse?.leftButton.isPressed == true;
             var cursor = mouse?.position.ReadValue() ?? lastMouse;
             Pointing = Click || cursor != lastMouse;
             if (Pointing) Device = PromptDevice.KeyboardMouse;

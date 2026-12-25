@@ -9,7 +9,12 @@ namespace LittleWitch.Game.World.Checkpoint
         [SerializeField] internal string stableId = "Rest";
         [SerializeField] internal BoxCollider2D trigger;
         [SerializeField] internal Transform restPoint, respawnPoint;
+        [SerializeField, Tooltip("锚点在镜头内时才显示顶部提示。留空时取藤蔓拱门上方。")]
+        Transform promptAnchor;
         [SerializeField] internal MeshRenderer moon, reflection;
+
+        internal Vector2 PromptAnchor => promptAnchor ? (Vector2)promptAnchor.position :
+            new Vector2(moon.bounds.center.x, moon.bounds.max.y + .10f);
 
         // 存档校验也会调用 ValidId。仅在渲染巫阵时初始化 Unity 着色器属性。
         static class ShaderIds
@@ -19,7 +24,6 @@ namespace LittleWitch.Game.World.Checkpoint
         }
         MaterialPropertyBlock properties;
         float litAt = -1f;
-        bool inside;
 
         internal static bool ValidId(string value)
         {
@@ -32,17 +36,10 @@ namespace LittleWitch.Game.World.Checkpoint
         internal const string Prefix = "Moon.";
         internal string PointId(string room) => room == "F02" && stableId == "Rest" ? "Rest" : Prefix + stableId;
 
-        internal bool Entered(Vector2 feet)
-        {
-            bool now = isActiveAndEnabled && trigger.isActiveAndEnabled && trigger.OverlapPoint(feet);
-            bool entered = now && !inside;
-            inside = now;
-            if (entered) litAt = Time.time;
-            return entered;
-        }
+        internal bool Contains(Vector2 feet) =>
+            isActiveAndEnabled && trigger.isActiveAndEnabled && trigger.OverlapPoint(feet);
 
-        // 重生和续档落在触发区内时，等角色走出后再允许点亮。
-        internal void Arrive() => inside = true;
+        internal void Light() => litAt = Time.time;
 
         void LateUpdate()
         {

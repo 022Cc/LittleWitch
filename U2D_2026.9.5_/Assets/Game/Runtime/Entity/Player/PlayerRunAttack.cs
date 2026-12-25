@@ -46,6 +46,11 @@ namespace LittleWitch.Game.Entity.Player
             }
         }
 
+        internal void SyncMaterial()
+        {
+            upper.sharedMaterial = front.sharedMaterial = back.sharedMaterial = farArm.sharedMaterial = runner.sharedMaterial;
+        }
+
         public void Hide()
         {
             if (!upper.enabled) return;

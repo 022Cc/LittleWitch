@@ -1,4 +1,6 @@
 using System;
+using LittleWitch.Game.Core;
+using LittleWitch.Game.Manager.Audio;
 using LittleWitch.Game.Combat;
 using LittleWitch.Game.Data.Config;
 using UnityEngine;
@@ -9,7 +11,7 @@ namespace LittleWitch.Game.Entity.Player
     {
         readonly CombatMelee meleeCombat = new();
         PlayerComboAnimation staffArt;
-        Action<bool> playSwing;
+        bool swung, soundedHit;
         float resumeScale;
         int inputFrame = -1;
         readonly PlayerMotor motor;
@@ -27,16 +29,15 @@ namespace LittleWitch.Game.Entity.Player
             Combo = new PlayerCombo(ms => staffArt.Frame(ms), tryDodge, down =>
             {
                 combat.Attack();
-                playSwing?.Invoke(down);
+                swung = soundedHit = false;
             }, ConfigCombat.Load());
         }
 
-        internal void BindMelee(IMeleeTarget[] targets, PlayerComboAnimation art = null, Action<bool> sound = null)
+        internal void BindMelee(IMeleeTarget[] targets, PlayerComboAnimation art = null)
         {
             Cancel();
             meleeCombat.Bind(targets);
             staffArt = art != null ? art : Resources.Load<PlayerStaff>("PlayerStaff").combo;
-            playSwing = sound;
         }
 
         internal void ReplaceTargets(IMeleeTarget[] targets) => meleeCombat.Bind(targets);
@@ -83,10 +84,22 @@ namespace LittleWitch.Game.Entity.Player
         internal void AdvanceMelee(float dt)
         {
             Combo.Advance(dt);
+            // 上挑与下劈的音头分别领先主峰约 70 / 120 ms，挥动中途取消不会补播。
+            if (!swung && Combo.Playing && Combo.Ms >= (Combo.Second ? 20 : 55))
+            {
+                swung = true;
+                CoreEntry.Audio?.Play(Combo.Second ? AudioCue.SwingDown : AudioCue.SwingUp);
+            }
             if (!Combo.Active || Combo.Stopped || dash.Active) return;
             var attack = Combo.Attack(motor.Feet, motor.Facing);
             var result = meleeCombat.Resolve(attack);
             if (!result.Hit) return;
+            // Resolve 已汇总本次采样，命中停顿后扫到其它目标也不重复叠声。
+            if (!soundedHit)
+            {
+                soundedHit = true;
+                CoreEntry.Audio?.Play(attack.Heavy ? AudioCue.HitDown : AudioCue.HitUp);
+            }
             if (result.Mana > 0) combat.Reward(result.Mana);
             HitStop(result.Finisher);
         }

@@ -21,6 +21,7 @@ namespace LittleWitch.Game.UI.Map
         public Rigidbody2D Lift => forest ? forest.lift : null;
         public Rigidbody2D PathCar => forest ? forest.pathCar : null;
         public Rigidbody2D QueenCar => forest ? forest.queenCar : null;
+        public float QueenTop => areas.Upper?.StageFloor ?? QueenFloor;
         public Rigidbody2D TownCar => town ? town.townCar : null;
         public Rect Area => terrainBounds;
         public MapTerrain Geometry => terrain;
@@ -67,6 +68,7 @@ namespace LittleWitch.Game.UI.Map
                 var start = i >= DesertRoute.Bottom ? bounds[i].center : i < 8 ? WorldController.Starts[i] : i < 13 ? UpperStarts[i-8] :
                     i < RockRoute.First-1 ? CityStarts[i-13] : i >= DesertRoute.First-1 ?
                     DesertRoute.Rooms[i+1-DesertRoute.First].start : RockRoute.Rooms[i+1-RockRoute.First].start;
+                if (i == 12) start.y = QueenTop;
                 seeds.Add(start - Vector2.up * .4f);
             }
             platforms.Clear();

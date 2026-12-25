@@ -1,3 +1,5 @@
+using LittleWitch.Game.Core;
+using LittleWitch.Game.Manager.Audio;
 using LittleWitch.Game.Entity.Player;
 using LittleWitch.Game.Manager.Camera;
 using UnityEngine;
@@ -14,6 +16,7 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
         readonly SpriteRenderer queen, effects, stage;
         readonly PlayerController player;
         readonly bool forestBody;
+        readonly float ground;
         readonly float diveRadius, frenzyThreshold;
         readonly int maxHealth;
         public MushroomBossHitFeedback Contact { get; }
@@ -37,14 +40,13 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
         Sprite markerSprite;
         Transform marker;
         SpriteRenderer line, leftTip, rightTip, centerTip;
-        AudioSource audioPlayer;
-        AudioClip bell, thump, swish;
         float viewScale, left, top;
 
         public MushroomBossPresentation(MushroomBossBattle scene, bool forest)
         {
             player = scene.player;
             forestBody = forest;
+            ground = scene.Arena.Ground;
             transform = scene.transform;
             queen = scene.queen;
             effects = scene.effects;
@@ -79,19 +81,12 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
             centerTip = MarkerPart("Lock", 0, 0.15f, 3);
             centerTip.transform.localRotation = Quaternion.Euler(0, 0, 45);
             centerTip.transform.localPosition = Vector3.up * 0.16f;
-            audioPlayer = scene.gameObject.AddComponent<AudioSource>();
-            audioPlayer.playOnAwake = false;
-            var entry = LittleWitch.Game.Core.CoreEntry.Current;
-            if (entry) entry.Services?.Audio.RegisterEffect(audioPlayer);
-            bell = Sound("Chime", 0.72f, 660, 0, 0);
-            thump = Sound("Impact", 0.4f, 130, -260, 0.22f);
-            swish = Sound("Swish", 0.24f, 230, 970, 0.65f);
-            Contact = new MushroomBossHitFeedback(transform, queen, scene.melee, markerSprite, audioPlayer, swish);
+            Contact = new MushroomBossHitFeedback(transform, queen, scene.melee, markerSprite);
         }
 
         public void Pose(MushroomBossDance.Frame frame, float x, float y, int direction)
         {
-            queen.transform.position = new Vector3(x, y + Baseline);
+            queen.transform.position = new Vector3(x, ground + y + Baseline);
             queen.flipX = effects.flipX = direction < 0;
             queen.sprite = frame.body;
             effects.sprite = frame.effect;
@@ -104,9 +99,6 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
             Destroy(markerSprite);
             Destroy(shadowMap);
             Destroy(font);
-            Destroy(bell);
-            Destroy(thump);
-            Destroy(swish);
         }
 
         SpriteRenderer MarkerPart(string title, float offset, float height, int order)
@@ -114,7 +106,7 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
             var part = new GameObject(title).AddComponent<SpriteRenderer>();
             part.transform.SetParent(marker, false);
             part.sprite = markerSprite;
-            part.sortingOrder = order;
+            part.sortingOrder = forestBody && order < 0 ? order + 5 : order;
             part.transform.localPosition = Vector3.right * offset;
             part.transform.localScale = new Vector3(offset == 0 ? 2 * diveRadius : height, height, 1);
             if (offset != 0) part.transform.localRotation = Quaternion.Euler(0, 0, 45);
@@ -125,41 +117,30 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
         {
             var sprite = new GameObject(title).AddComponent<SpriteRenderer>();
             sprite.transform.SetParent(transform);
-            sprite.sortingOrder = -20;
+            sprite.sortingOrder = forestBody ? -4 : -20;
             sprite.sprite = shadowSprite;
             return sprite;
-        }
-
-        public static AudioClip Sound(string title, float duration, float hz, float slope, float noise)
-        {
-            const int rate = 24000;
-            var data = new float[(int)(duration * rate)];
-            var random = new System.Random(10);
-            for (int i = 0; i < data.Length; ++i)
-            {
-                float t = i / (float)rate;
-                float phase = Mathf.PI * 2 * t * (hz + slope * t * 0.5f);
-                float note = Mathf.Sin(phase) * 0.67f + Mathf.Sin(phase * 2.01f) * 0.24f;
-                float envelope = Mathf.Min(1, t * 180) * Mathf.Exp(-6 * t / duration);
-                data[i] = envelope * Mathf.Lerp(note, (float)random.NextDouble() * 2 - 1, noise);
-            }
-            var clip = AudioClip.Create(title, data.Length, 1, rate, false);
-            clip.SetData(data, 0);
-            return clip;
         }
 
         public void Impact()
         {
             fixedCamera?.Impact();
-            audioPlayer.PlayOneShot(thump, 0.58f);
+            CoreEntry.Audio?.PlayBattle(AudioCue.Slam, .7f);
         }
 
         public void Cue(Step action)
         {
-            if (action == Step.Lost) Impact();
-            else if (action == Step.WindUp || action == Step.Dive || action == Step.Stomp || action == Step.Combo)
-                audioPlayer.PlayOneShot(swish, 0.3f);
-            else audioPlayer.PlayOneShot(bell, 0.25f);
+            // Lost 是主角受击的镜头反馈，扣血声只由 PlayerController 发出。
+            if (action == Step.Lost) fixedCamera?.Impact();
+            else if (action == Step.Stumble)
+                CoreEntry.Audio?.PlayBattle(AudioCue.BossStumble, .82f);
+            // 蓄力的一次扫风跨入旋转。俯冲只在锁定时收到 Spin 提示，起跳不叠播。
+            else if (action is Step.WindUp or Step.Combo)
+                CoreEntry.Audio?.PlayBattle(AudioCue.BossSweep, .65f);
+            else if (action is Step.Stomp or Step.Spin)
+                CoreEntry.Audio?.PlayBattle(AudioCue.BossSweep, .48f);
+            else if (action is Step.Walk or Step.Finale or Step.Won)
+                CoreEntry.Audio?.PlayBattle(AudioCue.Hat, .6f);
         }
 
         public void ReadShortcuts(PlayerInputReader input)
@@ -172,7 +153,6 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
         {
             lagHp = maxHealth;
             stage.color = Color.white;
-            audioPlayer.Stop();
             Present(sequence, attacks, receiver, reset:true);
         }
 
@@ -184,7 +164,7 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
             marker.gameObject.SetActive(warning);
             if (warning)
             {
-                marker.position = new Vector3(attacks.TargetX, 0.05f);
+                marker.position = new Vector3(attacks.TargetX, ground + 0.05f);
                 centerTip.transform.localScale = Vector3.one * (attacks.Locked ? 0.21f : 0.13f);
                 centerTip.color = line.color = leftTip.color = rightTip.color = attacks.Locked ? Rose : Gold;
             }
@@ -193,10 +173,10 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
             viewScale = view.width/Width;
             left = view.x;
             top = view.y;
-            bossShadow.transform.position = new Vector3(sequence.X, 0);
-            witchShadow.transform.position = new Vector3(player.Position.x, 0);
+            bossShadow.transform.position = new Vector3(sequence.X, ground);
+            witchShadow.transform.position = new Vector3(player.Position.x, ground);
             bossShadow.transform.localScale = new Vector3(2.6f - 0.28f * sequence.Y, 0.28f, 1);
-            witchShadow.transform.localScale = new Vector3(1.12f - 0.2f * player.Position.y, 0.16f, 1);
+            witchShadow.transform.localScale = new Vector3(1.12f - 0.2f * (player.Position.y - ground), 0.16f, 1);
             Contact.SyncFlash(queen);
             stage.color = Color.Lerp(stage.color, sequence.Frenzy ? new Color(1, 0.72f, 0.87f) : Color.white, Time.deltaTime * 3);
             lagHp = Mathf.MoveTowards(lagHp, receiver.Health, Time.deltaTime * 12);
@@ -258,7 +238,7 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
 
             if (!frozen && attacks.DiveWarning(sequence) && attacks.Locked && hints)
             {
-                Vector2 target = Project(new Vector2(attacks.TargetX,0));
+                Vector2 target = Project(new Vector2(attacks.TargetX,ground));
                 Text("冲刺！", Mathf.Clamp(target.x,50,Width-50),target.y-145,22,Cream);
             }
             if (debug)
@@ -279,18 +259,9 @@ namespace LittleWitch.Game.Entity.Boss.MushroomBoss
                 Fill(0, 0, Width, Height, new Color(1, 0, 0.1f, Mathf.Max(0, safeTime - invulnerability + 0.16f)));
             }
 
-            int hearts = player.MaxHealth <= 5 ? player.MaxHealth : 0;
-            if (hearts == 0) Text($"生命 {player.Health}/{player.MaxHealth}", 116, 44, 20, Cream);
-            for (int i = 0; i < hearts; i++)
-            {
-                float px = 48 + 34 * i;
-                Diamond(px, 44, 25, Ink);
-                Diamond(px, 44, 21, Gold);
-                Diamond(px, 44, 17, player.Health > i ? Rose : Ink);
-                if (player.Health > i) Diamond(px - 2, 41, 6, Cream);
-            }
-            Fill(34, 68, 165, 9, Ink);
-            Fill(36, 70, 161 * player.DodgeReady, 5, Mint);
+            // 冲刺进度跟随右上角操作提示，给多行生命留出空间。
+            Fill(1005, 64, 165, 9, Ink);
+            Fill(1007, 66, 161 * player.DodgeReady, 5, Mint);
             string shortcuts = player.Input.Device switch
             {
                 PromptDevice.PlayStation => "Share 提示    R3 判定    长按 Options 重试",

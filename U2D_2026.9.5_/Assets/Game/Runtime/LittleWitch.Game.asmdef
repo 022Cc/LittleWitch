@@ -1,7 +1,7 @@
 {
     "name": "LittleWitch.Game",
     "rootNamespace": "LittleWitch.Game",
-    "references": ["LittleWitch.Framework", "Unity.InputSystem", "YooAsset"],
+    "references": ["LittleWitch.Framework", "Unity.InputSystem", "UnityEngine.UI", "YooAsset"],
     "autoReferenced": false,
     "overrideReferences": true
 }

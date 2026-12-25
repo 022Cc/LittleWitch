@@ -1,0 +1,237 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1022510617933045979
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4981646220335694678}
+  - component: {fileID: 7242586532212965991}
+  - component: {fileID: 6090593092896003987}
+  m_Layer: 0
+  m_Name: Forest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4981646220335694678
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022510617933045979}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9171964365236737790}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7242586532212965991
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022510617933045979}
+  m_CullTransparentMesh: 1
+--- !u!114 &6090593092896003987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022510617933045979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 2100000, guid: f7b051eb1f962304b94be2052178c2b5, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 2800000, guid: a749ea5d17a03854ba05686b6af5a4d5, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!1 &3632958668046537837
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9171964365236737790}
+  - component: {fileID: 6778228106702444895}
+  - component: {fileID: 6848363560254142118}
+  - component: {fileID: 7187428230029453676}
+  m_Layer: 0
+  m_Name: MainLoading
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &9171964365236737790
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3632958668046537837}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4981646220335694678}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!223 &6778228106702444895
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3632958668046537837}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 1000
+  m_TargetDisplay: 0
+--- !u!114 &6848363560254142118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3632958668046537837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1280, y: 720}
+  m_ScreenMatchMode: 1
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!114 &7187428230029453676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3632958668046537837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 422d68d9e65896f4dae60e26eff841aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  forest: {fileID: 6090593092896003987}
+  tips:
+  - {x: 29.48, y: 189.14}
+  - {x: 26.83, y: 181.15}
+  - {x: 33.19, y: 192.6}
+  - {x: 41.51, y: 206.42}
+  - {x: 42.88, y: 210.34}
+  - {x: 34.02, y: 197.99}
+  - {x: 27.54, y: 183.5}
+  - {x: 29.48, y: 186.14}
+  - {x: 36.88, y: 198.98}
+  - {x: 42.2, y: 208.28}
+  - {x: 39.2, y: 205.81}
+  - {x: 26.83, y: 181.15}
+  - {x: 33.69, y: 193.6}
+  - {x: 43.42, y: 206.55}
+  - {x: 50.04, y: 213.53}
+  - {x: 45.95, y: 210.13}
+  - {x: 39.64, y: 204.32}
+  - {x: 35.06, y: 199.55}
+  - {x: 32.45, y: 196.37}
+  - {x: 29.16, y: 191.04}
+  - {x: 24.91, y: 179.8}
+  - {x: 22.01, y: 165.97}
+  - {x: 20.79, y: 153.51}
+  - {x: 20.61, y: 148.97}
+  - {x: 20.57, y: 158.34}
+  - {x: 22.47, y: 177.83}
+  - {x: 28.03, y: 197.24}
+  - {x: 34.42, y: 210.27}
+  - {x: 40.56, y: 218.95}
+  - {x: 47.18, y: 225.45}
+  - {x: 55.08, y: 229.9}
+  - {x: 62.82, y: 231.85}
+  - {x: 66.5, y: 228.69}
+  - {x: 56.33, y: 219.27}
+  - {x: 42.53, y: 206.13}
+  - {x: 32.17, y: 193.15}
+  - {x: 27.36, y: 184.76}
+  - {x: 29.34, y: 189.34}
+  - {x: 31.69, y: 193.98}
+  - {x: 31.95, y: 194.74}
+  - {x: 32.12, y: 195.24}
+  - {x: 32.25, y: 195.62}
+  - {x: 32.55, y: 196.17}
+  - {x: 32.96, y: 196.82}
+  - {x: 33.17, y: 197.14}
+  - {x: 31.47, y: 194.54}
+  - {x: 27.96, y: 188.67}
+  - {x: 24.78, y: 182.63}
+  - {x: 23.25, y: 179.92}
+  - {x: 25.69, y: 187.5}
+  - {x: 31.07, y: 199.2}
+  - {x: 36, y: 208.08}
+  - {x: 41, y: 214.87}
+  - {x: 47.43, y: 220.07}
+  - {x: 51.6, y: 221.68}
+  - {x: 45.09, y: 213.74}
+  - {x: 35.82, y: 201.02}
+  - {x: 30.19, y: 191.63}
+  - {x: 30.68, y: 192.57}
+  - {x: 32.25, y: 195.62}
+  - {x: 38.42, y: 203.72}
+  - {x: 42.11, y: 205.95}
+  - {x: 39.88, y: 201.63}
+  - {x: 33.19, y: 192.6}

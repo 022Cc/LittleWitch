@@ -16,6 +16,26 @@ MonoBehaviour:
     Health: 1
     GuardHealth: 1
     HedgehogHealth: 4
+    SnailHealth: 6
+    ShellHealth: 4
+    EscapeHealth: 2
+    SnailHome: {x: 28.14, y: 28.45}
+    SnailPatrolGap: 4.35
+    EscapeSpeed: 0.95
+    SlamRadius: 0.84
+    ShellPlatform: 1
+    FireflyHealth: 4
+    FireflyHome: {x: 14.9, y: 18.7}
+    FireflyLane: {x: 10.5, y: 17.4}
+    FireflyAlert: 6
+    FireflySpeed: 4.2
+    FireflyPatrolRate: 2.6
+    PatrolHeight: 2.15
+    CastHeight: 1.9
+    LampCharge: 1
+    LampRegrow: 1.6
+    LampRadius: 0.9
+    DeathLampDelay: 0.7
     Armor: 0
     GuardArmor: 0
     Protection: 0.04

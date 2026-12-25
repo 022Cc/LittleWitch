@@ -264,12 +264,12 @@ MonoBehaviour:
     x: 102
     y: -0.53999996
     width: 16
-    height: 4.56
+    height: 3.76
   - serializedVersion: 2
-    x: 102
-    y: 4.02
-    width: 12.290001
-    height: 6.6
+    x: 99.38668
+    y: 3.22
+    width: 17.517
+    height: 7.4
   - serializedVersion: 2
     x: 102
     y: 10.62

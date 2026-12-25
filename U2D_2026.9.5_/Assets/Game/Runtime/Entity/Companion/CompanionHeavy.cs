@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using LittleWitch.Game.Core;
+using LittleWitch.Game.Manager.Audio;
 using LittleWitch.Game.Entity.Enemy;
 using LittleWitch.Game.Entity.Interaction;
 using LittleWitch.Game.Entity.Player;
@@ -115,7 +117,9 @@ namespace LittleWitch.Game.Entity.Companion
             if (SamplesStrike(previous, elapsed, contact))
             {
                 reach = Mathf.Min(reach, distance);
+                bool first = !struckRock && struck.Count == 0;
                 Strike(obstacle, now, free);
+                if (first && (struckRock || struck.Count > 0)) CoreEntry.Audio?.Play(AudioCue.Punch);
             }
             previous = elapsed;
             float after = elapsed - contact;
@@ -160,7 +164,7 @@ namespace LittleWitch.Game.Entity.Companion
                     obstacle || reach < settings.Reach * H, settings.StrikeHeight * H)) continue;
                 int damage = Damage(mobs.FirstDamage, perfect, settings);
                 if (mobs.TryHit(enemy, damage, facing, perfect ? settings.PerfectPush : settings.NormalPush,
-                    perfect ? settings.PerfectBreak : settings.NormalBreak)) struck.Add(enemy);
+                    perfect ? settings.PerfectBreak : settings.NormalBreak, punch: true)) struck.Add(enemy);
             }
             if (!struckRock && rock.Matches(obstacle, feet, facing, settings.StrikeHeight * H))
             {
